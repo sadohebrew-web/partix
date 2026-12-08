@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){var h=document.documentElement;if(!matchMedia("(prefers-reduced-motion:reduce)").matches){h.classList.add("px-intro-on");setTimeout(function(){h.classList.remove("px-intro-on")},6500)}})()</script>
 <title>PARTIX | Events &amp; Tickets</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -143,7 +144,8 @@ html.px-lock,html.px-lock body,html.px-intro-on{overflow:hidden}
 .px-pop{animation:pxPopIn .38s cubic-bezier(.2,.8,.2,1)}
 @media(hover:hover){.ev{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .35s}.ev:hover{box-shadow:0 18px 40px #0008,0 0 0 1px #10b98133}.fl img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}.ev:hover .fl img{transform:scale(1.06)}}
 .fav,[data-fav],.favorite{transition:transform .2s ease,color .2s ease}.fav:active,[data-fav]:active,.favorite:active{transform:scale(.85)}
-.px-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(700px 400px at 0 0,#8f0f1f55,transparent),radial-gradient(700px 500px at 100% 15%,#06291b99,transparent),#050706;transition:opacity .6s ease,transform .6s ease,visibility 0s linear .6s}
+.px-intro{position:fixed;inset:0;z-index:1000;display:none;place-items:center;background:radial-gradient(700px 400px at 0 0,#8f0f1f55,transparent),radial-gradient(700px 500px at 100% 15%,#06291b99,transparent),#050706;transition:opacity .6s ease,transform .6s ease,visibility 0s linear .6s}
+html.px-intro-on .px-intro,.px-intro.out{display:grid}
 .px-intro.out{opacity:0;visibility:hidden;transform:scale(1.03);pointer-events:none}
 .px-iw{position:relative;opacity:0}
 .px-word,.px-sweep{display:flex;font:800 clamp(44px,13vw,120px)/1.1 Sora,system-ui,sans-serif;letter-spacing:.06em;white-space:nowrap}
@@ -190,16 +192,30 @@ dialog[open]::backdrop{opacity:1}
 @starting-style{dialog[open]::backdrop{opacity:0}}
 }
 @media(prefers-reduced-motion:no-preference) and (max-width:860px){
-.links{transform:translateY(-16px);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s linear .35s}
-.links.open{transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s}
 .links a{opacity:0;transform:translateY(-8px);transition:opacity .3s ease,transform .3s ease,color .25s}
 .links.open a{opacity:1;transform:none}
-.links.open a:nth-child(1){transition-delay:.08s}.links.open a:nth-child(2){transition-delay:.13s}.links.open a:nth-child(3){transition-delay:.18s}.links.open a:nth-child(4){transition-delay:.23s}
+.links.open a:nth-child(2){transition-delay:.13s}.links.open a:nth-child(3){transition-delay:.18s}.links.open a:nth-child(4){transition-delay:.23s}.links.open a:nth-child(5){transition-delay:.28s}
 }
-@media(max-width:860px){.links,.links a{text-align:left;align-items:stretch}.links a{justify-content:flex-start}}
+.px-close,.px-scrim{display:none}
+@media(max-width:860px){
+nav{-webkit-backdrop-filter:none;backdrop-filter:none}
+nav::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+nav .wrap{justify-content:flex-start;gap:14px}
+.burger{order:-1}
+.links{position:fixed;top:0;right:0;bottom:0;left:auto;width:min(78vw,340px);height:100vh;height:100dvh;max-height:none;padding:76px 22px 24px;border-bottom:0;border-left:1px solid var(--line);box-shadow:-24px 0 60px #000a;opacity:1;transform:translateX(104%);align-items:stretch;text-align:left;transition:transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s linear .38s}
+.links.open{transform:none;transition:transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.links a{text-align:left;justify-content:flex-start}
+.px-close{display:block;position:absolute;top:10px;right:14px;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer}
+.px-close::before,.px-close::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:2px;margin:-1px 0 0 -10px;border-radius:2px;background:#fff;transform:rotate(45deg)}
+.px-close::after{transform:rotate(-45deg)}
+.px-close:focus-visible{outline:2px solid #34d399;outline-offset:3px}
+.px-scrim{display:block;position:fixed;inset:0;z-index:19;background:#000b;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+html.px-lock .px-scrim{opacity:1;visibility:visible;transition:opacity .3s ease}
+}
 @media(prefers-reduced-motion:reduce){.px-glow,.px-cur,.px-scroll::after{animation:none}}
 </style>
 </head><body>
+<div class="px-intro" id="px-intro" role="dialog" aria-modal="true" aria-label="PARTIX introduction"><div class="px-iw" aria-hidden="true"><div class="px-word"><span style="--i:0">P</span><span style="--i:1">A</span><span style="--i:2">R</span><span style="--i:3">T</span><span style="--i:4">I</span><span style="--i:5">X</span></div><div class="px-sweep">PARTIX</div></div><span class="px-sr">PARTIX</span><button type="button" class="px-skip">Skip intro</button></div>
 <div id="app"></div><dialog id="dlg"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -742,7 +758,8 @@ if(typeof window.setNav==='function'){const _s=window.setNav;window.setNav=funct
 /* hero parallax var */
 function onScroll(){if(tick)return;tick=requestAnimationFrame(()=>{tick=0;if(!RM&&scrollY<900)H.style.setProperty('--px-py',(scrollY*.1).toFixed(1)+'px')})}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll,{passive:true});onScroll();
-function markNav(){const p=location.hash.slice(1).split('#')[0]||'/';$$('#lk a').forEach(a=>{const h=a.getAttribute('href'),on=(h==='#/'&&p==='/'&&a.textContent.trim()==='Home')||(h==='#/login'&&p==='/login');a.classList.toggle('px-act',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
+const scrim=D.createElement('div');scrim.className='px-scrim';scrim.setAttribute('aria-hidden','true');scrim.onclick=()=>{window.closeNav&&window.closeNav()};B.appendChild(scrim);
+function markNav(){const lk=D.getElementById('lk');if(lk&&!lk.querySelector('.px-close')){const c=D.createElement('button');c.type='button';c.className='px-close';c.setAttribute('aria-label','Close menu');lk.insertBefore(c,lk.firstChild)}const p=location.hash.slice(1).split('#')[0]||'/';$$('#lk a').forEach(a=>{const h=a.getAttribute('href'),on=(h==='#/'&&p==='/'&&a.textContent.trim()==='Home')||(h==='#/login'&&p==='/login');a.classList.toggle('px-act',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
 addEventListener('hashchange',()=>{interacted=0;H.classList.remove('px-lock')});
 const cleanup=[];
 if(!RM){
@@ -784,21 +801,19 @@ function scan(){const now=Date.now(),q=now<quiet,allow=!interacted;markNav();
  const qe=D.getElementById('q');if(qe){if(lastQ!==null&&qe.textContent!==lastQ){qe.classList.remove('px-bump');void qe.offsetWidth;qe.classList.add('px-bump')}lastQ=qe.textContent}else lastQ=null}
 const mo=new MutationObserver(()=>{if(!sched)sched=requestAnimationFrame(()=>{sched=0;scan()})});
 mo.observe(B,{childList:true,subtree:true});cleanup.push(()=>mo.disconnect());
-/* logo intro: first visit only */
-let seen=0;try{seen=localStorage.getItem('px_intro_v1')}catch(e){}
-if(!seen){try{localStorage.setItem('px_intro_v1','1')}catch(e){}
- const o=D.createElement('div');o.className='px-intro';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','PARTIX introduction');
- o.innerHTML='<div class="px-iw" aria-hidden="true"><div class="px-word">'+[...'PARTIX'].map((c,i)=>'<span style="--i:'+i+'">'+c+'</span>').join('')+'</div><div class="px-sweep">PARTIX</div></div><span class="px-sr">PARTIX</span><button type="button" class="px-skip">Skip intro</button>';
- B.appendChild(o);H.classList.add('px-intro-on');app.inert=true;
+/* logo intro: plays on every load; the overlay is static markup, so the page is never visible beneath it */
+const o=D.getElementById('px-intro');
+if(o&&H.classList.contains('px-intro-on')){
+ app.inert=true;
  let fin=0,tm;const done=()=>{if(fin)return;fin=1;clearTimeout(tm);removeEventListener('keydown',kd,true);o.classList.add('out');app.inert=false;H.classList.remove('px-intro-on');H.classList.add('px-hero-go');setTimeout(()=>o.remove(),700)};
  const kd=e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();done()}};
  addEventListener('keydown',kd,true);const sk=o.querySelector('.px-skip');sk.onclick=done;sk.focus();
  const start=()=>{if(fin)return;const w=o.querySelector('.px-word'),W=w.offsetWidth;[...w.children].forEach(s=>{s.style.backgroundSize=W+'px 100%';s.style.backgroundPosition=-s.offsetLeft+'px 0'});o.classList.add('go');tm=setTimeout(done,2700)};
  Promise.race([D.fonts?D.fonts.ready:0,new Promise(r=>setTimeout(r,700))]).then(()=>requestAnimationFrame(start));
  setTimeout(done,5000)
-}else H.classList.add('px-hero-go');
+}else{H.classList.add('px-hero-go');o&&o.remove()}
 scan();
-}else{markNav();new MutationObserver(()=>{markNav();if(!app.querySelector('#lk.open'))H.classList.remove('px-lock')}).observe(app,{childList:true})}
+}else{const _o=D.getElementById('px-intro');_o&&_o.remove();markNav();new MutationObserver(()=>{markNav();if(!app.querySelector('#lk.open'))H.classList.remove('px-lock')}).observe(app,{childList:true})}
 addEventListener('pagehide',()=>cleanup.forEach(f=>f()));
 }catch(err){console.warn('PARTIX motion layer disabled:',err);document.documentElement.classList.remove('px-js','px-intro-on')}})();
 </script>
