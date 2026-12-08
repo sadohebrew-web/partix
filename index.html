@@ -151,8 +151,6 @@ html.px-intro-on .px-intro,.px-intro.out{display:grid}
 .px-word,.px-sweep{display:flex;font:800 clamp(44px,13vw,120px)/1.1 Sora,system-ui,sans-serif;letter-spacing:.06em;white-space:nowrap}
 .px-word span{display:inline-block;opacity:0;transform:translateY(.4em);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .px-sweep{position:absolute;inset:0;color:transparent;pointer-events:none;opacity:0;background:linear-gradient(100deg,transparent 30%,#ff8f7d 42%,#fff 50%,#7ee3bd 58%,transparent 70%) 150% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text}
-.px-skip{position:absolute;right:20px;bottom:20px;background:#08100c;color:#fff;border:1px solid #ffffff2e;border-radius:99px;padding:10px 18px;font:700 13px 'DM Sans',sans-serif;cursor:pointer}
-.px-skip:hover{border-color:#34d399}
 @keyframes pxUp{from{opacity:0;transform:translateY(18px)}}
 @keyframes pxImg{from{opacity:0;transform:scale(1.05)}}
 @keyframes pxRow{from{opacity:0;transform:translateY(6px)}}
@@ -215,7 +213,7 @@ html.px-lock .px-scrim{opacity:1;visibility:visible;transition:opacity .3s ease}
 @media(prefers-reduced-motion:reduce){.px-glow,.px-cur,.px-scroll::after{animation:none}}
 </style>
 </head><body>
-<div class="px-intro" id="px-intro" role="dialog" aria-modal="true" aria-label="PARTIX introduction"><div class="px-iw" aria-hidden="true"><div class="px-word"><span style="--i:0">P</span><span style="--i:1">A</span><span style="--i:2">R</span><span style="--i:3">T</span><span style="--i:4">I</span><span style="--i:5">X</span></div><div class="px-sweep">PARTIX</div></div><span class="px-sr">PARTIX</span><button type="button" class="px-skip">Skip intro</button></div>
+<div class="px-intro" id="px-intro" role="dialog" aria-modal="true" aria-label="PARTIX introduction"><div class="px-iw" aria-hidden="true"><div class="px-word"><span style="--i:0">P</span><span style="--i:1">A</span><span style="--i:2">R</span><span style="--i:3">T</span><span style="--i:4">I</span><span style="--i:5">X</span></div><div class="px-sweep">PARTIX</div></div><span class="px-sr">PARTIX</span></div>
 <div id="app"></div><dialog id="dlg"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -807,7 +805,7 @@ if(o&&H.classList.contains('px-intro-on')){
  app.inert=true;
  let fin=0,tm;const done=()=>{if(fin)return;fin=1;clearTimeout(tm);removeEventListener('keydown',kd,true);o.classList.add('out');app.inert=false;H.classList.remove('px-intro-on');H.classList.add('px-hero-go');setTimeout(()=>o.remove(),700)};
  const kd=e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();done()}};
- addEventListener('keydown',kd,true);const sk=o.querySelector('.px-skip');sk.onclick=done;sk.focus();
+ addEventListener('keydown',kd,true);
  const start=()=>{if(fin)return;const w=o.querySelector('.px-word'),W=w.offsetWidth;[...w.children].forEach(s=>{s.style.backgroundSize=W+'px 100%';s.style.backgroundPosition=-s.offsetLeft+'px 0'});o.classList.add('go');tm=setTimeout(done,2700)};
  Promise.race([D.fonts?D.fonts.ready:0,new Promise(r=>setTimeout(r,700))]).then(()=>requestAnimationFrame(start));
  setTimeout(done,5000)
