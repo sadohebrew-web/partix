@@ -118,7 +118,6 @@ h1,h2,h3,.logo,.eyebrow,.tg{font-family:Sora,system-ui,sans-serif}
 @media(max-width:860px){.hd-top,.hd-two{grid-template-columns:1fr}.scrow{grid-template-columns:1fr}}
 
 /* ===== PARTIX motion layer (additive; all hidden states are gated to no-preference + JS) ===== */
-.px-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 .px-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .px-cur{position:fixed;left:-160px;top:-160px;width:320px;height:320px;border-radius:50%;pointer-events:none;z-index:5;background:radial-gradient(circle,#10b9811a,transparent 65%);opacity:0;transition:opacity .4s}
 @media(hover:none),(pointer:coarse){.px-cur{display:none}}
@@ -197,6 +196,7 @@ dialog[open]::backdrop{opacity:1}
 .links.open a{opacity:1;transform:none}
 .links.open a:nth-child(1){transition-delay:.08s}.links.open a:nth-child(2){transition-delay:.13s}.links.open a:nth-child(3){transition-delay:.18s}.links.open a:nth-child(4){transition-delay:.23s}
 }
+@media(max-width:860px){.links,.links a{text-align:left;align-items:stretch}.links a{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){.px-glow,.px-cur,.px-scroll::after{animation:none}}
 </style>
 </head><body>
@@ -739,9 +739,8 @@ const $$=(s,r=D)=>[...r.querySelectorAll(s)];
 let interacted=0,quiet=0,flagChip=0,flagPick=0,lastQ=null,sched=0,tick=0;
 /* scroll lock for the mobile panel (wraps the existing setNav; behaviour otherwise unchanged) */
 if(typeof window.setNav==='function'){const _s=window.setNav;window.setNav=function(o){_s.apply(this,arguments);H.classList.toggle('px-lock',!!o)}}
-/* progress bar, hero parallax var */
-const bar=D.createElement('div');bar.className='px-prog';bar.setAttribute('aria-hidden','true');B.appendChild(bar);
-function onScroll(){if(tick)return;tick=requestAnimationFrame(()=>{tick=0;const m=H.scrollHeight-innerHeight;bar.style.transform='scaleX('+(m>0?Math.min(scrollY/m,1):0)+')';if(!RM&&scrollY<900)H.style.setProperty('--px-py',(scrollY*.1).toFixed(1)+'px')})}
+/* hero parallax var */
+function onScroll(){if(tick)return;tick=requestAnimationFrame(()=>{tick=0;if(!RM&&scrollY<900)H.style.setProperty('--px-py',(scrollY*.1).toFixed(1)+'px')})}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll,{passive:true});onScroll();
 function markNav(){const p=location.hash.slice(1).split('#')[0]||'/';$$('#lk a').forEach(a=>{const h=a.getAttribute('href'),on=(h==='#/'&&p==='/'&&a.textContent.trim()==='Home')||(h==='#/login'&&p==='/login');a.classList.toggle('px-act',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
 addEventListener('hashchange',()=>{interacted=0;H.classList.remove('px-lock')});
