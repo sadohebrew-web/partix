@@ -118,6 +118,42 @@ h1,h2,h3,.logo,.eyebrow,.tg{font-family:Sora,system-ui,sans-serif}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 @media(max-width:860px){.hd-top,.hd-two{grid-template-columns:1fr}.scrow{grid-template-columns:1fr}}
 
+/* ===== PARTIX accounts: host sidebar + customer dashboard ===== */
+.hd-off{display:none!important}
+.hd-lay{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start}
+.hd-main{min-width:0}.hd-main>.card,.hd-main>.hd-top,.hd-main>.stats{margin-bottom:18px}
+.hd-lay .hd-two{grid-template-columns:minmax(0,1fr)}
+.hd-side{position:sticky;top:84px;background:#0a100d;border:1px solid var(--line);border-radius:18px;padding:14px}
+.hd-sidehead{display:none;align-items:center;justify-content:space-between;margin-bottom:12px}
+.hd-sidehead .logo{font:800 20px Sora,sans-serif;letter-spacing:2px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hd-nav button{display:flex;align-items:center;width:100%;text-align:left;padding:12px 14px;margin-bottom:4px;border:0;background:none;color:#cfd8d3;border-radius:12px;font:600 14px 'DM Sans',sans-serif;cursor:pointer}
+.hd-nav button:hover{background:#ffffff0d}.hd-nav button.on{background:var(--grad);color:#fff}
+.hd-nav .hd-out{color:#fca5a5;margin-top:10px;border-top:1px solid var(--line);border-radius:0 0 12px 12px;padding-top:14px}
+.hd-bar{display:none;align-items:center;gap:12px;margin-bottom:14px}.hd-bar b{font:700 16px Sora,sans-serif}
+.hd-burger,.hd-x{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#0a100d;cursor:pointer;position:relative;padding:0;color:#fff;font-size:22px;line-height:1}
+.hd-burger span{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:#fff}.hd-burger span:nth-child(1){top:15px}.hd-burger span:nth-child(2){top:21px}.hd-burger span:nth-child(3){top:27px}
+.hd-scrim{display:none}
+.hd-welcome{margin-bottom:16px}.hd-welcome h2{font-size:clamp(22px,3.4vw,30px)}
+.hd-field{display:block;margin-top:10px}.hd-set .card{margin-bottom:18px}.hd-set h3{margin-bottom:6px}.hd-set .two{gap:14px}
+html.hd-lock{overflow:hidden}
+.pol{margin:8px 0 14px 18px;color:#cfd8d3;line-height:1.7;font-size:14px}.pol li{margin-bottom:2px}
+.cu-hero p{color:var(--mu)}.cu-tabs{margin:16px 0}
+.cu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.cu-tk{display:flex;gap:14px;align-items:center;cursor:pointer;text-align:left;width:100%;color:inherit;font:inherit}
+.cu-fl{width:84px;height:110px;flex:none;border-radius:12px;overflow:hidden;background:#0a100d;border:1px solid var(--line)}.cu-fl img{width:100%;height:100%;object-fit:cover;display:block}
+.cu-info{min-width:0;flex:1}.cu-info h3{font-size:16px;margin:0 0 4px}.cu-info p{color:var(--mu);font-size:13px;margin:2px 0}
+.cu-qr{background:#fff;border-radius:10px;padding:6px;flex:none;line-height:0}
+.cu-row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}.cu-row:last-child{border:0}
+.cu-big{display:flex;justify-content:center;margin:14px 0}.cu-big .cu-qr{padding:12px}
+@media(max-width:860px){
+.hd-lay{grid-template-columns:minmax(0,1fr)}
+.hd-side{position:fixed;top:0;left:0;bottom:0;width:min(78vw,300px);z-index:40;border-radius:0 18px 18px 0;overflow:auto;transform:translateX(-105%);transition:transform .32s cubic-bezier(.2,.7,.2,1);visibility:hidden}
+.hd-side.open{transform:none;visibility:visible}.hd-sidehead{display:flex}
+.hd-bar{display:flex}
+.hd-scrim{display:block;position:fixed;inset:0;background:#000b;z-index:39;opacity:0;visibility:hidden;transition:opacity .3s}.hd-scrim.open{opacity:1;visibility:visible}
+}
+@media(max-width:600px){.cu-tk{flex-wrap:wrap}.cu-qr{margin-left:auto}}
+
 /* ===== PARTIX motion layer (additive; all hidden states are gated to no-preference + JS) ===== */
 .px-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .px-cur{position:fixed;left:-160px;top:-160px;width:320px;height:320px;border-radius:50%;pointer-events:none;z-index:5;background:radial-gradient(circle,#10b9811a,transparent 65%);opacity:0;transition:opacity .4s}
@@ -247,7 +283,7 @@ async function route(){const p=curPath().split('#')[0].replace(/\/$/,'')||'/';if
  const ck=p.match(/^\/checkout\/([0-9a-f-]{36})$/);if(ck)return checkoutPage(ck[1]);
  const m=p.match(/^\/events?\/([0-9a-f-]{36})$/);if(m)return eventPage(m[1]);
  if(['/terms','/privacy','/refunds'].includes(p))return policyPage(p);
- if(p==='/host'||p.startsWith('/host/')||p==='/login'||p==='/register'||p.startsWith('/scan'))return accountRoute(p);
+ if(p==='/host'||p.startsWith('/host/')||p==='/login'||p==='/register'||p==='/account'||p.startsWith('/account/')||p.startsWith('/scan'))return accountRoute(p);
  return homePage()}
 
 /* ---------- public shell ---------- */
@@ -437,13 +473,14 @@ function acctMenu(){$('#lk')?.classList.remove('open');
  const u=AUTH.user;if(!u)return go('/login');
  dlg.innerHTML=`<h2 style="font-size:22px">Your account</h2><p style="color:var(--mu);margin:6px 0 14px">${esc((AUTH.host&&AUTH.host.name)||u.user_metadata?.full_name||'')}<br>${esc(u.email||'')}<br><span class="st ${AUTH.host?'approved':'refunded'}" style="display:inline-block;margin-top:6px">${AUTH.host?'HOST':'CUSTOMER'}</span></p>
  ${AUTH.host?'<a class="btn full" href="#/host/dashboard" onclick="dlg.close()">Open Host Dashboard</a>':'<a class="btn full ghost" href="#/host" onclick="dlg.close()">Become a Host</a>'}
- <button class="btn ghost full" style="margin-top:10px" onclick="dlg.close();lookup()">My Tickets</button>
+ <a class="btn full ghost" style="margin-top:10px" href="#/account" onclick="dlg.close()">My Dashboard</a><button class="btn ghost full" style="margin-top:10px" onclick="dlg.close();lookup()">My Tickets</button>
  <button class="btn bad full" style="margin-top:10px" onclick="doLogout()">Log out</button>`;dlg.showModal()}
 async function doLogout(){dlg.close();await sb.auth.signOut();await refreshAuth();toast('You have been logged out');go('/')}
 
 /* ---------- routing for the account area ---------- */
 function accountRoute(p){
- if((p==='/login'||p==='/register')&&AUTH.user){if(p==='/register')toast('You are already signed in');return go(AUTH.host?'/host/dashboard':'/')}
+ if(p==='/account'||p.startsWith('/account/'))return custRoute(p);
+ if((p==='/login'||p==='/register')&&AUTH.user){if(p==='/register')toast('You are already signed in');return go(AUTH.host?'/host/dashboard':'/account')}
  if(p==='/login')return loginPage();
  if(p==='/register')return registerPage('customer');
  if(p==='/host'){if(!AUTH.user)return registerPage('host');return go(AUTH.host?'/host/dashboard':'/host/setup')}
@@ -477,7 +514,7 @@ function loginPage(){
   busy(b,0,'Log in');toast('Welcome back');
   if(AUTH.host)return go('/host/dashboard');
   if(AUTH.user.user_metadata?.account_type==='host')return go('/host/setup');
-  go('/')}}
+  go('/account')}}
 
 /* ---------- Nigerian bank details: MANUAL verification. No payment provider, no automatic lookup:
    hosts type their details, they are saved as "pending", and the PARTIX owner approves or rejects them by hand. ---------- */
@@ -548,7 +585,7 @@ function registerPage(type){
   if(t==='host'){const er=await submitBank(n,bv);
    if(er){await refreshAuth();busy(b,0,'Create Host account');toast('Account created, but your Host setup did not finish: '+er,1);go('/host/setup');return}
    await refreshAuth();busy(b,0);toast('Host account created. Your bank details are pending verification');return go('/host/dashboard')}
-  await refreshAuth();busy(b,0);toast('Account created. Welcome to PARTIX');go('/')}}
+  await refreshAuth();busy(b,0);toast('Account created. Welcome to PARTIX');go('/account')}}
 
 /* ---------- finish Host setup (logged-in user without a Host record yet) ---------- */
 function hostSetupPage(){
@@ -689,7 +726,7 @@ async function hostEventForm(id){
   <input type="file" id="ffl" accept="image/jpeg,image/png,image/webp,image/gif"><small class="ph" style="display:block;margin-top:6px">JPG, PNG, WebP or GIF, up to 8MB. Preview only until you save.</small>
   <div class="info" style="margin-top:16px"><div><small>Service charge</small>Customers pay ${FEE_RATE==null?'a':FEE_RATE+'%'} service charge on top of your ticket price. It is shown to them at checkout and is not part of your revenue.</div>${E?`<div><small>Scanner code</small><code class="code">${esc(E.scanner_code||'—')}</code></div>`:''}</div></div></div>
  <div class="card" style="margin-top:20px"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3>${E?'Ticket categories':'Build ticket tiers'}</h3><button type="button" class="btn ghost sm" id="addt">+ Add ticket type</button></div><div id="tiers">${E?E.tiers.map(tierRow).join(''):tierRow()}</div>${E?'<p class="ph" style="font-size:12px">Each category saves on its own. Capacity cannot go below tickets already sold or reserved. Existing orders keep the price they were bought at.</p>':''}</div>
- <p id="em2" class="hmsg err" role="alert" hidden></p>
+ ${E?'':POLICY_HTML}<p id="em2" class="hmsg err" role="alert" hidden></p>
  <div class="row" style="justify-content:flex-end;margin-top:16px"><a class="btn ghost" href="#/host/dashboard">Cancel</a><button class="btn" id="esub">${E?'Save event details':'Create Event'}</button></div></form>
  ${E?`<div class="card" style="margin-top:24px" id="att"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3>Attendees &amp; ticket numbers (${att.length})</h3><div class="row"><a class="btn sm" href="#/scan/${esc(E.scanner_code||'')}">Open check-in</a><button class="btn ghost sm" id="acsv2">Export CSV</button></div></div><div class="tbl">${att.length?`<table><tr><th>Ticket number</th><th>Name</th><th>Email</th><th>Phone</th><th>Category</th><th>Order</th><th>Checked in</th></tr>${att.map(a=>`<tr><td><small class="mono">${esc(a.ticket_code)}</small></td><td>${esc(a.buyer_name)}</td><td>${esc(a.buyer_email)}</td><td>${esc(a.buyer_phone||'')}</td><td>${esc(a.category)}</td><td>${esc(a.order_ref)}</td><td>${a.checked_in_at?fdate(a.checked_in_at):'—'}</td></tr>`).join('')}</table>`:'<p class="ph">No confirmed attendees yet.</p>'}</div></div>`:''}</section>`);
  const f=$('#ef2'),tiers=$('#tiers');wireTiers(tiers,id);
@@ -706,10 +743,10 @@ async function hostEventForm(id){
   if(file){const m=chkImg(file);if(m)return bad(m)}
   const rows=[...tiers.children].filter(r=>!r.querySelector('[data-act=addnew]')).map(readTier);
   if(!E){for(let i=0;i<rows.length;i++){const m=checkTier(rows[i],i);if(m)return bad(m)}const nm=new Set();for(const t of rows){const k=t.name.toLowerCase();if(nm.has(k))return bad('Ticket names must be different ("'+t.name+'" is repeated)');nm.add(k)}}
-  const b=$('#esub');busy(b,1);let up=null;
+  if(!E&&!f.elements.policy.checked)return bad('You must read and accept the ticketing policy before submitting an event');const b=$('#esub');busy(b,1);let up=null;
   try{if(file)up=await upFlyer(file);
    const body={title,tagline:fe('tagline').value.trim(),description:fe('description').value.trim(),category,starts_at:starts,venue,location:fe('location').value.trim()};
-   if(up)body.flyer_path=up.url;
+   if(up)body.flyer_path=up.url;if(!E)body.policy_accepted=true;
    if(E){const {error}=await sb.rpc('host_update_event',{p_id:E.id,p_event:body});if(error)throw error;if(up)await rmFlyer(E.flyer_path);busy(b,0,'Save event details');toast('Event saved');return hostEventForm(E.id)}
    const {data,error}=await sb.rpc('host_create_event',{p_event:body,p_tiers:rows.map(tierPayload)});if(error)throw error;
    busy(b,0);toast('Event created. PARTIX will review it before it goes live.');go('/host/dashboard')}
@@ -742,7 +779,108 @@ async function myOrders(){const o=$('#mo');if(!o)return;const {data,error}=await
  o.onclick=e=>{const b=e.target.closest('[data-ref]');if(b)drawOrder(b.dataset.ref,AUTH.user.email)}}
 
 addEventListener('storage',e=>{if(e.key&&/auth-token/.test(e.key))refreshAuth().then(route)});
-refreshAuth().then(route);
+{const go0=()=>refreshAuth().then(route);document.readyState==='loading'?addEventListener('DOMContentLoaded',go0):go0()}
+</script>
+<script id="px-accounts">
+/* PARTIX accounts layer: host sidebar/settings, ticketing policy text, customer dashboard. Uses existing helpers and Supabase RPCs only. */
+const POLICY_HTML=`<div class="card" id="ef-policy" style="margin-top:20px"><h3>Ticketing policy</h3><p style="color:var(--mu);font-size:14px;margin-top:6px">By creating an event on PARTIX, you agree that:</p><ul class="pol"><li>All tickets must be sold exclusively through the PARTIX platform.</li><li>Physical ticket sales outside the platform are prohibited.</li><li>All ticket proceeds must be processed through the platform's approved payment system.</li><li>Hosts are responsible for the accuracy of their event information.</li></ul><label class="chk"><input type="checkbox" name="policy"> <span>I have read and agree to the ticketing policy, including the ban on physical ticket sales.</span></label></div>`;
+(()=>{
+let HVIEW='dash';
+const VT={dash:'Dashboard',events:'Events',att:'Attendees',wallet:'Wallet',set:'Settings'};
+const nm=()=>(AUTH.host&&AUTH.host.name)||AUTH.user?.user_metadata?.display_name||AUTH.user?.user_metadata?.full_name||(AUTH.user?.email||'Host').split('@')[0];
+const holderOk=s=>s.length>=2&&s.length<=120&&/^[\p{L}][\p{L} .'-]*$/u.test(s);
+async function pwChange(f,mid){const a=f.elements.pw1.value,b=f.elements.pw2.value;
+ if(a.length<8)return say(mid,'Use at least 8 characters for your new password.');if(a!==b)return say(mid,'The two passwords do not match.');
+ const btn=f.querySelector('button.btn');busy(btn,1);const {error}=await sb.auth.updateUser({password:a});busy(btn,0,'Change password');
+ if(error)return say(mid,msg(error));f.reset();say(mid,'Password changed.','ok');toast('Password changed')}
+async function hdSettings(box){
+ box.innerHTML='<span class="spin"></span>';const {data:P,error}=await sb.rpc('host_profile');
+ if(error){box.innerHTML=`<p class="hmsg err">${esc(msg(error))}</p>`;return}
+ const b=P.bank||{},st=b.status||'pending',has=!!b.bank_name;
+ const badge=has?`<span class="st ${st==='verified'?'approved':st}">${st==='verified'?'VERIFIED':st.toUpperCase()}</span>`:'<span class="st rejected">NO BANK DETAILS</span>';
+ box.innerHTML=`<div class="card"><h3>Profile</h3><form id="hs-pf" novalidate><div class="two"><div><label>Display name</label><input id="hs-n" maxlength="120" value="${esc(P.name||'')}"></div><div><label>Phone (optional)</label><input id="hs-p" maxlength="40" value="${esc(P.phone||'')}"></div></div><label>Registered email</label><input value="${esc(P.email||'')}" readonly aria-readonly="true"><p id="hs-pm" class="hmsg" hidden></p><button class="btn" style="margin-top:12px">Save changes</button></form></div>
+ <div class="card"><h3>Change password</h3><form id="hs-wf" novalidate><div class="two"><div><label>New password</label><input name="pw1" type="password" autocomplete="new-password"></div><div><label>Confirm new password</label><input name="pw2" type="password" autocomplete="new-password"></div></div><p id="hs-wm" class="hmsg" hidden></p><button class="btn" style="margin-top:12px">Change password</button></form></div>
+ <div class="card"><h3>Payout account</h3><p style="margin:8px 0">${badge}</p>${has?`<div class="vbox"><small>CURRENT PAYOUT ACCOUNT</small><b>${esc(b.account_name||'')}</b><span>${esc(b.bank_name)} · ${esc(b.account_masked||'')}</span></div>`:''}
+ ${st==='rejected'&&b.rejection_reason?`<p class="hmsg err" style="display:block"><b>Reason:</b> ${esc(b.rejection_reason)}</p>`:''}
+ <p style="color:var(--mu);font-size:13px;margin:8px 0">${st==='verified'?'Changing your bank details sends them to PARTIX for verification again. Withdrawals stay disabled until the new account is approved.':'Withdrawals are disabled until PARTIX approves your bank details.'}</p>
+ <form id="hs-bf" novalidate><div class="two"><div><label>Bank</label><select name="bank"><option value="">Select bank</option>${NG_BANKS.map(k=>`<option>${esc(k)}</option>`).join('')}</select></div><div><label>Account number</label><input name="acct" inputmode="numeric" maxlength="10" placeholder="10 digits" autocomplete="off"></div></div><label>Account holder name</label><input name="holder" maxlength="120" autocomplete="off"><p id="hs-bm" class="hmsg" hidden></p><button class="btn" style="margin-top:12px">Submit for verification</button></form></div>`;
+ $('#hs-pf').onsubmit=async e=>{e.preventDefault();const n=$('#hs-n').value.trim();if(n.length<2)return say('hs-pm','Enter your name (at least 2 characters).');
+  const btn=$('button',e.target);busy(btn,1);const {error}=await sb.rpc('host_update_profile',{p_name:n,p_phone:$('#hs-p').value.trim()});
+  if(!error)await sb.auth.updateUser({data:{full_name:n,display_name:n}});busy(btn,0,'Save changes');
+  if(error)return say('hs-pm',msg(error));if(AUTH.host)AUTH.host.name=n;say('hs-pm','Saved.','ok');toast('Profile updated')};
+ $('#hs-wf').onsubmit=e=>{e.preventDefault();pwChange(e.target,'hs-wm')};
+ $('#hs-bf').onsubmit=async e=>{e.preventDefault();const f=e.target,bank=f.bank.value,acct=f.acct.value.trim(),holder=f.holder.value.trim();
+  if(!bank)return say('hs-bm','Choose your bank.');if(!/^\d{10}$/.test(acct))return say('hs-bm','Account number must be exactly 10 digits.');if(!holderOk(holder))return say('hs-bm','Enter the account holder name exactly as it appears on the account.');
+  if(!confirm('Submit these bank details to PARTIX for verification? Withdrawals stay disabled until they are approved.'))return;
+  const btn=$('button.btn',f);busy(btn,1);const {error}=await sb.rpc('host_change_bank',{p_bank_name:bank,p_account_number:acct,p_account_name:holder});busy(btn,0,'Submit for verification');
+  if(error)return say('hs-bm',msg(error));toast('Bank details submitted for verification');await refreshAuth();hostDash()}}
+function hdDecorate(){
+ const hd=$('.hd');if(!hd||hd.dataset.lay)return;hd.dataset.lay=1;
+ const main=document.createElement('div');main.className='hd-main';while(hd.firstChild)main.appendChild(hd.firstChild);
+ const q=s=>main.querySelector(s),card=s=>{const e=q(s);return e&&(e.closest('.card')||e)};
+ const wel=document.createElement('div');wel.className='hd-welcome';wel.innerHTML=`<h2>Welcome back, <span class="grad">${esc(nm())}</span></h2>`;
+ const set=document.createElement('div');set.className='hd-set';main.appendChild(set);
+ const V={dash:[wel,q('.hd-top'),q('#hd-bankbanner'),q('.hd-stats'),card('#hd-chart')],events:[q('#hd-scan'),q('#hd-events')],att:[q('#hd-orders')],wallet:[q('#hd-wallet'),card('#hd-tx')],set:[set]};
+ const side=document.createElement('aside');side.className='hd-side';side.id='hd-side';side.setAttribute('aria-label','Host navigation');
+ side.innerHTML=`<div class="hd-sidehead"><span class="logo">PARTIX</span><button type="button" class="hd-x" aria-label="Close navigation">&times;</button></div><nav class="hd-nav">${Object.keys(VT).map(k=>`<button type="button" data-v="${k}">${VT[k]}</button>`).join('')}<button type="button" class="hd-out" data-out="1">Logout</button></nav>`;
+ const scrim=document.createElement('div');scrim.className='hd-scrim';
+ const bar=document.createElement('div');bar.className='hd-bar';bar.innerHTML='<button type="button" class="hd-burger" aria-label="Open dashboard navigation" aria-expanded="false" aria-controls="hd-side"><span></span><span></span><span></span></button><b></b>';
+ main.insertBefore(bar,main.firstChild);main.insertBefore(wel,bar.nextSibling);
+ hd.classList.add('hd-lay');hd.append(side,main,scrim);
+ const drawer=o=>{side.classList.toggle('open',o);scrim.classList.toggle('open',o);document.documentElement.classList.toggle('hd-lock',o);$('.hd-burger',bar).setAttribute('aria-expanded',o?'true':'false')};
+ const show=k=>{HVIEW=k;Object.keys(V).forEach(x=>V[x].forEach(el=>el&&el.classList.toggle('hd-off',x!==k)));
+  $$('button[data-v]',side).forEach(b=>b.classList.toggle('on',b.dataset.v===k));$('b',bar).textContent=VT[k];drawer(false);
+  if(k==='set'&&!set.dataset.r){set.dataset.r=1;hdSettings(set)}};
+ side.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.out)return doLogout();if(b.classList.contains('hd-x'))return drawer(false);if(b.dataset.v){show(b.dataset.v);scrollTo({top:0})}};
+ $('.hd-burger',bar).onclick=()=>drawer(true);scrim.onclick=()=>drawer(false);
+ const esc2=e=>{if(!side.isConnected){removeEventListener('keydown',esc2);document.documentElement.classList.remove('hd-lock');return}if(e.key==='Escape')drawer(false)};addEventListener('keydown',esc2);
+ main.addEventListener('click',e=>{const b=e.target.closest('button[onclick*="hdScroll"]');if(!b)return;const m=String(b.getAttribute('onclick')).match(/hdScroll\('([^']+)'\)/);if(m){const t={'hd-events':'events','hd-wallet':'wallet','hd-orders':'att'}[m[1]];if(t)show(t)}},true);
+ show(HVIEW)}
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const _hd=window.hostDash;window.hostDash=async function(){const r=await _hd.apply(this,arguments);try{hdDecorate()}catch(e){console.warn('host layout',e)}return r};
+
+/* ---------- customer dashboard ---------- */
+const CU={orders:[]};
+const cName=()=>AUTH.user?.user_metadata?.display_name||AUTH.user?.user_metadata?.full_name||(AUTH.user?.email||'').split('@')[0];
+const PAY={approved:'Paid and verified',pending:'Awaiting verification',rejected:'Payment rejected',refunded:'Refunded'},ORD={approved:'Confirmed',pending:'Processing',rejected:'Cancelled',refunded:'Refunded'};
+const flyer=e=>e&&e.flyer_path?`<img src="${esc(img(e.flyer_path))}" alt="" loading="lazy">`:'';
+const tkState=(o,t)=>o.event.cancelled?['EVENT CANCELLED','rejected']:t.checked_in?['USED','refunded']:['VALID','approved'];
+function qrInto(sel,text,size){const el=$(sel);if(el&&window.QRCode){el.innerHTML='';new QRCode(el,{text,width:size,height:size})}}
+window.custRoute=function(p){
+ if(!AUTH.user){toast('Log in to open your account',1);return go('/login')}
+ const m=p.match(/^\/account(?:\/([a-z]+))?(?:\/([A-Za-z0-9-]+))?$/);return custPage(m&&m[1]||'dashboard',m&&m[2])};
+async function custPage(tab,ref){
+ if(!['dashboard','tickets','orders','settings'].includes(tab))tab='dashboard';
+ shell('<section><span class="spin"></span></section>');
+ const {data,error}=await sb.rpc('customer_orders');
+ if(error)return shell(`<section class="narrow"><div class="card" style="border-color:var(--red)"><b>We could not load your account.</b><p style="color:var(--mu);margin:8px 0">${esc(msg(error))}</p><button class="btn sm" onclick="route()">Retry</button></div></section>`);
+ const O=CU.orders=data||[],now=Date.now();
+ const tabs=[['dashboard','Dashboard'],['tickets','My Tickets'],['orders','Order History'],['settings','Profile & Settings']];
+ const upc=O.filter(o=>o.status==='approved'&&!o.event.cancelled&&o.event.starts_at&&new Date(o.event.starts_at)>now).sort((a,b)=>new Date(a.event.starts_at)-new Date(b.event.starts_at));
+ const allT=O.filter(o=>o.status==='approved').flatMap(o=>o.tickets.map(t=>({o,t})));
+ const orow=o=>`<div class="cu-row"><div><b>${esc(o.event.title)}</b><br><small style="color:var(--mu)">${esc(o.ref)} · ${fdate(o.created_at)} · ${o.qty} ticket${o.qty==1?'':'s'}</small></div><div class="row"><b>${money(o.total)}</b><span class="st ${o.status}">${esc(lbl(o.status))}</span><button class="btn ghost sm" data-ord="${esc(o.ref)}">View</button></div></div>`;
+ const tcard=({o,t},i)=>{const s=tkState(o,t);return `<button type="button" class="card cu-tk" data-tk="${i}"><div class="cu-fl">${flyer(o.event)}</div><div class="cu-info"><h3>${esc(o.event.title)}</h3><p>${fdate(o.event.starts_at)}</p><p>${esc(o.event.venue||'Venue TBA')}</p><p>${esc(t.category)} · <code>${esc(t.code)}</code></p><span class="st ${s[1]}">${s[0]}</span></div><div class="cu-qr" id="cq${i}"></div></button>`};
+ let body='';
+ if(tab==='dashboard')body=`<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3>Upcoming events</h3><a class="btn sm" href="#/account/tickets">Open My Tickets</a></div>${upc.length?upc.slice(0,3).map(o=>`<div class="cu-row"><div class="row" style="flex-wrap:nowrap"><div class="cu-fl" style="width:52px;height:68px">${flyer(o.event)}</div><div><b>${esc(o.event.title)}</b><br><small style="color:var(--mu)">${fdate(o.event.starts_at)} · ${esc(o.event.venue||'')}</small><br><small style="color:var(--mu)">${o.qty} ticket${o.qty==1?'':'s'}</small></div></div><span class="st approved">CONFIRMED</span></div>`).join(''):'<p class="ph">No upcoming events yet. <a href="#/" style="text-decoration:underline">Browse events</a></p>'}</div><div class="card" style="margin-top:18px"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3>Recent orders</h3><a class="btn ghost sm" href="#/account/orders">All orders</a></div>${O.length?O.slice(0,5).map(orow).join(''):'<p class="ph">You have not placed any orders yet.</p>'}</div>`;
+ if(tab==='tickets')body=allT.length?`<div class="cu-grid">${allT.map(tcard).join('')}</div><p class="ph" style="margin-top:12px">Tap a ticket to open it full size. Tickets appear here once your payment has been verified.</p>`:`<div class="card"><p class="ph">No active tickets yet. Tickets are issued after PARTIX verifies your payment.</p></div>`;
+ if(tab==='orders')body=`<div class="card">${O.length?O.map(orow).join(''):'<p class="ph">No orders yet.</p>'}</div>`;
+ if(tab==='settings')body=`<div class="card"><h3>Profile</h3><form id="cs-pf" novalidate><label>Display name</label><input id="cs-n" maxlength="120" value="${esc(cName())}"><label>Registered email</label><input value="${esc(AUTH.user.email||'')}" readonly aria-readonly="true"><p id="cs-pm" class="hmsg" hidden></p><button class="btn" style="margin-top:12px">Save changes</button></form></div><div class="card" style="margin-top:18px"><h3>Change password</h3><form id="cs-wf" novalidate><div class="two"><div><label>New password</label><input name="pw1" type="password" autocomplete="new-password"></div><div><label>Confirm new password</label><input name="pw2" type="password" autocomplete="new-password"></div></div><p id="cs-wm" class="hmsg" hidden></p><button class="btn" style="margin-top:12px">Change password</button></form></div><div class="card" style="margin-top:18px"><button class="btn bad" onclick="doLogout()">Log out</button></div>`;
+ shell(`<section class="cu"><div class="card cu-hero"><p class="eyebrow" style="letter-spacing:.12em;font-size:12px">MY ACCOUNT</p><h1 style="font-size:clamp(26px,4vw,38px);margin:6px 0">Welcome back, <span class="grad">${esc(cName())}</span></h1><p>${esc(AUTH.user.email||'')}</p></div><div class="tabs cu-tabs" role="tablist">${tabs.map(t=>`<button type="button" role="tab" aria-selected="${t[0]===tab}" class="${t[0]===tab?'on':''}" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>${body}</section>`);
+ const sec=$('section.cu');sec.onclick=e=>{const t=e.target.closest('[data-t]');if(t)return go('/account'+(t.dataset.t==='dashboard'?'':'/'+t.dataset.t));
+  const ob=e.target.closest('[data-ord]');if(ob)return go('/account/orders/'+ob.dataset.ord);const tk=e.target.closest('[data-tk]');if(tk)openTicket(allT[+tk.dataset.tk])};
+ allT.forEach(({t},i)=>qrInto('#cq'+i,t.code,84));
+ if(tab==='settings'){$('#cs-pf').onsubmit=async e=>{e.preventDefault();const n=$('#cs-n').value.trim();if(n.length<2)return say('cs-pm','Enter your name (at least 2 characters).');const b=$('button',e.target);busy(b,1);
+   const {error}=await sb.auth.updateUser({data:{full_name:n,display_name:n}});busy(b,0,'Save changes');if(error)return say('cs-pm',msg(error));await refreshAuth();say('cs-pm','Saved.','ok');toast('Profile updated')};
+  $('#cs-wf').onsubmit=e=>{e.preventDefault();pwChange(e.target,'cs-wm')}}
+ if(tab==='orders'&&ref){const o=O.find(x=>x.ref===ref);o?openOrder(o):toast('Order not found',1)}}
+function openTicket({o,t}){const s=tkState(o,t);
+ dlg.innerHTML=`<h2 style="font-size:20px">${esc(o.event.title)}</h2><p style="color:var(--mu);margin:4px 0">${fdate(o.event.starts_at)}<br>${esc(o.event.venue||'Venue TBA')}</p><div class="cu-big"><div class="cu-qr" id="bigqr"></div></div><p style="text-align:center"><code class="code">${esc(t.code)}</code></p><p style="text-align:center;margin:8px 0"><span class="st ${s[1]}">${s[0]}</span> · ${esc(t.category)}</p><button class="btn ghost full" onclick="dlg.close()">Close</button>`;dlg.showModal();qrInto('#bigqr',t.code,220)}
+function openOrder(o){
+ dlg.innerHTML=`<h2 style="font-size:20px">Order ${esc(o.ref)}</h2><p style="color:var(--mu);margin:4px 0">${esc(o.event.title)}<br>${fdate(o.event.starts_at)} · ${esc(o.event.venue||'')}</p>
+ <div class="sum" style="margin:10px 0"><div><span>Purchased</span><b>${fdate(o.created_at)}</b></div>${o.items.map(i=>`<div><span>${esc(i.name)} × ${i.qty}</span><b>${money(i.unit_price*i.qty)}</b></div>`).join('')}${o.discount>0?`<div><span>Discount</span><b>-${money(o.discount)}</b></div>`:''}<div><span>Service charge</span><b>${money(o.service_fee)}</b></div><div><span>Amount paid</span><b>${money(o.total)}</b></div><div><span>Payment status</span><b>${esc(PAY[o.status]||o.status)}</b></div><div><span>Order status</span><b>${esc(ORD[o.status]||o.status)}</b></div>${o.refund?`<div><span>Refund</span><b>${esc(o.refund)}</b></div>`:''}</div>
+ ${o.status==='approved'?o.tickets.map((t,i)=>`<div class="cu-row"><div><b>${esc(t.category)}</b><br><code class="code">${esc(t.code)}</code></div><div class="cu-qr" id="oq${i}"></div></div>`).join(''):o.status==='pending'?'<p class="hmsg ok" style="display:block;background:#fbbf2422;color:#fbbf24">Your payment is awaiting verification. Tickets are issued once it is approved.</p>':''}
+ <button class="btn ghost full" style="margin-top:12px" onclick="dlg.close()">Close</button>`;dlg.showModal();if(o.status==='approved')o.tickets.forEach((t,i)=>qrInto('#oq'+i,t.code,84))}
+})();
 </script>
 <script>
 /* PARTIX motion layer: additive only. Never touches Supabase, auth, payments, tickets or permissions. */
