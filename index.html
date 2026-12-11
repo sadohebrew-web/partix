@@ -236,7 +236,7 @@ nav{-webkit-backdrop-filter:none;backdrop-filter:none}
 nav::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 nav .wrap{justify-content:flex-start;gap:14px}
 .burger{order:-1}
-.links{position:fixed;top:0;right:0;bottom:0;left:auto;width:min(78vw,340px);height:100vh;height:100dvh;max-height:none;padding:76px 22px 24px;border-bottom:0;border-left:1px solid var(--line);box-shadow:-24px 0 60px #000a;opacity:1;transform:translateX(104%);align-items:stretch;text-align:left;transition:transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s linear .38s}
+.links{position:fixed;top:0;left:0;bottom:0;right:auto;width:min(78vw,340px);height:100vh;height:100dvh;max-height:none;padding:76px 22px 24px;border-bottom:0;border-right:1px solid var(--line);box-shadow:24px 0 60px #000a;opacity:1;transform:translateX(-104%);align-items:stretch;text-align:left;transition:transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s linear .38s}
 .links.open{transform:none;transition:transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s}
 .links a{text-align:left;justify-content:flex-start}
 .px-close{display:block;position:absolute;top:10px;right:14px;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer}
@@ -247,6 +247,11 @@ nav .wrap{justify-content:flex-start;gap:14px}
 html.px-lock .px-scrim{opacity:1;visibility:visible;transition:opacity .3s ease}
 }
 @media(prefers-reduced-motion:reduce){.px-glow,.px-cur,.px-scroll::after{animation:none}}
+
+@media(max-width:860px){.hd-burger{display:none}.hd-side{box-shadow:24px 0 60px #000a}}
+.hd-nav button{transition:background .25s ease,color .25s ease,transform .2s ease}.hd-nav button:active,.hd-x:active{transform:scale(.97)}
+.hd-main .card{transition:border-color .25s ease}@media(hover:hover){.hd-main .card:hover{border-color:#34d39940}}
+@media(prefers-reduced-motion:no-preference){.hd-main>*:not(.hd-off){animation:hdIn .5s cubic-bezier(.2,.7,.2,1) backwards}.hd-main>:nth-child(2){animation-delay:.04s}.hd-main>:nth-child(3){animation-delay:.08s}.hd-main>:nth-child(4){animation-delay:.12s}.hd-main>:nth-child(n+5){animation-delay:.16s}@keyframes hdIn{from{opacity:0;transform:translateY(12px)}}}
 </style>
 </head><body>
 <div class="px-intro" id="px-intro" role="dialog" aria-modal="true" aria-label="PARTIX introduction"><div class="px-iw" aria-hidden="true"><div class="px-word"><span style="--i:0">P</span><span style="--i:1">A</span><span style="--i:2">R</span><span style="--i:3">T</span><span style="--i:4">I</span><span style="--i:5">X</span></div><div class="px-sweep">PARTIX</div></div><span class="px-sr">PARTIX</span></div>
@@ -256,6 +261,7 @@ html.px-lock .px-scrim{opacity:1;visibility:visible;transition:opacity .3s ease}
 <script>
 /* PARTIX core: Supabase client and shared helpers (public publishable key only; never a service-role key) */
 window.__ENV=window.__ENV&&window.__ENV.SUPABASE_URL?window.__ENV:{SUPABASE_URL:"https://gzlfzelhdxvspruzqxjw.supabase.co",SUPABASE_ANON_KEY:"sb_publishable_LvaaYkkNQtbKHweXc_rQ7A_497uIhNe"};
+const BOOT_HASH=location.hash;
 const ENV=window.__ENV||{};const sb=supabase.createClient(ENV.SUPABASE_URL,ENV.SUPABASE_ANON_KEY,window.__AUTHKEY?{auth:{storageKey:window.__AUTHKEY}}:undefined);
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -279,7 +285,8 @@ const curPath=()=>location.hash.slice(1)||'/';
 function go(p){if(location.hash==='#'+p)return route();location.hash=p}
 function goSection(id){const home=curPath()==='/';if(!home)go('/');setTimeout(()=>{const t=document.getElementById(id);t&&t.scrollIntoView()},home?0:500);return false}
 addEventListener('hashchange',route);
-async function route(){const p=curPath().split('#')[0].replace(/\/$/,'')||'/';if(!AUTH.ready)await refreshAuth();stopPoll();stopCam();if(dlg.open)dlg.close();scrollTo(0,0);
+async function route(){const p=curPath().split('#')[0].split('?')[0].replace(/\/$/,'')||'/';if(!AUTH.ready)await refreshAuth();stopPoll();stopCam();if(dlg.open)dlg.close();scrollTo(0,0);
+ if(p.startsWith('/auth/')||(AUTHRET&&!AUTHRET.used))return authPage(p.startsWith('/auth/')?p:'/auth/confirm');
  const ck=p.match(/^\/checkout\/([0-9a-f-]{36})$/);if(ck)return checkoutPage(ck[1]);
  const m=p.match(/^\/events?\/([0-9a-f-]{36})$/);if(m)return eventPage(m[1]);
  if(['/terms','/privacy','/refunds'].includes(p))return policyPage(p);
@@ -289,7 +296,7 @@ async function route(){const p=curPath().split('#')[0].replace(/\/$/,'')||'/';if
 /* ---------- public shell ---------- */
 let SET={};
 function setNav(o){const l=$('#lk'),b=$('#bg');if(!l||!b)return;l.classList.toggle('open',o);b.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu')}
-function toggleNav(){const l=$('#lk');setNav(!(l&&l.classList.contains('open')))}
+function toggleNav(){const hs=$('#hd-side');if(hs&&window.HD_DRAWER)return window.HD_DRAWER(!hs.classList.contains('open'));const l=$('#lk');setNav(!(l&&l.classList.contains('open')))}
 function closeNav(){setNav(false)}
 addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});addEventListener('resize',()=>{if(innerWidth>860)closeNav()});
 function shell(html){$('#app').innerHTML=`<nav><div class="wrap"><a href="#/" class="logo">PARTIX</a><button class="burger" id="bg" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lk" onclick="toggleNav()"><span class="bl"></span><span class="bl"></span><span class="bl"></span></button>
@@ -497,12 +504,43 @@ function needHost(){
  return true}
 
 /* ---------- login ---------- */
+/* ---------- email confirmation + password reset ----------
+   Emails link to  #/auth/confirm?token_hash=...&type=...  (see partix-email-setup.md). Nothing is verified until the person
+   presses the button, so mail-security scanners that only open links cannot use the one-time token up. */
+const SITE_URL=location.origin+location.pathname;
+const AUTHRET=(()=>{const h=BOOT_HASH.slice(1);if(!/^(access_token|error|error_code|error_description)=/.test(h))return null;const q=new URLSearchParams(h);return{err:q.get('error_code')||q.get('error'),type:q.get('type'),ok:!!q.get('access_token')}})();
+const authCard=(ic,title,body,extra,bad)=>shell(`<section class="hostwrap"><div class="hostcard rv" style="text-align:center"><div class="logo" style="margin-bottom:14px">PARTIX</div><div aria-hidden="true" style="font-size:40px;line-height:1;margin-bottom:10px;${bad?'color:#ff6b73':'color:#34d399'}">${ic}</div><h2 style="margin-bottom:8px">${title}</h2><p style="color:var(--mu);font-size:15px;margin-bottom:18px">${body}</p>${extra||''}</div></section>`);
+const resendBox=()=>`<form id="rsf" novalidate style="text-align:left"><label for="rse">Email address</label><input id="rse" type="email" autocomplete="email" placeholder="you@example.com"><p id="rsm" class="hmsg err" role="alert" hidden></p><button class="btn full" style="margin-top:12px">Send a new confirmation email</button></form><p style="margin-top:14px;font-size:14px"><a href="#/login" style="color:#fff;text-decoration:underline">Already confirmed? Log in</a></p>`;
+function wireResend(){const f=$('#rsf');if(!f)return;f.onsubmit=async e=>{e.preventDefault();const em=$('#rse').value.trim().toLowerCase(),b=$('button.btn',f);say('rsm','');if(!EMAIL_RX.test(em))return say('rsm','Enter a valid email address.');
+ busy(b,1);const {error}=await sb.auth.resend({type:'signup',email:em,options:{emailRedirectTo:SITE_URL}});busy(b,0,'Send a new confirmation email');
+ if(error)return say('rsm',/rate|seconds|many/i.test(error.message)?'Please wait a minute before requesting another email.':'We could not send the email. Please try again.');say('rsm','If that address has an unconfirmed account, a new email is on its way.','ok')}}
+const badLink=(type)=>{authCard('!',type==='recovery'?'Reset link not valid':'Confirmation link not valid','This link is invalid, has expired or has already been used. Links can only be used once.',type==='recovery'?'<a class="btn full" href="#/auth/reset">Request a new reset link</a>':resendBox(),1);wireResend()};
+const netErr=()=>authCard('!','Could not reach PARTIX','Check your internet connection and open the link again.','<button class="btn full" onclick="route()">Try again</button>',1);
+async function authDest(){await refreshAuth();const host=AUTH.user?.user_metadata?.account_type==='host';return AUTH.admin?{to:'/',label:'Go to home'}:host?(AUTH.host?{to:'/host/dashboard',label:'Go to Host Dashboard'}:{to:'/host/setup',label:'Continue Host setup'}):{to:'/account',label:'Go to my account'}}
+async function verifiedPage(){const d=await authDest();authCard('✓','Email verified successfully','Your PARTIX account is confirmed and you are signed in.',`<a class="btn full" href="#${d.to}">${d.label}</a>`);setTimeout(()=>{if(location.hash.startsWith('#/auth/'))go(d.to)},3000)}
+function newPasswordPage(){authCard('✓','Choose a new password','Enter a new password for your PARTIX account.',`<form id="npf" novalidate style="text-align:left"><label for="np1">New password</label><input id="np1" type="password" autocomplete="new-password" placeholder="At least 8 characters"><p id="npm" class="hmsg err" role="alert" hidden></p><button class="btn full" style="margin-top:12px">Save password</button></form>`);
+ $('#npf').onsubmit=async e=>{e.preventDefault();const v=$('#np1').value,b=$('button.btn',e.target);say('npm','');if(v.length<8)return say('npm','Password must be at least 8 characters.');busy(b,1);const {error}=await sb.auth.updateUser({password:v});busy(b,0,'Save password');if(error)return say('npm',msg(error));toast('Password updated');sb.auth.signOut({scope:'others'}).catch(()=>{});const d=await authDest();go(d.to)}}
+function resetRequestPage(){authCard('✉','Forgot your password?','Enter your email and we will send you a link to choose a new one.',`<form id="rqf" novalidate style="text-align:left"><label for="rqe">Email address</label><input id="rqe" type="email" autocomplete="email" placeholder="you@example.com"><p id="rqm" class="hmsg err" role="alert" hidden></p><button class="btn full" style="margin-top:12px">Send reset link</button></form><p style="margin-top:14px;font-size:14px"><a href="#/login" style="color:#fff;text-decoration:underline">Back to login</a></p>`);
+ $('#rqf').onsubmit=async e=>{e.preventDefault();const em=$('#rqe').value.trim().toLowerCase(),b=$('button.btn',e.target);say('rqm','');if(!EMAIL_RX.test(em))return say('rqm','Enter a valid email address.');busy(b,1);const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:SITE_URL});busy(b,0,'Send reset link');
+  if(error&&/rate|seconds|many/i.test(error.message))return say('rqm','Please wait a minute before requesting another email.');say('rqm','If an account exists for that address, a reset link is on its way.','ok')}}
+async function authPage(p){
+ if(p==='/auth/reset')return resetRequestPage();
+ if(p==='/auth/new-password')return AUTH.user?newPasswordPage():go('/login');
+ if(AUTHRET&&!AUTHRET.used){AUTHRET.used=1;if(AUTHRET.err)return badLink(AUTHRET.type);return AUTHRET.type==='recovery'?newPasswordPage():verifiedPage()}
+ const q=new URLSearchParams(curPath().split('?')[1]||''),th=q.get('token_hash'),ty=q.get('type')||'signup';
+ if(!th||!['signup','email','recovery','invite','magiclink','email_change'].includes(ty))return AUTH.user&&!th?go('/account'):badLink(ty);
+ const rec=ty==='recovery';
+ authCard(rec?'🔒':'✉',rec?'Reset your password':'Confirm your email',rec?'Press the button to choose a new password.':'Press the button to finish creating your PARTIX account.',`<button class="btn full" id="vfy">${rec?'Continue':'Confirm my email'}</button><p id="vm" class="hmsg err" role="alert" hidden></p>`);
+ $('#vfy').onclick=async()=>{const b=$('#vfy');busy(b,1);const {error}=await sb.auth.verifyOtp({token_hash:th,type:ty});
+  if(error){busy(b,0);return /fetch|network|failed/i.test(error.message)||error.status===0?netErr():badLink(ty)}
+  rec?newPasswordPage():verifiedPage()}}
+
 function loginPage(){
  shell(`<section class="hostwrap"><div class="hostcard rv"><div class="logo" style="margin-bottom:14px">PARTIX</div>
 <h2 style="margin-bottom:6px">Log in</h2><p style="color:var(--mu);font-size:15px;margin-bottom:20px">Customers and Hosts log in here.</p>
 <form id="lf" novalidate><label for="le">Email address</label><input id="le" name="e" type="email" autocomplete="username" placeholder="you@example.com">
 <label for="lp">Password</label><div class="pw"><input id="lp" name="p" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" class="pwt" onclick="pwToggle('lp',this)">Show</button></div>
-<p id="lm" class="hmsg err" role="alert" hidden></p><button class="btn full" style="margin-top:14px">Log in</button></form>
+<p id="lm" class="hmsg err" role="alert" hidden></p><p style="text-align:right;margin-top:8px;font-size:13px"><a href="#/auth/reset" style="color:var(--mu)">Forgot password?</a></p><button class="btn full" style="margin-top:10px">Log in</button></form>
 <p style="text-align:center;margin-top:18px;font-size:14px;color:var(--mu)">New to PARTIX? <a href="#/register" style="color:#fff;text-decoration:underline">Create an account</a></p>
 <p style="text-align:center;margin-top:10px;font-size:13px"><a href="#/" style="color:var(--mu)">Back to events</a></p></div></section>`);
  $('#lf').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('button.btn',f),em=f.e.value.trim().toLowerCase();say('lm','');
@@ -579,9 +617,9 @@ function registerPage(type){
  f.onsubmit=async e=>{e.preventDefault();say('rm','');const t=kind(),n=f.n.value.trim(),em=f.e.value.trim().toLowerCase(),pw=f.p.value,b=$('#rsub');
   if(n.length<2)return say('rm','Please enter your full name.');if(!EMAIL_RX.test(em))return say('rm','Please enter a valid email address.');if(pw.length<8)return say('rm','Your password must be at least 8 characters.');
   const bv=t==='host'?bankValues():null;if(bv){const be=bankError(bv);if(be)return say('rm',be)}
-  busy(b,1);const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:n,account_type:t}}});
+  busy(b,1);const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:SITE_URL,data:{full_name:n,account_type:t}}});
   if(error){busy(b,0,t==='host'?'Create Host account':'Create account');return say('rm',/registered|exists/i.test(error.message)?'An account with this email already exists. Please log in.':msg(error))}
-  if(!data.session){busy(b,0);f.hidden=true;$('#rm').insertAdjacentHTML('afterend',`<div class="hmsg ok" style="margin-top:12px">Account created. Check <b>${esc(em)}</b> for a confirmation link${t==='host'?', then log in to finish your Host setup (you will enter your bank details there)':''}.</div><a class="btn full" href="#/login" style="margin-top:14px">Go to login</a>`);$('#rm').hidden=true;return}
+  if(!data.session){busy(b,0);f.hidden=true;$('#rm').insertAdjacentHTML('afterend',`<div class="hmsg ok" style="margin-top:12px">Account created. Check <b>${esc(em)}</b> for a confirmation link${t==='host'?', then log in to finish your Host setup (you will enter your bank details there)':''}.</div><a class="btn full" href="#/login" style="margin-top:14px">Go to login</a><p style="margin-top:12px;font-size:13px"><a href="#/auth/confirm" style="color:var(--mu);text-decoration:underline">Did not get the email? Send it again</a></p>`);$('#rm').hidden=true;return}
   if(t==='host'){const er=await submitBank(n,bv);
    if(er){await refreshAuth();busy(b,0,'Create Host account');toast('Account created, but your Host setup did not finish: '+er,1);go('/host/setup');return}
    await refreshAuth();busy(b,0);toast('Host account created. Your bank details are pending verification');return go('/host/dashboard')}
@@ -827,7 +865,7 @@ function hdDecorate(){
  const bar=document.createElement('div');bar.className='hd-bar';bar.innerHTML='<button type="button" class="hd-burger" aria-label="Open dashboard navigation" aria-expanded="false" aria-controls="hd-side"><span></span><span></span><span></span></button><b></b>';
  main.insertBefore(bar,main.firstChild);main.insertBefore(wel,bar.nextSibling);
  hd.classList.add('hd-lay');hd.append(side,main,scrim);
- const drawer=o=>{side.classList.toggle('open',o);scrim.classList.toggle('open',o);document.documentElement.classList.toggle('hd-lock',o);$('.hd-burger',bar).setAttribute('aria-expanded',o?'true':'false')};
+ const drawer=o=>{side.classList.toggle('open',o);scrim.classList.toggle('open',o);document.documentElement.classList.toggle('hd-lock',o);$('.hd-burger',bar).setAttribute('aria-expanded',o?'true':'false');const nb=$('#bg');if(nb){nb.classList.toggle('open',o);nb.setAttribute('aria-expanded',o?'true':'false');nb.setAttribute('aria-label',o?'Close menu':'Open menu')}};window.HD_DRAWER=drawer;
  const show=k=>{HVIEW=k;Object.keys(V).forEach(x=>V[x].forEach(el=>el&&el.classList.toggle('hd-off',x!==k)));
   $$('button[data-v]',side).forEach(b=>b.classList.toggle('on',b.dataset.v===k));$('b',bar).textContent=VT[k];drawer(false);
   if(k==='set'&&!set.dataset.r){set.dataset.r=1;hdSettings(set)}};
