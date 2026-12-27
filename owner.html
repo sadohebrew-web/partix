@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>PARTIXS | Platform Owner</title>
+<title>PARTIXX | Platform Owner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -61,7 +61,7 @@ dialog{margin:auto;border:1px solid var(--line);border-radius:20px;background:#0
 .tabs{overflow-x:auto;flex-wrap:nowrap}.tabs button{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ===== Frontend redesign: Sora headings + DM Sans body, Ekotix-style landing layout in Partixs colours ===== */
+/* ===== Frontend redesign: Sora headings + DM Sans body, Ekotix-style landing layout in Partixx colours ===== */
 body{font-family:'DM Sans',system-ui,sans-serif}
 h1,h2,h3,.logo,.eyebrow,.tg{font-family:Sora,system-ui,sans-serif}
 .btn,input,select,textarea,.chip,.tabs button,summary{font-family:'DM Sans',system-ui,sans-serif}
@@ -98,7 +98,7 @@ h1,h2,h3,.logo,.eyebrow,.tg{font-family:Sora,system-ui,sans-serif}
 @media(max-width:640px){.search{flex-wrap:wrap}.search #sq{flex:1 1 100%}.search #sd{max-width:none!important;flex:1 1 0;min-width:0}.search .btn{flex:none;padding:12px 20px}.search input{margin:0}}
 .pw{position:relative;margin:6px 0 12px}.pw input{margin:0}.pwt{top:50%;transform:translateY(-50%)}
 
-/* ===== PARTIX Owner Admin v2: sidebar layout (admin page only) ===== */
+/* ===== PARTIXX Owner Admin v2: sidebar layout (admin page only) ===== */
 html,body{overflow-x:hidden}
 .ad{display:flex;min-height:100vh}.mn{flex:1;min-width:0;display:flex;flex-direction:column}
 .sb{position:fixed;inset:0 auto 0 0;width:272px;max-width:86vw;z-index:60;background:linear-gradient(180deg,#0a120e,#050706);border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .28s ease;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
@@ -140,7 +140,7 @@ td .row{flex-wrap:nowrap;gap:6px}td{vertical-align:top}.ra{display:flex;justify-
 <script>
 window.__AUTHKEY='partixs-owner-auth';
 
-/* PARTIXS core: Supabase client and shared helpers (public publishable key only; never a service-role key) */
+/* PARTIXX core: Supabase client and shared helpers (public publishable key only; never a service-role key) */
 window.__ENV=window.__ENV&&window.__ENV.SUPABASE_URL?window.__ENV:{SUPABASE_URL:"https://gzlfzelhdxvspruzqxjw.supabase.co",SUPABASE_ANON_KEY:"sb_publishable_LvaaYkkNQtbKHweXc_rQ7A_497uIhNe"};
 const ENV=window.__ENV||{};const sb=supabase.createClient(ENV.SUPABASE_URL,ENV.SUPABASE_ANON_KEY,window.__AUTHKEY?{auth:{storageKey:window.__AUTHKEY}}:undefined);
 const $=(s,r=document)=>r.querySelector(s);
@@ -159,9 +159,9 @@ function busy(b,on,txt){b.disabled=on;if(on){b._t=b.innerHTML;b.innerHTML='<span
 const dlg=$('#dlg');let POLL;const stopPoll=()=>clearInterval(POLL);
 function csv(rows,name){const q=v=>{let t=String(v??'');if(/^[=+\-@]/.test(t))t="'"+t;return'"'+t.replace(/"/g,'""')+'"'};const t=rows.map(r=>r.map(q).join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download=name;a.click()}
 
-/* PARTIXS admin code: used by owner.html ONLY. Organisers have a separate read-only page with none of this code. */
+/* PARTIXX admin code: used by owner.html ONLY. Organisers have a separate read-only page with none of this code. */
 let ROLE='';
-function adminShell(title,body){$('#app').innerHTML=`<div class="wrap rv"><div class="bar"><span class="logo">PARTIXS</span><b>${title}</b><button class="btn ghost sm" onclick="logout()">Log out</button></div><div id="ab">${body}</div></div>`}
+function adminShell(title,body){$('#app').innerHTML=`<div class="wrap rv"><div class="bar"><span class="logo">PARTIXX</span><b>${title}</b><button class="btn ghost sm" onclick="logout()">Log out</button></div><div id="ab">${body}</div></div>`}
 async function logout(){stopPoll();await sb.auth.signOut();location.reload()}
 
 /* ---------- EVENT MANAGER ---------- */
@@ -275,7 +275,7 @@ async function tmLoad(){const [s,o,r]=await Promise.all([sb.rpc('admin_stats'),s
  if(s.error)return toast(msg(s.error),1);TM.st=s.data;TM.od=o.data||[];TM.rf=r.data||[]}
 function tmRender(){stopCam();const t=TM.tab;$('#ab').innerHTML=`<div class="tabs">${['overview','orders','refunds','scan','audit','payment'].map(x=>`<button class="${x===t?'on':''}" onclick="TM.tab='${x}';tmRender()">${x==='scan'?'Check-in':x[0].toUpperCase()+x.slice(1)}</button>`).join('')}</div><div id="tv"></div>`;({overview:tmOver,orders:tmOrders,refunds:tmRefunds,scan:tmScan,audit:tmAudit,payment:tmPay})[t]()}
 function tmOver(){const s=TM.st;const evs=[...new Map(s.categories.map(c=>[c.event_id,c])).values()];
- $('#tv').innerHTML=`<small style="color:var(--mu)">Auto-refreshes every 15s. Only approved payments count as sales; refunds are excluded.</small><div class="stats">${[['Tickets sold',s.tickets_sold],['Checked in',s.checked_in],['Successful orders',s.orders_approved],['Pending payments',s.orders_pending],['Rejected payments',s.orders_rejected],['Refunded orders',s.orders_refunded],['Open refunds',s.refunds_open],['Confirmed revenue',money(s.revenue)],['PARTIXS fee',money(s.platform_fee)],['Organiser net',money(s.organiser_net)]].map(x=>`<div class="card stat"><small style="color:var(--mu)">${x[0]}</small><b class="grad">${x[1]}</b></div>`).join('')}</div>
+ $('#tv').innerHTML=`<small style="color:var(--mu)">Auto-refreshes every 15s. Only approved payments count as sales; refunds are excluded.</small><div class="stats">${[['Tickets sold',s.tickets_sold],['Checked in',s.checked_in],['Successful orders',s.orders_approved],['Pending payments',s.orders_pending],['Rejected payments',s.orders_rejected],['Refunded orders',s.orders_refunded],['Open refunds',s.refunds_open],['Confirmed revenue',money(s.revenue)],['PARTIXX fee',money(s.platform_fee)],['Organiser net',money(s.organiser_net)]].map(x=>`<div class="card stat"><small style="color:var(--mu)">${x[0]}</small><b class="grad">${x[1]}</b></div>`).join('')}</div>
  <div class="card tbl"><table><tr><th>Event</th><th>Category</th><th>Sold</th><th>Remaining</th></tr>${s.categories.map(c=>`<tr><td>${esc(c.event)}</td><td>${esc(c.name)}</td><td>${c.sold}</td><td>${c.remaining}</td></tr>`).join('')||'<tr><td colspan=4 class="ph">No ticket categories yet</td></tr>'}</table></div>
  <div class="card" style="margin-top:16px"><h3 style="margin-bottom:8px">Platform fee per event (%)</h3>${evs.map(c=>`<div class="row" style="margin-bottom:6px"><span style="min-width:180px">${esc(c.event)}</span><input type="number" min="0" max="100" step="0.5" value="${c.fee_percent}" id="fee${c.event_id}" style="width:90px;margin:0"><button class="btn sm" onclick="setFee('${c.event_id}',this)">Save</button></div>`).join('')||'<span class="ph">No events yet</span>'}</div>`}
 async function setFee(id,b){const v=Number($('#fee'+id).value);busy(b,1);const {error}=await sb.rpc('set_event_fee',{p_event:id,p_pct:v});busy(b,0,'Save');if(error)return toast(msg(error),1);toast('Fee updated');await tmLoad();tmRender()}
@@ -307,14 +307,14 @@ async function tmPay(){const {data:s}=await sb.from('event_settings').select('*'
  $('#tv').innerHTML=`<form class="card" id="pf" style="max-width:480px"><h3 style="margin-bottom:10px">Bank transfer details</h3><label>Bank name</label><input name="b" value="${esc(S.bank_name||'')}"><label>Account name</label><input name="n" value="${esc(S.account_name||'')}"><label>Account number</label><input name="a" value="${esc(S.account_number||'')}"><label>Payment note</label><textarea name="t">${esc(S.payment_note||'')}</textarea><button class="btn">Save</button></form>`;
  $('#pf').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('button',f);busy(b,1);const {error}=await sb.rpc('set_payment_settings',{p_bank:f.b.value,p_name:f.n.value,p_number:f.a.value,p_note:f.t.value});busy(b,0,'Save');if(error)return toast(msg(error),1);toast('Saved')}}
 
-/* PARTIXS owner.html: platform administrators. The owner has full access; event_manager and ticket_manager keep their limited views. */
+/* PARTIXX owner.html: platform administrators. The owner has full access; event_manager and ticket_manager keep their limited views. */
 let OW={tab:'events'};
 const TABS={owner:[['events','Events'],['sales','Orders & sales'],['organisers','Organisers'],['hosts','Hosts'],['banks','Bank verification'],['withdrawals','Withdrawals'],['users','Users & roles']],event_manager:[['events','Events']],ticket_manager:[['sales','Orders & sales']]};
 const TITLE={owner:'Platform Owner',event_manager:'Event Manager',ticket_manager:'Ticket Manager'};
 async function boot(){const {data:{session}}=await sb.auth.getSession();if(!session)return ownLogin();
  const {data:r}=await sb.rpc('admin_role');if(!r)return denied();start(r)}
 function denied(){adminShell('Platform administration','<div class="card" style="max-width:520px"><h3>Not a platform administrator</h3><p style="color:var(--mu);margin-top:8px">This account cannot use the owner dashboard.</p></div>')}
-function ownLogin(){$('#app').innerHTML=`<div class="wrap rv"><div class="card" style="max-width:400px;margin:12vh auto"><div class="logo" style="margin-bottom:12px">PARTIXS</div><h3 style="margin-bottom:10px">Platform owner login</h3><form id="lf"><label>Email</label><input name="e" type="email" required autocomplete="username"><label>Password</label><input name="p" type="password" required autocomplete="current-password"><button class="btn" style="width:100%">Log in</button></form></div></div>`;
+function ownLogin(){$('#app').innerHTML=`<div class="wrap rv"><div class="card" style="max-width:400px;margin:12vh auto"><div class="logo" style="margin-bottom:12px">PARTIXX</div><h3 style="margin-bottom:10px">Platform owner login</h3><form id="lf"><label>Email</label><input name="e" type="email" required autocomplete="username"><label>Password</label><input name="p" type="password" required autocomplete="current-password"><button class="btn" style="width:100%">Log in</button></form></div></div>`;
  $('#lf').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('button',f);busy(b,1);
   const {error}=await sb.auth.signInWithPassword({email:f.e.value,password:f.p.value});if(error){busy(b,0,'Log in');return toast(msg(error),1)}
   const {data:r}=await sb.rpc('admin_role');busy(b,0,'Log in');
@@ -345,7 +345,7 @@ async function bankDecide(id,d,b){let reason=null;
  busy(b,1);const {error}=await sb.rpc('owner_review_bank',{p_organiser:id,p_decision:d,p_reason:reason});busy(b,0);
  if(error)return toast(msg(error),1);toast(d==='approve'?'Bank details approved':'Bank details rejected');ownBanks()}
 async function ownWd(){const {data,error}=await sb.rpc('owner_withdrawals');if(error)return toast(msg(error),1);
- $('#ab').innerHTML=`<div class="card tbl"><table><tr><th>Host</th><th>Amount</th><th>Pay to</th><th>Requested</th><th>Status</th><th>Reference</th><th></th></tr>${(data||[]).map(w=>`<tr><td>${esc(w.host_name)}<br><small class="ph">${esc(w.host_email||'')}</small></td><td><b>${money(w.amount)}</b></td><td>${esc(w.account_name)}<br><small>${esc(w.bank_name)} · <code>${esc(w.account_number)}</code></small></td><td>${fdate(w.requested_at)}</td><td><span class="st ${stc(w.status)}">${esc(w.status)}</span></td><td>${esc(w.payout_reference||'')}${w.note?`<br><small class="ph">${esc(w.note)}</small>`:''}</td><td class="row">${w.status==='requested'?`<button class="btn sm" onclick="wdDecide('${w.id}','paid',this)">Mark paid</button><button class="btn bad sm" onclick="wdDecide('${w.id}','rejected',this)">Reject</button>`:''}</td></tr>`).join('')||'<tr><td colspan=7 class="ph">No withdrawal requests yet</td></tr>'}</table><p class="ph" style="margin:10px">PARTIX pays hosts manually. Transfer the money first, then mark the request paid with your transfer reference.</p></div>`}
+ $('#ab').innerHTML=`<div class="card tbl"><table><tr><th>Host</th><th>Amount</th><th>Pay to</th><th>Requested</th><th>Status</th><th>Reference</th><th></th></tr>${(data||[]).map(w=>`<tr><td>${esc(w.host_name)}<br><small class="ph">${esc(w.host_email||'')}</small></td><td><b>${money(w.amount)}</b></td><td>${esc(w.account_name)}<br><small>${esc(w.bank_name)} · <code>${esc(w.account_number)}</code></small></td><td>${fdate(w.requested_at)}</td><td><span class="st ${stc(w.status)}">${esc(w.status)}</span></td><td>${esc(w.payout_reference||'')}${w.note?`<br><small class="ph">${esc(w.note)}</small>`:''}</td><td class="row">${w.status==='requested'?`<button class="btn sm" onclick="wdDecide('${w.id}','paid',this)">Mark paid</button><button class="btn bad sm" onclick="wdDecide('${w.id}','rejected',this)">Reject</button>`:''}</td></tr>`).join('')||'<tr><td colspan=7 class="ph">No withdrawal requests yet</td></tr>'}</table><p class="ph" style="margin:10px">PARTIXX pays hosts manually. Transfer the money first, then mark the request paid with your transfer reference.</p></div>`}
 async function wdDecide(id,d,b){let ref=null,note=null;
  if(d==='paid'){ref=prompt('Enter the transfer reference you used to pay this host:');if(ref===null)return;if(!ref.trim())return toast('A transfer reference is required',1)}
  else{note=prompt('Reason for rejecting (optional):');if(note===null)return}
@@ -357,7 +357,7 @@ async function ownUsers(){const {data,error}=await sb.rpc('owner_users');if(erro
 async function setRole(id,b){const v=$('#rl_'+id).value||null;if(!confirm(v?`Give this account the "${v}" role?`:'Remove all staff access from this account?'))return;
  busy(b,1);const {error}=await sb.rpc('owner_set_admin_role',{p_user:id,p_role:v});busy(b,0,'Apply');if(error)return toast(msg(error),1);toast('Role updated');ownUsers()}
 
-/* ===== PARTIX Owner Admin v2: sidebar shell, dashboard and management pages. Reuses the existing renderers (events editor, hosts, banks, withdrawals, scanner). ===== */
+/* ===== PARTIXX Owner Admin v2: sidebar shell, dashboard and management pages. Reuses the existing renderers (events editor, hosts, banks, withdrawals, scanner). ===== */
 const IC={home:'M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',users:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 8 0 0 1 16 0',cal:'M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z',tix:'M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 1 0-6V6H3z',card:'M3 6h18v12H3zM3 10h18',cash:'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',chart:'M4 20V10m6 10V4m6 16v-7m4 7H2',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',cog:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 12h2m12 0h2M12 4v2m0 12v2',out:'M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4m7 14l5-5-5-5m5 5H9',bell:'M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9m4 13a2 2 0 0 0 4 0',menu:'M4 6h16M4 12h16M4 18h16'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]||IC.home}"/></svg>`;
 const NAV=[['Overview',[['dash','Overview','home']]],
@@ -378,8 +378,8 @@ const ago=d=>d?new Date(d).toLocaleString([],{dateStyle:'medium',timeStyle:'shor
 const mask=a=>a?'••••••'+String(a).slice(-4):'—';
 function shell(r){const ok=r==='owner'?null:ALLOW[r]||[];
  const nav=NAV.map(([g,it])=>{const l=it.filter(x=>!ok||ok.includes(x[0]));return l.length?`<div class="ng"><h4>${g}</h4>${l.map(x=>`<button class="ni" data-k="${x[0]}" onclick="go('${x[0]}')">${ic(x[2])}<span>${x[1]}</span></button>`).join('')}</div>`:''}).join('');
- $('#app').innerHTML=`<div class="ad"><aside class="sb" id="sb" aria-label="Admin navigation"><div class="sbh"><span class="logo">PARTIXS</span><button class="x" onclick="closeNav()" aria-label="Close menu">✕</button></div>${nav}<div class="ng"><h4>Session</h4><button class="ni lo" onclick="logout()">${ic('out')}<span>Logout</span></button></div></aside><div class="ov" id="ov" onclick="closeNav()"></div>
- <div class="mn"><header class="th"><button class="hb2" onclick="openNav()" aria-label="Open menu">${ic('menu')}</button><span class="logo m">PARTIXS</span><h1 id="pt"></h1><span class="sp"></span>${r==='owner'?`<div class="bw"><button class="bb" onclick="ntToggle()" aria-label="Notifications">${ic('bell')}<i id="nb" style="display:none">0</i></button><div class="np" id="np"></div></div>`:''}<span class="who">${esc(TITLE[r]||'Admin')}</span><button class="btn ghost sm" onclick="logout()">Log out</button></header><main id="ab"></main></div></div>`;
+ $('#app').innerHTML=`<div class="ad"><aside class="sb" id="sb" aria-label="Admin navigation"><div class="sbh"><span class="logo">PARTIXX</span><button class="x" onclick="closeNav()" aria-label="Close menu">✕</button></div>${nav}<div class="ng"><h4>Session</h4><button class="ni lo" onclick="logout()">${ic('out')}<span>Logout</span></button></div></aside><div class="ov" id="ov" onclick="closeNav()"></div>
+ <div class="mn"><header class="th"><button class="hb2" onclick="openNav()" aria-label="Open menu">${ic('menu')}</button><span class="logo m">PARTIXX</span><h1 id="pt"></h1><span class="sp"></span>${r==='owner'?`<div class="bw"><button class="bb" onclick="ntToggle()" aria-label="Notifications">${ic('bell')}<i id="nb" style="display:none">0</i></button><div class="np" id="np"></div></div>`:''}<span class="who">${esc(TITLE[r]||'Admin')}</span><button class="btn ghost sm" onclick="logout()">Log out</button></header><main id="ab"></main></div></div>`;
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});document.addEventListener('click',e=>{const p=$('#np');if(p&&p.classList.contains('on')&&!e.target.closest('.bw'))p.classList.remove('on')})}
 function openNav(){$('#sb').classList.add('open');$('#ov').classList.add('on');document.body.classList.add('noscroll')}
 function closeNav(){const s=$('#sb');if(!s)return;s.classList.remove('open');$('#ov').classList.remove('on');document.body.classList.remove('noscroll')}
@@ -410,7 +410,7 @@ async function lp(cfg,page=0){LP.cfg=cfg;LP.page=page;
  catch(e){$('#lt').innerHTML=`<div class="card err">${esc(msg(e))} <button class="btn sm" onclick="lp(LP.cfg,${page})">Retry</button></div>`}}
 const lpGo=n=>lp(LP.cfg,n);
 function lpCsv(){const c=LP.cfg;if(!c||!(LP.rows||[]).length)return toast('Nothing to export on this page',1);const d=document.createElement('div'),t=h=>{d.innerHTML=h;return d.textContent.trim()};
- csv([c.cols.map(x=>x[0]),...LP.rows.map(r=>c.cols.map(x=>t(x[1](r))))],'partix-'+CUR+'.csv')}
+ csv([c.cols.map(x=>x[0]),...LP.rows.map(r=>c.cols.map(x=>t(x[1](r))))],'partixx-'+CUR+'.csv')}
 const chips=(items,cur,fn)=>`<div class="ch">${items.map(x=>`<button class="${x[0]===cur?'on':''}" onclick="${fn}('${x[0]}')">${x[1]}</button>`).join('')}</div>`;
 const sl=(o,from,to)=>o.slice(from,to);
 const slice=(arr,p)=>({rows:arr.slice(p.page*PS,p.page*PS+PS),total:arr.length});
@@ -513,7 +513,7 @@ async function pgReport(m){const d=await dashData(),c=d.cards;let body='';
  $('#ab').innerHTML=`${dayChips('rptDays')}<div class="kp"><div class="kc"><small>Confirmed orders</small><b>${c.orders}</b></div><div class="kc"><small>Tickets sold</small><b>${c.tickets}</b></div><div class="kc"><small>Gross revenue</small><b>${money(c.gross)}</b></div><div class="kc"><small>Service fees</small><b>${money(c.fees)}</b></div><div class="kc"><small>Platform commission</small><b>${money(c.commission)}</b></div><div class="kc"><small>Host earnings</small><b>${money(c.host_earnings)}</b></div></div>
  <div class="cg"><div class="card"><h3>${rev?'Revenue':'Tickets sold'} by day</h3>${bars(d.sales,rev?'revenue':'tickets',rev?money:null)}</div>${rev?`<div class="card"><h3>Service fees by day</h3>${bars(d.sales,'fees',money)}</div>`:`<div class="card"><h3>Customer growth</h3>${bars(d.users_series,'n')}</div><div class="card"><h3>Event growth</h3>${bars(d.events_series,'n')}</div>`}</div>
  <div class="row" style="margin:6px 0 10px"><button class="btn ghost sm" onclick="rptCsv()">Export CSV</button></div>${RPT.rows.length?`<div class="card tbl"><table><tr>${RPT.H.map(x=>`<th>${x}</th>`).join('')}</tr>${RPT.rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</table></div>`:'<div class="card empty2"><b>No confirmed sales in this period</b></div>'}`}
-let RPT={H:[],rows:[]};const rptDays=v=>{DASH.days=v;go(CUR)};const rptCsv=()=>RPT.rows.length?csv([RPT.H,...RPT.rows],'partix-'+CUR+'.csv'):toast('Nothing to export',1);
+let RPT={H:[],rows:[]};const rptDays=v=>{DASH.days=v;go(CUR)};const rptCsv=()=>RPT.rows.length?csv([RPT.H,...RPT.rows],'partixx-'+CUR+'.csv'):toast('Nothing to export',1);
 
 /* ---------- Administration ---------- */
 async function pgAdmins(){const u=await rpc('owner_users'),ad=u.filter(x=>x.admin_role),cand=u.filter(x=>!x.admin_role&&!x.host_id);
@@ -531,7 +531,7 @@ let LOGS=[];function logView(id){const a=LOGS.find(x=>x.id===id);modal(`<h3>${es
 
 /* ---------- Settings ---------- */
 async function pgSet(m){const {data:S}=await sb.from('event_settings').select('*').eq('id',1).maybeSingle(),s=S||{};
- if(m==='s_gen')$('#ab').innerHTML=`<div class="card" style="max-width:640px"><h3>General</h3>${[['Platform name','PARTIXS'],['Service fee','15% on every ticket order (fixed in the database)'],['Support email',s.contact_email||'Not set'],['Support phone',s.contact_phone||'Not set']].map(r=>`<div class="ra"><span>${r[0]}</span><span>${esc(r[1])}</span></div>`).join('')}<p class="ph" style="margin-top:10px">Change contact details under Support Information and the payment account under Payment Settings.</p></div>`;
+ if(m==='s_gen')$('#ab').innerHTML=`<div class="card" style="max-width:640px"><h3>General</h3>${[['Platform name','PARTIXX'],['Service fee','15% on every ticket order (fixed in the database)'],['Support email',s.contact_email||'Not set'],['Support phone',s.contact_phone||'Not set']].map(r=>`<div class="ra"><span>${r[0]}</span><span>${esc(r[1])}</span></div>`).join('')}<p class="ph" style="margin-top:10px">Change contact details under Support Information and the payment account under Payment Settings.</p></div>`;
  else if(m==='s_fee'){const e=await rpc('owner_events');$('#ab').innerHTML=`<div class="card" style="max-width:640px;margin-bottom:16px"><h3>Platform service fee: 15%</h3><p class="ph" style="margin-top:6px">Added to each order and shown separately at checkout. This page only displays the fee. It does not change how fees are calculated.</p></div><div class="card tbl"><table><tr><th>Event</th><th>Host</th></tr>${e.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.host||'Platform owner')}</td></tr>`).join('')||'<tr><td colspan=2 class="ph">No events</td></tr>'}</table></div>`}
  else if(m==='s_pay')$('#ab').innerHTML=`<form class="card" id="pf" style="max-width:520px"><h3>Customer payment account</h3><p class="ph" style="margin:6px 0 10px">Shown to customers at checkout. No API keys or secrets are stored or shown here.</p><label>Bank</label><input name="b" value="${esc(s.bank_name||'')}" required><label>Account name</label><input name="n" value="${esc(s.account_name||'')}" required><label>Account number</label><input name="a" value="${esc(s.account_number||'')}" required><label>Payment note</label><textarea name="t">${esc(s.payment_note||'')}</textarea><button class="btn">Save</button></form>`,
   $('#pf').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('button',f);busy(b,1);try{await rpc('set_payment_settings',{p_bank:f.b.value,p_name:f.n.value,p_number:f.a.value,p_note:f.t.value});toast('Payment settings saved')}catch(x){toast(msg(x),1)}busy(b,0,'Save')};

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){var h=document.documentElement;if(!matchMedia("(prefers-reduced-motion:reduce)").matches){h.classList.add("px-intro-on");setTimeout(function(){h.classList.remove("px-intro-on")},6500)}})()</script>
-<title>PARTIX | Events &amp; Tickets</title>
+<title>PARTIXX | Events &amp; Tickets</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -61,7 +61,7 @@ dialog{margin:auto;border:1px solid var(--line);border-radius:20px;background:#0
 .tabs{overflow-x:auto;flex-wrap:nowrap}.tabs button{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ===== Frontend redesign: Sora headings + DM Sans body, Ekotix-style landing layout in PARTIX colours ===== */
+/* ===== Frontend redesign: Sora headings + DM Sans body, Ekotix-style landing layout in PARTIXX colours ===== */
 body{font-family:'DM Sans',system-ui,sans-serif}
 h1,h2,h3,.logo,.eyebrow,.tg{font-family:Sora,system-ui,sans-serif}
 .btn,input,select,textarea,.chip,.tabs button,summary{font-family:'DM Sans',system-ui,sans-serif}
@@ -118,7 +118,7 @@ h1,h2,h3,.logo,.eyebrow,.tg{font-family:Sora,system-ui,sans-serif}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 @media(max-width:860px){.hd-top,.hd-two{grid-template-columns:1fr}.scrow{grid-template-columns:1fr}}
 
-/* ===== PARTIX accounts: host sidebar + customer dashboard ===== */
+/* ===== PARTIXX accounts: host sidebar + customer dashboard ===== */
 .hd-off{display:none!important}
 .hd-lay{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start}
 .hd-main{min-width:0}.hd-main>.card,.hd-main>.hd-top,.hd-main>.stats{margin-bottom:18px}
@@ -154,7 +154,7 @@ html.hd-lock{overflow:hidden}
 }
 @media(max-width:600px){.cu-tk{flex-wrap:wrap}.cu-qr{margin-left:auto}}
 
-/* ===== PARTIX motion layer (additive; all hidden states are gated to no-preference + JS) ===== */
+/* ===== PARTIXX motion layer (additive; all hidden states are gated to no-preference + JS) ===== */
 .px-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .px-cur{position:fixed;left:-160px;top:-160px;width:320px;height:320px;border-radius:50%;pointer-events:none;z-index:5;background:radial-gradient(circle,#10b9811a,transparent 65%);opacity:0;transition:opacity .4s}
 @media(hover:none),(pointer:coarse){.px-cur{display:none}}
@@ -254,12 +254,12 @@ html.px-lock .px-scrim{opacity:1;visibility:visible;transition:opacity .3s ease}
 @media(prefers-reduced-motion:no-preference){.hd-main>*:not(.hd-off){animation:hdIn .5s cubic-bezier(.2,.7,.2,1) backwards}.hd-main>:nth-child(2){animation-delay:.04s}.hd-main>:nth-child(3){animation-delay:.08s}.hd-main>:nth-child(4){animation-delay:.12s}.hd-main>:nth-child(n+5){animation-delay:.16s}@keyframes hdIn{from{opacity:0;transform:translateY(12px)}}}
 </style>
 </head><body>
-<div class="px-intro" id="px-intro" role="dialog" aria-modal="true" aria-label="PARTIX introduction"><div class="px-iw" aria-hidden="true"><div class="px-word"><span style="--i:0">P</span><span style="--i:1">A</span><span style="--i:2">R</span><span style="--i:3">T</span><span style="--i:4">I</span><span style="--i:5">X</span></div><div class="px-sweep">PARTIX</div></div><span class="px-sr">PARTIX</span></div>
+<div class="px-intro" id="px-intro" role="dialog" aria-modal="true" aria-label="PARTIXX introduction"><div class="px-iw" aria-hidden="true"><div class="px-word"><span style="--i:0">P</span><span style="--i:1">A</span><span style="--i:2">R</span><span style="--i:3">T</span><span style="--i:4">I</span><span style="--i:5">X</span><span style="--i:6">X</span></div><div class="px-sweep">PARTIXX</div></div><span class="px-sr">PARTIXX</span></div>
 <div id="app"></div><dialog id="dlg"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-/* PARTIX core: Supabase client and shared helpers (public publishable key only; never a service-role key) */
+/* PARTIXX core: Supabase client and shared helpers (public publishable key only; never a service-role key) */
 window.__ENV=window.__ENV&&window.__ENV.SUPABASE_URL?window.__ENV:{SUPABASE_URL:"https://gzlfzelhdxvspruzqxjw.supabase.co",SUPABASE_ANON_KEY:"sb_publishable_LvaaYkkNQtbKHweXc_rQ7A_497uIhNe"};
 const BOOT_HASH=location.hash;
 const ENV=window.__ENV||{};const sb=supabase.createClient(ENV.SUPABASE_URL,ENV.SUPABASE_ANON_KEY,window.__AUTHKEY?{auth:{storageKey:window.__AUTHKEY}}:undefined);
@@ -279,7 +279,7 @@ function busy(b,on,txt){b.disabled=on;if(on){b._t=b.innerHTML;b.innerHTML='<span
 const dlg=$('#dlg');let POLL;const stopPoll=()=>clearInterval(POLL);
 function csv(rows,name){const q=v=>{let t=String(v??'');if(/^[=+\-@]/.test(t))t="'"+t;return'"'+t.replace(/"/g,'""')+'"'};const t=rows.map(r=>r.map(q).join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download=name;a.click()}
 
-/* PARTIX customer site (index.html) */
+/* PARTIXX customer site (index.html) */
 /* ---------- hash router (works on any static host and from a local file) ---------- */
 const curPath=()=>location.hash.slice(1)||'/';
 function go(p){if(location.hash==='#'+p)return route();location.hash=p}
@@ -299,10 +299,10 @@ function setNav(o){const l=$('#lk'),b=$('#bg');if(!l||!b)return;l.classList.togg
 function toggleNav(){const hs=$('#hd-side');if(hs&&window.HD_DRAWER)return window.HD_DRAWER(!hs.classList.contains('open'));const l=$('#lk');setNav(!(l&&l.classList.contains('open')))}
 function closeNav(){setNav(false)}
 addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});addEventListener('resize',()=>{if(innerWidth>860)closeNav()});
-function shell(html){$('#app').innerHTML=`<nav><div class="wrap"><a href="#/" class="logo">PARTIX</a><button class="burger" id="bg" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lk" onclick="toggleNav()"><span class="bl"></span><span class="bl"></span><span class="bl"></span></button>
+function shell(html){$('#app').innerHTML=`<nav><div class="wrap"><a href="#/" class="logo">PARTIXX</a><button class="burger" id="bg" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lk" onclick="toggleNav()"><span class="bl"></span><span class="bl"></span><span class="bl"></span></button>
 <div class="links" id="lk" onclick="closeNav()"><a href="#/" onclick="scrollTo(0,0)">Home</a><a href="#/" onclick="return goSection(\'events\')">Events</a><a href="#" onclick="lookup();return false">My Tickets</a>${AUTH.user?'<a href="#" onclick="acctMenu();return false">Account</a>':'<a href="#/login">Login</a>'}</div></div></nav>
 <div class="wrap rv">${html}</div>
-<footer><div class="wrap"><span>© ${new Date().getFullYear()} PARTIX. All rights reserved.</span><span><a href="#/terms">Terms</a><a href="#/privacy">Privacy Policy</a><a href="#/refunds">Refund Policy</a></span></div></footer>`;
+<footer><div class="wrap"><span>© ${new Date().getFullYear()} PARTIXX. All rights reserved.</span><span><a href="#/terms">Terms</a><a href="#/privacy">Privacy Policy</a><a href="#/refunds">Refund Policy</a></span></div></footer>`;
 }
 async function loadSettings(){const {data}=await sb.from('event_settings').select('*').eq('id',1).maybeSingle();SET=data||{}}
 
@@ -335,7 +335,7 @@ async function homePage(){shell(`<header class="hero2"><div class="hcard">
 <h2>Upcoming <span class="grad">events</span></h2><div class="grid eg" id="up"><div class="card"><span class="spin"></span></div></div></section>
 <div id="trend"></div><div id="feat"></div>
 <section id="how"><h2>How booking <span class="grad">works</span></h2><div class="c3"><div class="card"><b>1. Choose</b><span>Open an event and pick your ticket type and quantity.</span></div><div class="card"><b>2. Pay</b><span>Transfer the exact total and submit your payment reference.</span></div><div class="card"><b>3. Get your QR</b><span>Tickets are issued after the organiser verifies your payment.</span></div></div></section>
-<section><h2>Why <span class="grad">PARTIX</span></h2><div class="c3"><div class="card"><b>Verified payments</b><span>Tickets exist only after payment is checked.</span></div><div class="card"><b>Unique QR tickets</b><span>Every ticket has its own code that works once at the door.</span></div><div class="card"><b>No overselling</b><span>Live availability on every ticket type.</span></div><div class="card"><b>Mobile first</b><span>Browse and book from any device.</span></div></div></section>
+<section><h2>Why <span class="grad">PARTIXX</span></h2><div class="c3"><div class="card"><b>Verified payments</b><span>Tickets exist only after payment is checked.</span></div><div class="card"><b>Unique QR tickets</b><span>Every ticket has its own code that works once at the door.</span></div><div class="card"><b>No overselling</b><span>Live availability on every ticket type.</span></div><div class="card"><b>Mobile first</b><span>Browse and book from any device.</span></div></div></section>
 <section id="faq"><h2>Frequently asked <span class="grad">questions</span></h2>
 <details><summary>How do I get my ticket?</summary><p>Book, pay by transfer and submit your reference. Once verified, open My Tickets with your order reference and email.</p></details>
 <details><summary>How long does verification take?</summary><p>Payments are reviewed manually. Check My Tickets for your status.</p></details>
@@ -354,7 +354,7 @@ let EV=null,sel=null,qty=1,ord=null;
 async function eventPage(id){shell('<section><span class="spin"></span></section>');
  const [e,c]=await Promise.all([sb.from('events').select(EVCOLS).eq('id',id).eq('published',true).maybeSingle(),sb.rpc('public_categories'),loadSettings(),loadRate()]);
  if(!e.data)return shell('<section><h2>Event not found</h2><a class="btn" href="#/">Back to events</a></section>');
- EV=e.data;CATS=(c.data||[]).filter(x=>x.event_id===id);sel=null;qty=1;promo=null;document.title=EV.title+' | PARTIX';
+ EV=e.data;CATS=(c.data||[]).filter(x=>x.event_id===id);sel=null;qty=1;promo=null;document.title=EV.title+' | PARTIXX';
  shell(`<div class="narrow"><section><span class="tg">${esc(EV.category||'Event')}</span><h1 class="grad" style="font-size:clamp(30px,5vw,46px)">${esc(EV.title)}</h1><p style="color:var(--mu)">${esc(EV.tagline||'')}</p>
  ${EV.cancelled_at?`<div class="card" style="border-color:var(--red);margin-top:12px"><b>This event has been cancelled.</b><br><small>${esc(EV.cancel_reason||'')}</small></div>`:''}
  <div class="info"><div><small>Date</small>${dOnly(EV.starts_at)}</div><div><small>Time</small>${tOnly(EV.starts_at)}</div><div><small>Venue</small>${EV.venue?esc(EV.venue)+(EV.location?'<br><small style="display:inline;text-transform:none;letter-spacing:0;font-size:13px">'+esc(EV.location)+'</small>':''):'<span class="ph">Venue TBA</span>'}</div></div>
@@ -422,7 +422,7 @@ async function drawOrder(ref,email){const {data,error}=await sb.rpc('get_order',
  const rf=$('#rf');if(rf)rf.onsubmit=async e=>{e.preventDefault();const b=$('button',rf);busy(b,1);const {error}=await sb.rpc('request_refund',{p_ref:ref,p_email:email,p_reason:rf.r.value});busy(b,0,'Submit request');if(error)return toast(msg(error),1);toast('Refund request sent');drawOrder(ref,email)}}
 function copyLink(){navigator.clipboard.writeText(location.href).then(()=>toast('Link copied'),()=>toast('Copy failed',1))}
 function ics(ev){if(!ev||!ev.starts_at)return toast('The event date is not set yet',1);const d=new Date(ev.starts_at),f=x=>x.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',x=t=>String(t||'').replace(/[,;]/g,'\\$&');
- const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PARTIX//EN','BEGIN:VEVENT','UID:'+Date.now()+'@partix','DTSTAMP:'+f(new Date()),'DTSTART:'+f(d),'DTEND:'+f(new Date(d.getTime()+4*36e5)),'SUMMARY:'+x(ev.title||'Event'),'LOCATION:'+x(ev.venue),'BEGIN:VALARM','TRIGGER:-PT3H','ACTION:DISPLAY','DESCRIPTION:Event reminder','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PARTIXX//EN','BEGIN:VEVENT','UID:'+Date.now()+'@partix','DTSTAMP:'+f(new Date()),'DTSTART:'+f(d),'DTEND:'+f(new Date(d.getTime()+4*36e5)),'SUMMARY:'+x(ev.title||'Event'),'LOCATION:'+x(ev.venue),'BEGIN:VALARM','TRIGGER:-PT3H','ACTION:DISPLAY','DESCRIPTION:Event reminder','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='event.ics';a.click()}
 
 /* ---------- checkout page (/checkout/:orderId) ---------- */
@@ -451,7 +451,7 @@ function ckDraw(){if(!CK)return shell('<section><h2>Order not found</h2><a class
  shell(`<section><div class="main"><div>${left}</div><div>${right}</div></div></section>`);
  if(st==='approved')c.tickets.forEach((t,i)=>new QRCode($('#qr'+i),{text:t.code,width:96,height:96}))}
 /* =====================================================================================================
-   PARTIX accounts: login / register (customer or Host), verified bank details, Host Dashboard,
+   PARTIXX accounts: login / register (customer or Host), verified bank details, Host Dashboard,
    Host event management and the door check-in page.  Roles are enforced by Supabase RLS + RPCs;
    the checks in this file only decide what to show.
    ===================================================================================================== */
@@ -500,7 +500,7 @@ function accountRoute(p){
 function needHost(){
  if(!AUTH.user){go('/login');toast('Log in to open your Host dashboard',1);return false}
  if(!AUTH.host){go('/host/setup');return false}
- if(AUTH.host.status!=='approved'){shell(`<section class="narrow"><div class="card"><h2 style="font-size:24px">${AUTH.host.status==='suspended'?'Host account suspended':'Host account awaiting approval'}</h2><p style="color:var(--mu)">${AUTH.host.status==='suspended'?'This Host account has been suspended by PARTIX. Please contact support.':'PARTIX has not approved this Host account yet. You will be able to open your dashboard once it is approved.'}</p><a class="btn" href="#/" style="margin-top:14px">Back to events</a></div></section>`);return false}
+ if(AUTH.host.status!=='approved'){shell(`<section class="narrow"><div class="card"><h2 style="font-size:24px">${AUTH.host.status==='suspended'?'Host account suspended':'Host account awaiting approval'}</h2><p style="color:var(--mu)">${AUTH.host.status==='suspended'?'This Host account has been suspended by PARTIXX. Please contact support.':'PARTIXX has not approved this Host account yet. You will be able to open your dashboard once it is approved.'}</p><a class="btn" href="#/" style="margin-top:14px">Back to events</a></div></section>`);return false}
  return true}
 
 /* ---------- login ---------- */
@@ -509,16 +509,16 @@ function needHost(){
    presses the button, so mail-security scanners that only open links cannot use the one-time token up. */
 const SITE_URL=location.origin+location.pathname;
 const AUTHRET=(()=>{const h=BOOT_HASH.slice(1);if(!/^(access_token|error|error_code|error_description)=/.test(h))return null;const q=new URLSearchParams(h);return{err:q.get('error_code')||q.get('error'),type:q.get('type'),ok:!!q.get('access_token')}})();
-const authCard=(ic,title,body,extra,bad)=>shell(`<section class="hostwrap"><div class="hostcard rv" style="text-align:center"><div class="logo" style="margin-bottom:14px">PARTIX</div><div aria-hidden="true" style="font-size:40px;line-height:1;margin-bottom:10px;${bad?'color:#ff6b73':'color:#34d399'}">${ic}</div><h2 style="margin-bottom:8px">${title}</h2><p style="color:var(--mu);font-size:15px;margin-bottom:18px">${body}</p>${extra||''}</div></section>`);
+const authCard=(ic,title,body,extra,bad)=>shell(`<section class="hostwrap"><div class="hostcard rv" style="text-align:center"><div class="logo" style="margin-bottom:14px">PARTIXX</div><div aria-hidden="true" style="font-size:40px;line-height:1;margin-bottom:10px;${bad?'color:#ff6b73':'color:#34d399'}">${ic}</div><h2 style="margin-bottom:8px">${title}</h2><p style="color:var(--mu);font-size:15px;margin-bottom:18px">${body}</p>${extra||''}</div></section>`);
 const resendBox=()=>`<form id="rsf" novalidate style="text-align:left"><label for="rse">Email address</label><input id="rse" type="email" autocomplete="email" placeholder="you@example.com"><p id="rsm" class="hmsg err" role="alert" hidden></p><button class="btn full" style="margin-top:12px">Send a new confirmation email</button></form><p style="margin-top:14px;font-size:14px"><a href="#/login" style="color:#fff;text-decoration:underline">Already confirmed? Log in</a></p>`;
 function wireResend(){const f=$('#rsf');if(!f)return;f.onsubmit=async e=>{e.preventDefault();const em=$('#rse').value.trim().toLowerCase(),b=$('button.btn',f);say('rsm','');if(!EMAIL_RX.test(em))return say('rsm','Enter a valid email address.');
  busy(b,1);const {error}=await sb.auth.resend({type:'signup',email:em,options:{emailRedirectTo:SITE_URL}});busy(b,0,'Send a new confirmation email');
  if(error)return say('rsm',/rate|seconds|many/i.test(error.message)?'Please wait a minute before requesting another email.':'We could not send the email. Please try again.');say('rsm','If that address has an unconfirmed account, a new email is on its way.','ok')}}
 const badLink=(type)=>{authCard('!',type==='recovery'?'Reset link not valid':'Confirmation link not valid','This link is invalid, has expired or has already been used. Links can only be used once.',type==='recovery'?'<a class="btn full" href="#/auth/reset">Request a new reset link</a>':resendBox(),1);wireResend()};
-const netErr=()=>authCard('!','Could not reach PARTIX','Check your internet connection and open the link again.','<button class="btn full" onclick="route()">Try again</button>',1);
+const netErr=()=>authCard('!','Could not reach PARTIXX','Check your internet connection and open the link again.','<button class="btn full" onclick="route()">Try again</button>',1);
 async function authDest(){await refreshAuth();const host=AUTH.user?.user_metadata?.account_type==='host';return AUTH.admin?{to:'/',label:'Go to home'}:host?(AUTH.host?{to:'/host/dashboard',label:'Go to Host Dashboard'}:{to:'/host/setup',label:'Continue Host setup'}):{to:'/account',label:'Go to my account'}}
-async function verifiedPage(){const d=await authDest();authCard('✓','Email verified successfully','Your PARTIX account is confirmed and you are signed in.',`<a class="btn full" href="#${d.to}">${d.label}</a>`);setTimeout(()=>{if(location.hash.startsWith('#/auth/'))go(d.to)},3000)}
-function newPasswordPage(){authCard('✓','Choose a new password','Enter a new password for your PARTIX account.',`<form id="npf" novalidate style="text-align:left"><label for="np1">New password</label><input id="np1" type="password" autocomplete="new-password" placeholder="At least 8 characters"><p id="npm" class="hmsg err" role="alert" hidden></p><button class="btn full" style="margin-top:12px">Save password</button></form>`);
+async function verifiedPage(){const d=await authDest();authCard('✓','Email verified successfully','Your PARTIXX account is confirmed and you are signed in.',`<a class="btn full" href="#${d.to}">${d.label}</a>`);setTimeout(()=>{if(location.hash.startsWith('#/auth/'))go(d.to)},3000)}
+function newPasswordPage(){authCard('✓','Choose a new password','Enter a new password for your PARTIXX account.',`<form id="npf" novalidate style="text-align:left"><label for="np1">New password</label><input id="np1" type="password" autocomplete="new-password" placeholder="At least 8 characters"><p id="npm" class="hmsg err" role="alert" hidden></p><button class="btn full" style="margin-top:12px">Save password</button></form>`);
  $('#npf').onsubmit=async e=>{e.preventDefault();const v=$('#np1').value,b=$('button.btn',e.target);say('npm','');if(v.length<8)return say('npm','Password must be at least 8 characters.');busy(b,1);const {error}=await sb.auth.updateUser({password:v});busy(b,0,'Save password');if(error)return say('npm',msg(error));toast('Password updated');sb.auth.signOut({scope:'others'}).catch(()=>{});const d=await authDest();go(d.to)}}
 function resetRequestPage(){authCard('✉','Forgot your password?','Enter your email and we will send you a link to choose a new one.',`<form id="rqf" novalidate style="text-align:left"><label for="rqe">Email address</label><input id="rqe" type="email" autocomplete="email" placeholder="you@example.com"><p id="rqm" class="hmsg err" role="alert" hidden></p><button class="btn full" style="margin-top:12px">Send reset link</button></form><p style="margin-top:14px;font-size:14px"><a href="#/login" style="color:#fff;text-decoration:underline">Back to login</a></p>`);
  $('#rqf').onsubmit=async e=>{e.preventDefault();const em=$('#rqe').value.trim().toLowerCase(),b=$('button.btn',e.target);say('rqm','');if(!EMAIL_RX.test(em))return say('rqm','Enter a valid email address.');busy(b,1);const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:SITE_URL});busy(b,0,'Send reset link');
@@ -530,18 +530,18 @@ async function authPage(p){
  const q=new URLSearchParams(curPath().split('?')[1]||''),th=q.get('token_hash'),ty=q.get('type')||'signup';
  if(!th||!['signup','email','recovery','invite','magiclink','email_change'].includes(ty))return AUTH.user&&!th?go('/account'):badLink(ty);
  const rec=ty==='recovery';
- authCard(rec?'🔒':'✉',rec?'Reset your password':'Confirm your email',rec?'Press the button to choose a new password.':'Press the button to finish creating your PARTIX account.',`<button class="btn full" id="vfy">${rec?'Continue':'Confirm my email'}</button><p id="vm" class="hmsg err" role="alert" hidden></p>`);
+ authCard(rec?'🔒':'✉',rec?'Reset your password':'Confirm your email',rec?'Press the button to choose a new password.':'Press the button to finish creating your PARTIXX account.',`<button class="btn full" id="vfy">${rec?'Continue':'Confirm my email'}</button><p id="vm" class="hmsg err" role="alert" hidden></p>`);
  $('#vfy').onclick=async()=>{const b=$('#vfy');busy(b,1);const {error}=await sb.auth.verifyOtp({token_hash:th,type:ty});
   if(error){busy(b,0);return /fetch|network|failed/i.test(error.message)||error.status===0?netErr():badLink(ty)}
   rec?newPasswordPage():verifiedPage()}}
 
 function loginPage(){
- shell(`<section class="hostwrap"><div class="hostcard rv"><div class="logo" style="margin-bottom:14px">PARTIX</div>
+ shell(`<section class="hostwrap"><div class="hostcard rv"><div class="logo" style="margin-bottom:14px">PARTIXX</div>
 <h2 style="margin-bottom:6px">Log in</h2><p style="color:var(--mu);font-size:15px;margin-bottom:20px">Customers and Hosts log in here.</p>
 <form id="lf" novalidate><label for="le">Email address</label><input id="le" name="e" type="email" autocomplete="username" placeholder="you@example.com">
 <label for="lp">Password</label><div class="pw"><input id="lp" name="p" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" class="pwt" onclick="pwToggle('lp',this)">Show</button></div>
 <p id="lm" class="hmsg err" role="alert" hidden></p><p style="text-align:right;margin-top:8px;font-size:13px"><a href="#/auth/reset" style="color:var(--mu)">Forgot password?</a></p><button class="btn full" style="margin-top:10px">Log in</button></form>
-<p style="text-align:center;margin-top:18px;font-size:14px;color:var(--mu)">New to PARTIX? <a href="#/register" style="color:#fff;text-decoration:underline">Create an account</a></p>
+<p style="text-align:center;margin-top:18px;font-size:14px;color:var(--mu)">New to PARTIXX? <a href="#/register" style="color:#fff;text-decoration:underline">Create an account</a></p>
 <p style="text-align:center;margin-top:10px;font-size:13px"><a href="#/" style="color:var(--mu)">Back to events</a></p></div></section>`);
  $('#lf').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('button.btn',f),em=f.e.value.trim().toLowerCase();say('lm','');
   if(!EMAIL_RX.test(em))return say('lm','Enter a valid email address.');if(!f.p.value)return say('lm','Enter your password.');
@@ -555,14 +555,14 @@ function loginPage(){
   go('/account')}}
 
 /* ---------- Nigerian bank details: MANUAL verification. No payment provider, no automatic lookup:
-   hosts type their details, they are saved as "pending", and the PARTIX owner approves or rejects them by hand. ---------- */
+   hosts type their details, they are saved as "pending", and the PARTIXX owner approves or rejects them by hand. ---------- */
 const NG_BANKS=['Access Bank','Citibank Nigeria','Ecobank Nigeria','Fidelity Bank','First Bank of Nigeria','First City Monument Bank (FCMB)','Globus Bank','Guaranty Trust Bank (GTBank)','Heritage Bank','Jaiz Bank','Keystone Bank','Lotus Bank','Optimus Bank','Parallex Bank','Polaris Bank','Premium Trust Bank','Providus Bank','Signature Bank','Stanbic IBTC Bank','Standard Chartered Bank','Sterling Bank','SunTrust Bank','Taj Bank','Titan Trust Bank','Union Bank of Nigeria','United Bank for Africa (UBA)','Unity Bank','Wema Bank','Zenith Bank',
  /* popular digital banks */'Kuda Microfinance Bank','Moniepoint Microfinance Bank','OPay Digital Services','PalmPay'].sort((x,y)=>x.localeCompare(y));
 let BK={sel:null};
 const bankBox=v=>{v=v||{};return `<div id="bkbox"><label for="bkq">Bank name</label><div class="bk"><input id="bkq" autocomplete="off" placeholder="Search for your bank" aria-autocomplete="list" aria-controls="bkl" aria-expanded="false" value="${esc(v.bank_name||'')}"><div id="bkl" class="bkl" role="listbox" hidden></div></div>
 <label for="ban">Account number</label><input id="ban" inputmode="numeric" autocomplete="off" placeholder="10-digit account number" value="${esc(v.account_number||'')}">
 <label for="bkn">Account holder's name</label><input id="bkn" autocomplete="off" maxlength="120" placeholder="Name exactly as it appears on the account" value="${esc(v.account_name||'')}">
-<small style="color:var(--mu);display:block;margin-top:8px">PARTIX reviews your bank details manually. Withdrawals stay unavailable until they are approved.</small></div>`};
+<small style="color:var(--mu);display:block;margin-top:8px">PARTIXX reviews your bank details manually. Withdrawals stay unavailable until they are approved.</small></div>`};
 function bankInit(){
  const q=$('#bkq'),l=$('#bkl'),a=$('#ban'),exact=()=>NG_BANKS.find(b=>b.toLowerCase()===q.value.trim().toLowerCase())||null;
  BK={sel:exact()};
@@ -595,7 +595,7 @@ const bankState=h=>{if(!h||!h.account_number)return 'none';const s=h.bank_verifi
 
 /* ---------- registration (customer or Host) ---------- */
 function registerPage(type){
- shell(`<section class="hostwrap"><div class="hostcard rv" style="width:min(520px,100%)"><div class="logo" style="margin-bottom:14px">PARTIX</div>
+ shell(`<section class="hostwrap"><div class="hostcard rv" style="width:min(520px,100%)"><div class="logo" style="margin-bottom:14px">PARTIXX</div>
 <h2 style="margin-bottom:6px">Create your account</h2><p style="color:var(--mu);font-size:15px;margin-bottom:20px">Choose the account type that fits you.</p>
 <form id="rf2" novalidate>
 <label>Account type</label><div class="atype" role="radiogroup" aria-label="Account type">
@@ -604,7 +604,7 @@ function registerPage(type){
 <label for="rn">Full name</label><input id="rn" name="n" autocomplete="name" maxlength="120" placeholder="Your full name">
 <label for="re">Email address</label><input id="re" name="e" type="email" autocomplete="email" placeholder="you@example.com">
 <label for="rp">Password</label><div class="pw"><input id="rp" name="p" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="pwt" onclick="pwToggle('rp',this)">Show</button></div>
-<div id="hostpart" hidden><h3 style="margin:14px 0 4px">Payout bank account</h3><p style="color:var(--mu);font-size:13px;margin-bottom:6px">Ticket earnings are paid to this account. You can use your Host Dashboard straight away, but withdrawals stay unavailable until PARTIX manually approves these details.</p><div id="bkwrap"></div></div>
+<div id="hostpart" hidden><h3 style="margin:14px 0 4px">Payout bank account</h3><p style="color:var(--mu);font-size:13px;margin-bottom:6px">Ticket earnings are paid to this account. You can use your Host Dashboard straight away, but withdrawals stay unavailable until PARTIXX manually approves these details.</p><div id="bkwrap"></div></div>
 <p id="rm" class="hmsg err" role="alert" hidden></p>
 <button class="btn full" id="rsub" style="margin-top:14px">Create account</button></form>
 <p style="text-align:center;margin-top:18px;font-size:14px;color:var(--mu)">Already have an account? <a href="#/login" style="color:#fff;text-decoration:underline">Log in</a></p>
@@ -623,13 +623,13 @@ function registerPage(type){
   if(t==='host'){const er=await submitBank(n,bv);
    if(er){await refreshAuth();busy(b,0,'Create Host account');toast('Account created, but your Host setup did not finish: '+er,1);go('/host/setup');return}
    await refreshAuth();busy(b,0);toast('Host account created. Your bank details are pending verification');return go('/host/dashboard')}
-  await refreshAuth();busy(b,0);toast('Account created. Welcome to PARTIX');go('/account')}}
+  await refreshAuth();busy(b,0);toast('Account created. Welcome to PARTIXX');go('/account')}}
 
 /* ---------- finish Host setup (logged-in user without a Host record yet) ---------- */
 function hostSetupPage(){
  if(!AUTH.user){go('/register');return}
  if(AUTH.host)return go('/host/dashboard');
- shell(`<section class="hostwrap"><div class="hostcard rv" style="width:min(520px,100%)"><div class="logo" style="margin-bottom:14px">PARTIX</div>
+ shell(`<section class="hostwrap"><div class="hostcard rv" style="width:min(520px,100%)"><div class="logo" style="margin-bottom:14px">PARTIXX</div>
 <h2 style="margin-bottom:6px">Set up your Host account</h2><p style="color:var(--mu);font-size:15px;margin-bottom:16px">Signed in as <b style="color:#fff">${esc(AUTH.user.email)}</b>. Add the bank account where your ticket earnings will be paid.</p>
 <form id="hs" novalidate><label for="hse">Email address</label><input id="hse" type="email" value="${esc(AUTH.user.email)}" readonly autocomplete="email" style="opacity:.85"><label for="hsn">Full name</label><input id="hsn" name="n" maxlength="120" value="${esc(AUTH.user.user_metadata?.full_name||'')}" autocomplete="name">
 <h3 style="margin:14px 0 4px">Payout bank account</h3><div id="bkwrap">${bankBox()}</div>
@@ -696,22 +696,22 @@ function hdChart(){
 function bankBanner(){const s=bankState(AUTH.host),H=AUTH.host||{};if(s==='verified')return '';
  const go2=`<button class="btn ghost sm" style="margin-top:10px" onclick="hdScroll('hd-wallet')">${s==='pending'?'View bank details':s==='rejected'?'Correct bank details':'Add bank details'}</button>`;
  return `<div class="card" id="hd-bankbanner" style="margin-bottom:18px;border-color:${s==='rejected'?'#ef444466':'#f59e0b66'}"><span class="st ${s==='pending'?'pending':'rejected'}">${s==='pending'?'BANK PENDING VERIFICATION':s==='rejected'?'BANK DETAILS REJECTED':'BANK DETAILS NEEDED'}</span>
- <p style="color:var(--mu);font-size:14px;margin-top:10px">${s==='pending'?'Withdrawals are unavailable until the PARTIX owner approves your bank details. You can keep creating events and selling tickets meanwhile.':s==='rejected'?'PARTIX could not approve your bank details'+(H.bank_rejection_reason?': '+esc(H.bank_rejection_reason):'')+'. Please correct them and submit again.':'Add your bank details so PARTIX can verify them. Withdrawals stay unavailable until they are approved.'}</p>${go2}</div>`}
+ <p style="color:var(--mu);font-size:14px;margin-top:10px">${s==='pending'?'Withdrawals are unavailable until the PARTIXX owner approves your bank details. You can keep creating events and selling tickets meanwhile.':s==='rejected'?'PARTIXX could not approve your bank details'+(H.bank_rejection_reason?': '+esc(H.bank_rejection_reason):'')+'. Please correct them and submit again.':'Add your bank details so PARTIXX can verify them. Withdrawals stay unavailable until they are approved.'}</p>${go2}</div>`}
 function hdWallet(){const W=HD.w,H=AUTH.host||{},bs=bankState(H),acn=W.account_number||H.account_number,ok=bs==='verified'&&!!W.bank_verified&&!!acn,bn=W.bank_name||H.bank_name,an=W.account_name||H.account_name;
- const payout=bs==='verified'?`<div class="vbox" style="margin-top:8px"><small>BANK ACCOUNT APPROVED BY PARTIX</small><b>${esc(an)}</b><span>${esc(bn)} · ${esc(maskAcc(acn))}</span></div>`
- :bs==='pending'?`<div style="margin-top:8px"><span class="st pending">PENDING VERIFICATION</span><p style="color:var(--mu);font-size:13px;margin-top:10px">Submitted: <b style="color:#fff">${esc(H.account_name)}</b><br>${esc(H.bank_name)} · ${esc(maskAcc(H.account_number))}</p><p style="color:var(--mu);font-size:13px;margin-top:8px">Withdrawals are unavailable until the PARTIX owner approves your bank details.</p></div>`
- :`<div style="margin-top:8px"><span class="st rejected">${bs==='rejected'?'REJECTED':'NO BANK DETAILS'}</span>${bs==='rejected'?`<p style="color:#fca5a5;font-size:13px;margin-top:10px"><b>Reason:</b> ${esc(H.bank_rejection_reason||'Please check your details and submit them again.')}</p>`:''}<p style="color:var(--mu);font-size:13px;margin:8px 0 4px">${bs==='rejected'?'Correct your bank details and submit them again. Withdrawals stay unavailable until PARTIX approves them.':'Add your bank details. Withdrawals stay unavailable until PARTIX approves them.'}</p><form id="hd-bf" novalidate>${bankBox(H)}<p id="hd-bm" class="hmsg err" role="alert" hidden></p><button class="btn full" style="margin-top:10px">${bs==='rejected'?'Resubmit bank details':'Submit bank details'}</button></form></div>`;
+ const payout=bs==='verified'?`<div class="vbox" style="margin-top:8px"><small>BANK ACCOUNT APPROVED BY PARTIXX</small><b>${esc(an)}</b><span>${esc(bn)} · ${esc(maskAcc(acn))}</span></div>`
+ :bs==='pending'?`<div style="margin-top:8px"><span class="st pending">PENDING VERIFICATION</span><p style="color:var(--mu);font-size:13px;margin-top:10px">Submitted: <b style="color:#fff">${esc(H.account_name)}</b><br>${esc(H.bank_name)} · ${esc(maskAcc(H.account_number))}</p><p style="color:var(--mu);font-size:13px;margin-top:8px">Withdrawals are unavailable until the PARTIXX owner approves your bank details.</p></div>`
+ :`<div style="margin-top:8px"><span class="st rejected">${bs==='rejected'?'REJECTED':'NO BANK DETAILS'}</span>${bs==='rejected'?`<p style="color:#fca5a5;font-size:13px;margin-top:10px"><b>Reason:</b> ${esc(H.bank_rejection_reason||'Please check your details and submit them again.')}</p>`:''}<p style="color:var(--mu);font-size:13px;margin:8px 0 4px">${bs==='rejected'?'Correct your bank details and submit them again. Withdrawals stay unavailable until PARTIXX approves them.':'Add your bank details. Withdrawals stay unavailable until PARTIXX approves them.'}</p><form id="hd-bf" novalidate>${bankBox(H)}<p id="hd-bm" class="hmsg err" role="alert" hidden></p><button class="btn full" style="margin-top:10px">${bs==='rejected'?'Resubmit bank details':'Submit bank details'}</button></form></div>`;
  $('#hd-w').innerHTML=`<div><div class="sum"><div><span>Gross revenue</span><b>${money(W.gross_revenue)}</b></div>${W.commission>0?`<div><span>Platform commission</span><b>-${money(W.commission)}</b></div>`:''}<div><span>Net earnings</span><b>${money(W.net_earnings)}</b></div><div><span>Withdrawn</span><b>-${money(W.total_withdrawn)}</b></div><div><span>Pending withdrawals</span><b>-${money(W.pending_withdrawals)}</b></div><div class="t"><span>Available balance</span><span class="grad">${money(W.available_balance)}</span></div></div>
   <form id="hd-wf" style="margin-top:14px"><label for="hd-wa">Withdrawal amount (₦)</label><div class="row" style="flex-wrap:nowrap"><input id="hd-wa" type="number" min="0.01" step="0.01" inputmode="decimal" style="margin:0" placeholder="0.00" ${ok?'':'disabled'}><button type="button" class="btn ghost sm" id="hd-all" ${ok?'':'disabled'}>All</button></div>
   <button class="btn full" style="margin-top:10px" ${ok&&W.available_balance>0?'':'disabled'}>Request withdrawal</button></form>
-  <p id="hd-wnote" style="color:${ok?'var(--mu)':'#fbbf24'};font-size:12px;margin-top:8px">${ok?'Withdrawals are paid by PARTIX to your approved bank account on the right. A request shows as pending until PARTIX marks it paid.':bs==='pending'?'Withdrawals are unavailable until the PARTIX owner approves your bank details.':bs==='rejected'?'Withdrawals are unavailable. Your bank details were rejected: correct and resubmit them.':'Withdrawals are unavailable until you add bank details and PARTIX approves them.'}</p></div>
-  <div class="card" style="background:#0a100d"><small style="color:var(--mu)">PAYOUT ACCOUNT</small>${payout}<p style="color:var(--mu);font-size:12px;margin-top:10px">Customers pay a ${esc(W.service_fee_rate)}% service charge on top of your ticket price. It goes to PARTIX and is never counted in your revenue.</p></div>`;
+  <p id="hd-wnote" style="color:${ok?'var(--mu)':'#fbbf24'};font-size:12px;margin-top:8px">${ok?'Withdrawals are paid by PARTIXX to your approved bank account on the right. A request shows as pending until PARTIXX marks it paid.':bs==='pending'?'Withdrawals are unavailable until the PARTIXX owner approves your bank details.':bs==='rejected'?'Withdrawals are unavailable. Your bank details were rejected: correct and resubmit them.':'Withdrawals are unavailable until you add bank details and PARTIXX approves them.'}</p></div>
+  <div class="card" style="background:#0a100d"><small style="color:var(--mu)">PAYOUT ACCOUNT</small>${payout}<p style="color:var(--mu);font-size:12px;margin-top:10px">Customers pay a ${esc(W.service_fee_rate)}% service charge on top of your ticket price. It goes to PARTIXX and is never counted in your revenue.</p></div>`;
  $('#hd-all').onclick=()=>{$('#hd-wa').value=W.available_balance||''};
  const bf=$('#hd-bf');if(bf){bankInit();bf.onsubmit=async e=>{e.preventDefault();say('hd-bm','');const v=bankValues(),be=bankError(v);if(be)return say('hd-bm',be);
   const b=$('button.btn.full',bf);busy(b,1);const er=await submitBank((H.name||AUTH.user.user_metadata?.full_name||'').trim()||'Host',v);busy(b,0);
   if(er)return say('hd-bm',er);toast('Bank details submitted. They are pending verification');hostDash()}}
  $('#hd-wf').onsubmit=async e=>{e.preventDefault();const amt=Number($('#hd-wa').value),b=$('button.btn.full',e.target);
-  if(!ok)return toast('Withdrawals are unavailable until PARTIX approves your bank details',1);
+  if(!ok)return toast('Withdrawals are unavailable until PARTIXX approves your bank details',1);
   if(!(amt>0))return toast('Enter an amount greater than zero',1);if(amt>W.available_balance)return toast('Amount exceeds your available balance',1);
   if(!confirm(`Request a withdrawal of ${money(amt)} to ${an} (${bn} ${maskAcc(acn)})?`))return;
   busy(b,1);const {error}=await sb.rpc('host_request_withdrawal',{p_amount:amt});busy(b,0,'Request withdrawal');if(error)return toast(msg(error),1);toast('Withdrawal requested');hostDash()}}
@@ -751,7 +751,7 @@ async function hostEventForm(id){
  const st=E?evState(E):null;
  shell(`<section><a href="#/host/dashboard" style="color:var(--mu)">← Back to dashboard</a>
  <div class="card" style="margin:14px 0"><p class="eyebrow" style="letter-spacing:.12em;font-size:12px">HOST WORKFLOW</p><h1 style="font-size:clamp(26px,4vw,40px);margin:6px 0 6px">${E?'Manage <span class="grad">event</span>':'Create a polished <span class="grad">event page</span>'}</h1>
-  <p style="color:var(--mu)">${E?`<span class="st ${st[1]}">${st[0]}</span> ${E.published?'This event is visible on the website.':'PARTIX reviews new events and publishes them. It will show here as Live once approved.'}`:'Set the core details, build your ticket tiers and upload a flyer. New events are reviewed and published by PARTIX.'}</p></div>
+  <p style="color:var(--mu)">${E?`<span class="st ${st[1]}">${st[0]}</span> ${E.published?'This event is visible on the website.':'PARTIXX reviews new events and publishes them. It will show here as Live once approved.'}`:'Set the core details, build your ticket tiers and upload a flyer. New events are reviewed and published by PARTIXX.'}</p></div>
  <form id="ef2" novalidate><div class="two"><div class="card"><h3 style="margin-bottom:8px">Event basics</h3>
   <label>Event title *</label><input name="title" maxlength="120" value="${esc(E?.title||'')}" placeholder="Summer rooftop party">
   <label>Tagline</label><input name="tagline" maxlength="160" value="${esc(E?.tagline||'')}">
@@ -787,7 +787,7 @@ async function hostEventForm(id){
    if(up)body.flyer_path=up.url;if(!E)body.policy_accepted=true;
    if(E){const {error}=await sb.rpc('host_update_event',{p_id:E.id,p_event:body});if(error)throw error;if(up)await rmFlyer(E.flyer_path);busy(b,0,'Save event details');toast('Event saved');return hostEventForm(E.id)}
    const {data,error}=await sb.rpc('host_create_event',{p_event:body,p_tiers:rows.map(tierPayload)});if(error)throw error;
-   busy(b,0);toast('Event created. PARTIX will review it before it goes live.');go('/host/dashboard')}
+   busy(b,0);toast('Event created. PARTIXX will review it before it goes live.');go('/host/dashboard')}
   catch(e){if(up)await rmFlyer(up.url);busy(b,0,E?'Save event details':'Create Event');bad(msg(e))}}}
 
 /* =====================================================================================================
@@ -820,8 +820,8 @@ addEventListener('storage',e=>{if(e.key&&/auth-token/.test(e.key))refreshAuth().
 {const go0=()=>refreshAuth().then(route);document.readyState==='loading'?addEventListener('DOMContentLoaded',go0):go0()}
 </script>
 <script id="px-accounts">
-/* PARTIX accounts layer: host sidebar/settings, ticketing policy text, customer dashboard. Uses existing helpers and Supabase RPCs only. */
-const POLICY_HTML=`<div class="card" id="ef-policy" style="margin-top:20px"><h3>Ticketing policy</h3><p style="color:var(--mu);font-size:14px;margin-top:6px">By creating an event on PARTIX, you agree that:</p><ul class="pol"><li>All tickets must be sold exclusively through the PARTIX platform.</li><li>Physical ticket sales outside the platform are prohibited.</li><li>All ticket proceeds must be processed through the platform's approved payment system.</li><li>Hosts are responsible for the accuracy of their event information.</li></ul><label class="chk"><input type="checkbox" name="policy"> <span>I have read and agree to the ticketing policy, including the ban on physical ticket sales.</span></label></div>`;
+/* PARTIXX accounts layer: host sidebar/settings, ticketing policy text, customer dashboard. Uses existing helpers and Supabase RPCs only. */
+const POLICY_HTML=`<div class="card" id="ef-policy" style="margin-top:20px"><h3>Ticketing policy</h3><p style="color:var(--mu);font-size:14px;margin-top:6px">By creating an event on PARTIXX, you agree that:</p><ul class="pol"><li>All tickets must be sold exclusively through the PARTIXX platform.</li><li>Physical ticket sales outside the platform are prohibited.</li><li>All ticket proceeds must be processed through the platform's approved payment system.</li><li>Hosts are responsible for the accuracy of their event information.</li></ul><label class="chk"><input type="checkbox" name="policy"> <span>I have read and agree to the ticketing policy, including the ban on physical ticket sales.</span></label></div>`;
 (()=>{
 let HVIEW='dash';
 const VT={dash:'Dashboard',events:'Events',att:'Attendees',wallet:'Wallet',set:'Settings'};
@@ -840,7 +840,7 @@ async function hdSettings(box){
  <div class="card"><h3>Change password</h3><form id="hs-wf" novalidate><div class="two"><div><label>New password</label><input name="pw1" type="password" autocomplete="new-password"></div><div><label>Confirm new password</label><input name="pw2" type="password" autocomplete="new-password"></div></div><p id="hs-wm" class="hmsg" hidden></p><button class="btn" style="margin-top:12px">Change password</button></form></div>
  <div class="card"><h3>Payout account</h3><p style="margin:8px 0">${badge}</p>${has?`<div class="vbox"><small>CURRENT PAYOUT ACCOUNT</small><b>${esc(b.account_name||'')}</b><span>${esc(b.bank_name)} · ${esc(b.account_masked||'')}</span></div>`:''}
  ${st==='rejected'&&b.rejection_reason?`<p class="hmsg err" style="display:block"><b>Reason:</b> ${esc(b.rejection_reason)}</p>`:''}
- <p style="color:var(--mu);font-size:13px;margin:8px 0">${st==='verified'?'Changing your bank details sends them to PARTIX for verification again. Withdrawals stay disabled until the new account is approved.':'Withdrawals are disabled until PARTIX approves your bank details.'}</p>
+ <p style="color:var(--mu);font-size:13px;margin:8px 0">${st==='verified'?'Changing your bank details sends them to PARTIXX for verification again. Withdrawals stay disabled until the new account is approved.':'Withdrawals are disabled until PARTIXX approves your bank details.'}</p>
  <form id="hs-bf" novalidate><div class="two"><div><label>Bank</label><select name="bank"><option value="">Select bank</option>${NG_BANKS.map(k=>`<option>${esc(k)}</option>`).join('')}</select></div><div><label>Account number</label><input name="acct" inputmode="numeric" maxlength="10" placeholder="10 digits" autocomplete="off"></div></div><label>Account holder name</label><input name="holder" maxlength="120" autocomplete="off"><p id="hs-bm" class="hmsg" hidden></p><button class="btn" style="margin-top:12px">Submit for verification</button></form></div>`;
  $('#hs-pf').onsubmit=async e=>{e.preventDefault();const n=$('#hs-n').value.trim();if(n.length<2)return say('hs-pm','Enter your name (at least 2 characters).');
   const btn=$('button',e.target);busy(btn,1);const {error}=await sb.rpc('host_update_profile',{p_name:n,p_phone:$('#hs-p').value.trim()});
@@ -849,7 +849,7 @@ async function hdSettings(box){
  $('#hs-wf').onsubmit=e=>{e.preventDefault();pwChange(e.target,'hs-wm')};
  $('#hs-bf').onsubmit=async e=>{e.preventDefault();const f=e.target,bank=f.bank.value,acct=f.acct.value.trim(),holder=f.holder.value.trim();
   if(!bank)return say('hs-bm','Choose your bank.');if(!/^\d{10}$/.test(acct))return say('hs-bm','Account number must be exactly 10 digits.');if(!holderOk(holder))return say('hs-bm','Enter the account holder name exactly as it appears on the account.');
-  if(!confirm('Submit these bank details to PARTIX for verification? Withdrawals stay disabled until they are approved.'))return;
+  if(!confirm('Submit these bank details to PARTIXX for verification? Withdrawals stay disabled until they are approved.'))return;
   const btn=$('button.btn',f);busy(btn,1);const {error}=await sb.rpc('host_change_bank',{p_bank_name:bank,p_account_number:acct,p_account_name:holder});busy(btn,0,'Submit for verification');
   if(error)return say('hs-bm',msg(error));toast('Bank details submitted for verification');await refreshAuth();hostDash()}}
 function hdDecorate(){
@@ -860,7 +860,7 @@ function hdDecorate(){
  const set=document.createElement('div');set.className='hd-set';main.appendChild(set);
  const V={dash:[wel,q('.hd-top'),q('#hd-bankbanner'),q('.hd-stats'),card('#hd-chart')],events:[q('#hd-scan'),q('#hd-events')],att:[q('#hd-orders')],wallet:[q('#hd-wallet'),card('#hd-tx')],set:[set]};
  const side=document.createElement('aside');side.className='hd-side';side.id='hd-side';side.setAttribute('aria-label','Host navigation');
- side.innerHTML=`<div class="hd-sidehead"><span class="logo">PARTIX</span><button type="button" class="hd-x" aria-label="Close navigation">&times;</button></div><nav class="hd-nav">${Object.keys(VT).map(k=>`<button type="button" data-v="${k}">${VT[k]}</button>`).join('')}<button type="button" data-scan="1">Ticket Scanner</button><button type="button" class="hd-out" data-out="1">Logout</button></nav>`;
+ side.innerHTML=`<div class="hd-sidehead"><span class="logo">PARTIXX</span><button type="button" class="hd-x" aria-label="Close navigation">&times;</button></div><nav class="hd-nav">${Object.keys(VT).map(k=>`<button type="button" data-v="${k}">${VT[k]}</button>`).join('')}<button type="button" data-scan="1">Ticket Scanner</button><button type="button" class="hd-out" data-out="1">Logout</button></nav>`;
  const scrim=document.createElement('div');scrim.className='hd-scrim';
  const bar=document.createElement('div');bar.className='hd-bar';bar.innerHTML='<button type="button" class="hd-burger" aria-label="Open dashboard navigation" aria-expanded="false" aria-controls="hd-side"><span></span><span></span><span></span></button><b></b>';
  main.insertBefore(bar,main.firstChild);main.insertBefore(wel,bar.nextSibling);
@@ -900,7 +900,7 @@ async function custPage(tab,ref){
  const tcard=({o,t},i)=>{const s=tkState(o,t);return `<button type="button" class="card cu-tk" data-tk="${i}"><div class="cu-fl">${flyer(o.event)}</div><div class="cu-info"><h3>${esc(o.event.title)}</h3><p>${fdate(o.event.starts_at)}</p><p>${esc(o.event.venue||'Venue TBA')}</p><p>${esc(t.category)} · <code>${esc(t.code)}</code></p><span class="st ${s[1]}">${s[0]}</span></div><div class="cu-qr" id="cq${i}"></div></button>`};
  let body='';
  if(tab==='dashboard')body=`<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3>Upcoming events</h3><a class="btn sm" href="#/account/tickets">Open My Tickets</a></div>${upc.length?upc.slice(0,3).map(o=>`<div class="cu-row"><div class="row" style="flex-wrap:nowrap"><div class="cu-fl" style="width:52px;height:68px">${flyer(o.event)}</div><div><b>${esc(o.event.title)}</b><br><small style="color:var(--mu)">${fdate(o.event.starts_at)} · ${esc(o.event.venue||'')}</small><br><small style="color:var(--mu)">${o.qty} ticket${o.qty==1?'':'s'}</small></div></div><span class="st approved">CONFIRMED</span></div>`).join(''):'<p class="ph">No upcoming events yet. <a href="#/" style="text-decoration:underline">Browse events</a></p>'}</div><div class="card" style="margin-top:18px"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3>Recent orders</h3><a class="btn ghost sm" href="#/account/orders">All orders</a></div>${O.length?O.slice(0,5).map(orow).join(''):'<p class="ph">You have not placed any orders yet.</p>'}</div>`;
- if(tab==='tickets')body=allT.length?`<div class="cu-grid">${allT.map(tcard).join('')}</div><p class="ph" style="margin-top:12px">Tap a ticket to open it full size. Tickets appear here once your payment has been verified.</p>`:`<div class="card"><p class="ph">No active tickets yet. Tickets are issued after PARTIX verifies your payment.</p></div>`;
+ if(tab==='tickets')body=allT.length?`<div class="cu-grid">${allT.map(tcard).join('')}</div><p class="ph" style="margin-top:12px">Tap a ticket to open it full size. Tickets appear here once your payment has been verified.</p>`:`<div class="card"><p class="ph">No active tickets yet. Tickets are issued after PARTIXX verifies your payment.</p></div>`;
  if(tab==='orders')body=`<div class="card">${O.length?O.map(orow).join(''):'<p class="ph">No orders yet.</p>'}</div>`;
  if(tab==='settings')body=`<div class="card"><h3>Profile</h3><form id="cs-pf" novalidate><label>Display name</label><input id="cs-n" maxlength="120" value="${esc(cName())}"><label>Registered email</label><input value="${esc(AUTH.user.email||'')}" readonly aria-readonly="true"><p id="cs-pm" class="hmsg" hidden></p><button class="btn" style="margin-top:12px">Save changes</button></form></div><div class="card" style="margin-top:18px"><h3>Change password</h3><form id="cs-wf" novalidate><div class="two"><div><label>New password</label><input name="pw1" type="password" autocomplete="new-password"></div><div><label>Confirm new password</label><input name="pw2" type="password" autocomplete="new-password"></div></div><p id="cs-wm" class="hmsg" hidden></p><button class="btn" style="margin-top:12px">Change password</button></form></div><div class="card" style="margin-top:18px"><button class="btn bad" onclick="doLogout()">Log out</button></div>`;
  shell(`<section class="cu"><div class="card cu-hero"><p class="eyebrow" style="letter-spacing:.12em;font-size:12px">MY ACCOUNT</p><h1 style="font-size:clamp(26px,4vw,38px);margin:6px 0">Welcome back, <span class="grad">${esc(cName())}</span></h1><p>${esc(AUTH.user.email||'')}</p></div><div class="tabs cu-tabs" role="tablist">${tabs.map(t=>`<button type="button" role="tab" aria-selected="${t[0]===tab}" class="${t[0]===tab?'on':''}" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>${body}</section>`);
@@ -921,7 +921,7 @@ function openOrder(o){
 })();
 </script>
 <script>
-/* PARTIX motion layer: additive only. Never touches Supabase, auth, payments, tickets or permissions. */
+/* PARTIXX motion layer: additive only. Never touches Supabase, auth, payments, tickets or permissions. */
 (()=>{try{
 const D=document,H=D.documentElement,B=D.body,app=D.getElementById('app'),dlgEl=D.getElementById('dlg');
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -989,7 +989,7 @@ if(o&&H.classList.contains('px-intro-on')){
 scan();
 }else{const _o=D.getElementById('px-intro');_o&&_o.remove();markNav();new MutationObserver(()=>{markNav();if(!app.querySelector('#lk.open'))H.classList.remove('px-lock')}).observe(app,{childList:true})}
 addEventListener('pagehide',()=>cleanup.forEach(f=>f()));
-}catch(err){console.warn('PARTIX motion layer disabled:',err);document.documentElement.classList.remove('px-js','px-intro-on')}})();
+}catch(err){console.warn('PARTIXX motion layer disabled:',err);document.documentElement.classList.remove('px-js','px-intro-on')}})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script id="px-scanner">
