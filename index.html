@@ -397,12 +397,12 @@ async function checkout(){const c=CATS.find(x=>x.id===sel);if(!c)return toast('S
 function payStep(){const v=(x,p)=>SET[x]?esc(SET[x]):`<span class="ph">${p}</span>`;
  dlg.innerHTML=`<h2 style="font-size:22px">Pay by bank transfer</h2><p style="color:var(--mu)">Order <b style="color:#fff">${esc(ord.ref)}</b> is reserved for 30 minutes. Transfer exactly <b style="color:#fff">${money(ord.total)}</b>.</p>
  <div class="pay"><div><span>Bank</span><b>${v('bank_name','Bank name')}</b></div><div><span>Account name</span><b>${v('account_name','Account name')}</b></div><div><span>Account number</span><b>${v('account_number','Account number')}</b></div></div>
- <form id="f2"><label>Payment reference / transfer details</label><input name="r" required maxlength="120" placeholder="Sender name and transaction ID"><label>Payment proof (optional, image or PDF, max 5MB)</label><input name="f" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><button class="btn" style="width:100%">I have paid, submit</button></form>`;
+ <form id="f2"><label>Payment reference / transfer details</label><input name="r" required maxlength="120" placeholder="Sender name and transaction ID"><label>Your bank</label><input name="pb" required maxlength="80"><label>Your account name</label><input name="pn" required maxlength="120"><label>Amount paid (₦)</label><input name="pa" type="number" min="1" step="0.01" required><label>Payment receipt (image or PDF, max 5MB)</label><input name="f" required type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><button class="btn" style="width:100%">I have paid, submit</button></form>`;
  $('#f2').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('button',f);busy(b,1);let path=null;const file=f.f.files[0];
   if(file){if(file.size>5242880){busy(b,0,'I have paid, submit');return toast('File is larger than 5MB',1)}
    path=`${ord.ref}/${Date.now()}-${file.name.replace(/[^\w.\-]/g,'_')}`;const {error:ue}=await sb.storage.from('payment-proofs').upload(path,file);
    if(ue){busy(b,0,'I have paid, submit');return toast('Upload failed: '+msg(ue),1)}}
-  const {error}=await sb.rpc('submit_payment',{p_ref:ord.ref,p_email:ord.email,p_payment_ref:f.r.value,p_proof:path});busy(b,0,'I have paid, submit');
+  const {error}=await sb.rpc('submit_payment_full',{p_ref:ord.ref,p_email:ord.email,p_payment_ref:f.r.value,p_proof:path,p_bank:f.pb.value,p_account_name:f.pn.value,p_amount:Number(f.pa.value)});busy(b,0,'I have paid, submit');
   if(error)return toast(msg(error),1);
   dlg.innerHTML=`<h2 style="font-size:22px" class="grad">Payment submitted</h2><p style="color:var(--mu);margin:10px 0">Order <b style="color:#fff">${esc(ord.ref)}</b> is pending verification. Use <b>My Tickets</b> with this reference and your email once approved.</p><button class="btn" style="width:100%" onclick="dlg.close()">Done</button>`;eventPage(EV.id)}}
 function lookup(){$('#lk')?.classList.remove('open');
@@ -1031,5 +1031,11 @@ window.scanPage=async code=>{stopCam();RUN++;
 document.addEventListener('click',e=>{if(e.target.closest('[data-scan]')){window.HD_DRAWER&&HD_DRAWER(false);go('/scan')}});
 addEventListener('pagehide',stopCam);
 })();
+</script>
+<script id="px-live">
+setInterval(async()=>{if(document.hidden||!document.getElementById('tl')||dlg.open)return;
+ const {data}=await sb.rpc('public_categories');if(!data)return;let changed=false;
+ for(const c of CATS){const n=data.find(d=>d.id===c.id);if(n&&(n.remaining!==c.remaining||n.sold_out!==c.sold_out)){c.remaining=n.remaining;c.sold_out=n.sold_out;changed=true}}
+ if(changed)paintTickets()},10000);
 </script>
 </body></html>

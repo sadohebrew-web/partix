@@ -486,13 +486,13 @@ async function pgAtt(){const {data:ev}=await sb.from('events').select('id,title'
 function payTabs(cur){return chips([['p_all','All Transactions'],['p_pending','Pending'],['p_ok','Verified'],['p_rej','Rejected']],cur,'go')}
 async function pgPay(m){const st={p_pending:'pending',p_ok:'approved',p_rej:'rejected'}[m];
  lp({head:payTabs(m),ph:'Search order ref, transaction ref, name or email',dates:true,empty:{p_pending:'No payments waiting for review',p_ok:'No verified payments yet',p_rej:'No rejected payments'}[m]||'No transactions yet',
-  fetch:async p=>{let q=sb.from('orders').select('id,ref,buyer_name,buyer_email,total,status,payment_ref,payment_method,submitted_at,created_at,payment_proof_path,rejection_reason,events(title)',{count:'exact'}).order('created_at',{ascending:false}).range(p.page*PS,p.page*PS+PS-1);
-   if(st)q=q.eq('status',st);if(p.q){const s=p.q.replace(/[%,()]/g,'');q=q.or(`ref.ilike.%${s}%,buyer_email.ilike.%${s}%,buyer_name.ilike.%${s}%,payment_ref.ilike.%${s}%`)}if(p.d1)q=q.gte('created_at',p.d1);if(p.d2)q=q.lte('created_at',p.d2+'T23:59:59');
+  fetch:async p=>{let q=sb.from('orders').select('id,ref,buyer_name,buyer_email,total,status,payment_ref,payment_method,submitted_at,created_at,payment_proof_path,rejection_reason,payer_bank,payer_account_name,amount_paid,events(title),order_items(qty,ticket_categories(name))',{count:'exact'}).order('created_at',{ascending:false}).range(p.page*PS,p.page*PS+PS-1);
+   q=st?q.eq('status',st):q.neq('status','awaiting_payment');if(p.q){const s=p.q.replace(/[%,()]/g,'');q=q.or(`ref.ilike.%${s}%,buyer_email.ilike.%${s}%,buyer_name.ilike.%${s}%,payment_ref.ilike.%${s}%`)}if(p.d1)q=q.gte('created_at',p.d1);if(p.d2)q=q.lte('created_at',p.d2+'T23:59:59');
    const {data,count,error}=await q;if(error)throw error;PAYS=data||[];return{rows:PAYS,total:count||0}},
   cols:[['Transaction',o=>`<code>${esc(o.payment_ref||'—')}</code>`],['Customer',o=>`${esc(o.buyer_name)}<br><small class="ph">${esc(o.buyer_email)}</small>`],['Event',o=>esc(o.events&&o.events.title||'')],['Order',o=>esc(o.ref)],['Amount',o=>`<b>${money(o.total)}</b>`],['Method',o=>esc(o.payment_method||'Bank transfer')],['Submitted',o=>ago(o.submitted_at||o.created_at)],['Status',o=>pill(lbl(o.status),o.status==='approved'?'g':o.status==='rejected'?'r':o.status==='pending'?'y':'')],
    ['',o=>`<div class="row" style="flex-wrap:wrap">${o.payment_proof_path?`<button class="btn ghost sm" onclick="proof('${esc(o.payment_proof_path)}')">Evidence</button>`:''}<button class="btn ghost sm" onclick="payView('${o.id}')">Details</button>${o.status==='pending'?`<button class="btn sm" onclick="payAct('${o.id}',1)">Approve</button>`:''}${o.status==='pending'||o.status==='awaiting_payment'?`<button class="btn bad sm" onclick="payAct('${o.id}',0)">Reject</button>`:''}</div>`]]})}
 let PAYS=[];
-function payView(id){const o=PAYS.find(x=>x.id===id);if(!o)return;modal(`<h3>Payment ${esc(o.ref)}</h3>${[['Customer',o.buyer_name+' · '+o.buyer_email],['Event',o.events&&o.events.title],['Amount',money(o.total)],['Transaction ref',o.payment_ref||'—'],['Submitted',ago(o.submitted_at)],['Status',lbl(o.status)],['Rejection reason',o.rejection_reason||'—']].map(r=>`<div class="ra"><span>${r[0]}</span><span>${esc(r[1]||'')}</span></div>`).join('')}<div class="row" style="margin-top:14px"><button class="btn ghost" onclick="dlg.close()">Close</button></div>`)}
+function payView(id){const o=PAYS.find(x=>x.id===id);if(!o)return;modal(`<h3>Payment ${esc(o.ref)}</h3>${[['Customer',o.buyer_name+' · '+o.buyer_email],['Event',o.events&&o.events.title],['Tickets',(o.order_items||[]).map(i=>i.qty+' x '+(i.ticket_categories?.name||'')).join(', ')],['Amount expected',money(o.total)],['Amount submitted',o.amount_paid==null?'—':money(o.amount_paid)+(Number(o.amount_paid)<Number(o.total)?' (SHORT)':'')],['Payer bank',o.payer_bank||'—'],['Payer account name',o.payer_account_name||'—'],['Transaction ref',o.payment_ref||'—'],['Submitted',ago(o.submitted_at)],['Status',lbl(o.status)],['Rejection reason',o.rejection_reason||'—']].map(r=>`<div class="ra"><span>${r[0]}</span><span>${esc(r[1]||'')}</span></div>`).join('')}<div class="row" style="margin-top:14px"><button class="btn ghost" onclick="dlg.close()">Close</button></div>`)}
 function payAct(id,ok){const o=PAYS.find(x=>x.id===id);ok?sure(`Confirm that ${money(o.total)} for order ${esc(o.ref)} was received? Tickets will be issued once, and sales figures update.`,'Approve payment',()=>rpc('approve_order',{p_id:id}).then(()=>{toast('Payment approved. Tickets issued.');go(CUR)}))
  :ask('Reject payment','Reason (kept on the record). Tickets stay inactive.','Reject payment',r=>rpc('owner_reject_order',{p_id:id,p_reason:r}).then(()=>{toast('Payment rejected');go(CUR)}))}
 
@@ -554,5 +554,29 @@ const PAGES={dash:pgDash,u_all:()=>pgUsers('u_all'),u_cust:()=>pgUsers('u_cust')
  a_acc:pgAdmins,a_roles:pgRoles,a_logs:pgLogs,s_gen:()=>pgSet('s_gen'),s_fee:()=>pgSet('s_fee'),s_pay:()=>pgSet('s_pay'),s_sup:()=>pgSet('s_sup')};
 
 boot();
+</script>
+<script id="px-account-detail">
+window.uView=async id=>{const x=UD.find(a=>a.id===id);if(!x)return;
+ const row=(a,b)=>`<div class="ra"><span>${a}</span><span>${b}</span></div>`;
+ const sec=(t,a)=>`<h3 style="margin:14px 0 6px;font-size:14px">${t} (${a.length})</h3>${a.join('')||'<div class="ph">None</div>'}`;
+ const ok=r=>{if(r.error)throw r.error;return r.data};
+ modal(`<h3>${esc(x.display_name||x.email)}</h3><div class="ld"><span class="spin"></span></div>`);
+ try{let top=row('Email',esc(x.email))+row('Type',x.type)+row('Registered',ago(x.created_at))+row('Last sign-in',ago(x.last_sign_in_at))+row('Status',x.susp?'Suspended':'Active'),body='',q=null;
+  const sel='id,ref,buyer_name,buyer_email,total,service_fee,status,payment_ref,payment_method,created_at,events(title),tickets(ticket_code,checked_in_at,voided_at,ticket_categories(name))';
+  if(x.host_id){
+   const [hs,ev,wd]=await Promise.all([rpc('owner_hosts'),rpc('owner_events'),rpc('owner_withdrawals')]);
+   const h=hs.find(a=>a.id===x.host_id)||{},m=h.money||{},mine=ev.filter(e=>e.host_id===x.host_id);
+   top+=row('Host name',esc(h.name||'—'))+row('Host status',esc(h.status||'—'))+row('Tickets sold',m.tickets_sold||0)+row('Confirmed sales',money(m.gross_revenue))+row('Host earnings',money(m.net_earnings))+row('Platform fees on orders','<span id="pxf">—</span>')+row('Bank',h.account_number?esc(h.bank_name)+' · '+mask(h.account_number)+(h.bank_verified?' (verified)':' (not verified)'):'Not submitted');
+   body=sec('Events and inventory',mine.map(e=>row(`<b>${esc(e.title)}</b><br><small class="ph">${esc(e.cancelled?'cancelled':e.approval)} · ${esc(e.status)}</small><br>`+e.tiers.map(t=>`<small>${esc(t.name)} ${money(t.price)}: ${t.sold} sold, ${t.remaining} left of ${t.capacity}</small>`).join('<br>'),money(e.revenue))))
+    +sec('Withdrawals',wd.filter(w=>w.host_email===h.email||w.host_name===h.name).map(w=>row(`${money(w.amount)} · ${ago(w.requested_at)}`,esc(w.status))));
+   const ids=mine.map(e=>e.id);if(ids.length)q=sb.from('orders').select(sel).in('event_id',ids);
+  }else q=sb.from('orders').select(sel).eq('buyer_email',(x.email||'').toLowerCase());
+  const orders=q?ok(await q.order('created_at',{ascending:false}).limit(200)):[];
+  const cards=orders.map(o=>`<div class="pxo" style="border-top:1px solid #ffffff22;padding:8px 0;font-size:13px"><b>${esc(o.ref)}</b> · ${money(o.total)} · ${esc(o.status.replace(/_/g,' '))}<br>${esc(o.events?.title||'')}${x.host_id?'<br>'+esc(o.buyer_name)+' · '+esc(o.buyer_email):''}<br><small class="ph">${ago(o.created_at)} · ${esc(o.payment_method||'')} ${esc(o.payment_ref||'')}</small>${(o.tickets||[]).map(t=>`<br><small>${esc(t.ticket_code)} · ${esc(t.ticket_categories?.name||'')} · ${t.voided_at?'voided':t.checked_in_at?'checked in '+ago(t.checked_in_at):'not checked in'}</small>`).join('')}</div>`);
+  body+=sec(x.host_id?'Orders and attendees':'Orders and tickets',cards);
+  modal(`<h3>${esc(x.display_name||x.email)}</h3>${top}<input id="pxs" placeholder="Search orders: reference, ticket ID, name, event">${body}${orders.length===200?'<p class="ph">Showing the latest 200 orders.</p>':''}<div class="row" style="margin-top:14px">${x.type==='Staff'?'':`<button class="btn ${x.susp?'':'bad'}" onclick="uSusp('${x.id}',${x.susp?0:1})">${x.susp?'Reactivate':'Suspend'}</button>`}<button class="btn ghost" onclick="dlg.close()">Close</button></div>`);
+  const f=document.getElementById('pxf');if(f)f.textContent=money(orders.filter(o=>o.status==='approved').reduce((a,o)=>a+Number(o.service_fee||0),0))+(orders.length===200?' (latest 200)':'');
+  document.getElementById('pxs').oninput=e=>{const k=e.target.value.toLowerCase();dlg.querySelectorAll('.pxo').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(k)?'':'none')};
+ }catch(e){modal(`<h3>Could not load this account</h3><p class="ph">${esc(msg(e))}</p><button class="btn ghost" onclick="dlg.close()">Close</button>`)}};
 </script>
 </body></html>
