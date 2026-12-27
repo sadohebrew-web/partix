@@ -860,7 +860,7 @@ function hdDecorate(){
  const set=document.createElement('div');set.className='hd-set';main.appendChild(set);
  const V={dash:[wel,q('.hd-top'),q('#hd-bankbanner'),q('.hd-stats'),card('#hd-chart')],events:[q('#hd-scan'),q('#hd-events')],att:[q('#hd-orders')],wallet:[q('#hd-wallet'),card('#hd-tx')],set:[set]};
  const side=document.createElement('aside');side.className='hd-side';side.id='hd-side';side.setAttribute('aria-label','Host navigation');
- side.innerHTML=`<div class="hd-sidehead"><span class="logo">PARTIX</span><button type="button" class="hd-x" aria-label="Close navigation">&times;</button></div><nav class="hd-nav">${Object.keys(VT).map(k=>`<button type="button" data-v="${k}">${VT[k]}</button>`).join('')}<button type="button" class="hd-out" data-out="1">Logout</button></nav>`;
+ side.innerHTML=`<div class="hd-sidehead"><span class="logo">PARTIX</span><button type="button" class="hd-x" aria-label="Close navigation">&times;</button></div><nav class="hd-nav">${Object.keys(VT).map(k=>`<button type="button" data-v="${k}">${VT[k]}</button>`).join('')}<button type="button" data-scan="1">Ticket Scanner</button><button type="button" class="hd-out" data-out="1">Logout</button></nav>`;
  const scrim=document.createElement('div');scrim.className='hd-scrim';
  const bar=document.createElement('div');bar.className='hd-bar';bar.innerHTML='<button type="button" class="hd-burger" aria-label="Open dashboard navigation" aria-expanded="false" aria-controls="hd-side"><span></span><span></span><span></span></button><b></b>';
  main.insertBefore(bar,main.firstChild);main.insertBefore(wel,bar.nextSibling);
@@ -990,5 +990,46 @@ scan();
 }else{const _o=D.getElementById('px-intro');_o&&_o.remove();markNav();new MutationObserver(()=>{markNav();if(!app.querySelector('#lk.open'))H.classList.remove('px-lock')}).observe(app,{childList:true})}
 addEventListener('pagehide',()=>cleanup.forEach(f=>f()));
 }catch(err){console.warn('PARTIX motion layer disabled:',err);document.documentElement.classList.remove('px-js','px-intro-on')}})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script id="px-scanner">
+(()=>{
+const codePage=scanPage;let EV=null,FACE='environment',LAST='',AT=0,RUN=0;
+const M={ok:['VALID TICKET — ENTRY APPROVED','#16a34a'],duplicate:['ALREADY SCANNED — ENTRY ALREADY RECORDED','#ea580c'],invalid:['INVALID TICKET — NO ENTRY','#dc2626'],voided:['INACTIVE, CANCELLED OR UNPAID TICKET','#6b7280']};
+function result(d){const b=$('#scr');if(!b)return;const m=M[d.result]||M.invalid;
+ b.innerHTML=`<div style="background:${m[1]};color:#fff;font-weight:800;padding:18px;border-radius:12px;text-align:center">${m[0]}</div>`+(d.code?`<p style="margin-top:12px"><b>${esc(d.buyer)}</b><br>${esc(d.event)}<br>${esc(d.category)}<br><small>${esc(d.code)}</small><br><small>${d.result==='ok'?'Checked in now':d.at?'Checked in '+new Date(d.at).toLocaleString():'Not checked in'}</small></p>`:'');
+ navigator.vibrate&&navigator.vibrate(d.result==='ok'?120:[80,60,80])}
+window.scanCheck=async tk=>{tk=(tk||'').trim();if(!tk||SCBUSY)return;const sel=$('#sce'),sc=$('#scc');
+ if(sel&&!sel.value)return toast('Choose an event',1);if(sc&&!sc.value.trim())return toast('Enter the event scanner code',1);
+ SCBUSY=true;try{const {data,error}=sel?await sb.rpc('host_check_in',{p_event:sel.value,p_code:tk}):await sb.rpc('scanner_check_in',{p_scanner_code:sc.value.trim(),p_code:tk});
+ if(error)toast(msg(error),1);else{result(data);$('#sct').value=''}}catch(e){toast('Network problem. Ticket was not checked.',1)}SCBUSY=false};
+window.scanCam=async()=>{const n=$('#scn'),v=$('#vid');stopCam();const run=++RUN;
+ if(!window.jsQR)return n.textContent='Scanner failed to load. Check your connection or enter the ticket number.';
+ try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:FACE}}});
+  if(run!==RUN||!v.isConnected)return s.getTracks().forEach(t=>t.stop());
+  SCSTREAM=s;v.srcObject=s;v.style.display='block';await v.play();n.textContent='Hold the ticket QR code inside the frame.';
+  const tr=s.getVideoTracks()[0],tb=$('#torch');let lit=false;$('#flip').hidden=false;
+  tb.hidden=!(tr.getCapabilities&&tr.getCapabilities().torch);tb.onclick=()=>{lit=!lit;tr.applyConstraints({advanced:[{torch:lit}]}).catch(()=>toast('Torch unavailable',1))};
+  const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
+  const loop=()=>{if(run!==RUN||SCSTREAM!==s)return;if(!v.isConnected)return stopCam();
+   if(v.videoWidth&&!SCBUSY){const k=Math.min(1,640/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;x.drawImage(v,0,0,c.width,c.height);
+    const q=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);
+    if(q&&q.data&&(q.data!==LAST||Date.now()-AT>5000)){LAST=q.data;AT=Date.now();scanCheck(q.data)}}
+   setTimeout(loop,150)};loop()}
+ catch(e){n.textContent='Camera unavailable. Allow camera access, or enter the ticket number.'}};
+window.scanPage=async code=>{stopCam();RUN++;
+ if(code||!AUTH.host){codePage(code);}else{
+  const {data,error}=await sb.rpc('host_events');if(error)return toast(msg(error),1);
+  shell(`<section class="narrow"><h2>Ticket <span class="grad">Scanner</span></h2><div class="card"><label for="sce">Event</label><select id="sce">${(data||[]).map(e=>`<option value="${e.id}">${esc(e.title)}</option>`).join('')||'<option value="">No events yet</option>'}</select>
+  <form id="scf" class="row"><input id="sct" placeholder="Ticket ID" style="flex:1;margin:0" autocomplete="off"><button class="btn">Check in</button></form>
+  <div style="margin-top:14px"><button class="btn sm" id="scam">Scan with camera</button></div><video id="vid" playsinline muted style="display:none;width:100%;border-radius:14px;margin-top:12px"></video><p class="ph" id="scn" style="margin-top:8px"></p></div>
+  <div class="card" id="scr" style="margin-top:14px" aria-live="assertive"><span class="ph">Scan or enter a ticket ID.</span></div><p style="margin-top:12px"><button class="btn ghost sm" id="scback">Back to dashboard</button></p></section>`);
+  $('#scf').onsubmit=e=>{e.preventDefault();scanCheck($('#sct').value)};$('#scback').onclick=()=>go('/host/dashboard');$('#sce').onchange=()=>{LAST=''}}
+ const b=$('#scam');if(!b)return;b.onclick=scanCam;
+ b.insertAdjacentHTML('afterend',' <button type="button" class="btn ghost sm" id="flip" hidden>Switch camera</button> <button type="button" class="btn ghost sm" id="torch" hidden>Torch</button>');
+ $('#flip').onclick=()=>{FACE=FACE==='user'?'environment':'user';scanCam()}};
+document.addEventListener('click',e=>{if(e.target.closest('[data-scan]')){window.HD_DRAWER&&HD_DRAWER(false);go('/scan')}});
+addEventListener('pagehide',stopCam);
+})();
 </script>
 </body></html>
