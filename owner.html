@@ -360,16 +360,16 @@ async function setRole(id,b){const v=$('#rl_'+id).value||null;if(!confirm(v?`Giv
 /* ===== PARTIX Owner Admin v2: sidebar shell, dashboard and management pages. Reuses the existing renderers (events editor, hosts, banks, withdrawals, scanner). ===== */
 const IC={home:'M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',users:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 8 0 0 1 16 0',cal:'M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z',tix:'M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 1 0-6V6H3z',card:'M3 6h18v12H3zM3 10h18',cash:'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',chart:'M4 20V10m6 10V4m6 16v-7m4 7H2',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',cog:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 12h2m12 0h2M12 4v2m0 12v2',out:'M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4m7 14l5-5-5-5m5 5H9',bell:'M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9m4 13a2 2 0 0 0 4 0',menu:'M4 6h16M4 12h16M4 18h16'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]||IC.home}"/></svg>`;
-const NAV=[['Overview',[['dash','Dashboard','home']]],
-['User Management',[['u_all','All Users','users'],['u_cust','Customers','users'],['u_host','Event Hosts','users'],['u_susp','Suspended Users','users']]],
-['Event Management',[['e_all','All Events','cal'],['e_pending','Pending Approval','cal'],['e_pub','Published Events','cal'],['e_unpub','Unpublished Events','cal'],['e_rej','Rejected Events','cal']]],
+const NAV=[['Overview',[['dash','Overview','home']]],
+['Approvals',[['e_pending','Pending Event Approvals','cal'],['p_pending','Payment Verification','card']]],
+['Management',[['u_host','Host Management','users'],['u_cust','Customer Management','users'],['u_all','All Users','users'],['u_susp','Suspended Users','users']]],
+['Event Management',[['e_all','All Events','cal'],['e_pub','Approved / Published','cal'],['e_unpub','Unpublished','cal'],['e_rej','Declined','cal'],['e_cancel','Cancelled / Archived','cal']]],
 ['Ticket Management',[['t_all','All Tickets','tix'],['t_orders','Ticket Orders','tix'],['t_att','Attendees','tix'],['t_verify','Ticket Verification','tix']]],
-['Payment Management',[['p_all','All Transactions','card'],['p_pending','Pending Payments','card'],['p_ok','Verified Payments','card'],['p_rej','Rejected Payments','card']]],
-['Financial Management',[['f_rev','Platform Revenue','cash'],['f_host','Host Earnings','cash'],['f_wd','Withdrawal Requests','cash'],['f_bank','Bank Account Approvals','cash'],['f_hist','Withdrawal History','cash']]],
-['Reports & Analytics',[['r_sales','Sales Reports','chart'],['r_rev','Revenue Reports','chart'],['r_event','Event Performance','chart'],['r_host','Host Performance','chart']]],
-['Administration & Security',[['a_acc','Admin Accounts','shield'],['a_roles','Roles & Permissions','shield'],['a_logs','Admin Activity Logs','shield']]],
+['Withdrawal Management',[['f_wd','Withdrawal Requests','cash'],['f_bank','Bank Account Approvals','cash'],['f_hist','Withdrawal History','cash']]],
+['Financial Reports',[['p_all','All Transactions','card'],['p_ok','Verified Payments','card'],['p_rej','Rejected Payments','card'],['f_rev','Platform Revenue','cash'],['f_host','Host Earnings','cash'],['r_sales','Sales Reports','chart'],['r_rev','Revenue Reports','chart'],['r_event','Event Performance','chart'],['r_host','Host Performance','chart']]],
+['Administration',[['a_logs','Admin Activity Logs','shield'],['a_acc','Admin Accounts','shield'],['a_roles','Roles & Permissions','shield']]],
 ['Platform Settings',[['s_gen','General Settings','cog'],['s_fee','Platform Fees','cog'],['s_pay','Payment Settings','cog'],['s_sup','Support Information','cog']]]];
-const ALLOW={event_manager:['e_all','e_pending','e_pub','e_unpub','e_rej'],ticket_manager:['t_all','t_orders','t_att','t_verify','p_all','p_pending','p_ok','p_rej']};
+const ALLOW={event_manager:['e_all','e_pending','e_pub','e_unpub','e_rej','e_cancel'],ticket_manager:['t_all','t_orders','t_att','t_verify','p_all','p_pending','p_ok','p_rej']};
 const OLDTAB={events:'e_all',sales:'t_orders',organisers:'u_host',hosts:'f_host',banks:'f_bank',withdrawals:'f_wd',users:'u_all'};
 const PS=15;let CUR='dash',NT={list:[],n:0},LP={},UD=[],EV=[],DASH={days:30};
 const rpc=async(n,a)=>{const r=await sb.rpc(n,a);if(r.error)throw r.error;return r.data};
@@ -548,11 +548,32 @@ async function ntRead(ids){try{await rpc('owner_mark_notifications_read',{p_ids:
 async function ntOpen(id){const n=NT.list.find(x=>x.id===id);$('#np').classList.remove('on');if(n&&!n.read_at)ntRead([id]);if(n&&NTGO[n.kind])go(NTGO[n.kind])}
 
 const PAGES={dash:pgDash,u_all:()=>pgUsers('u_all'),u_cust:()=>pgUsers('u_cust'),u_host:()=>pgUsers('u_host'),u_susp:()=>pgUsers('u_susp'),
- e_all:()=>pgEvents('e_all'),e_pending:()=>pgEvents('e_pending'),e_pub:()=>pgEvents('e_pub'),e_unpub:()=>pgEvents('e_unpub'),e_rej:()=>pgEvents('e_rej'),
+ e_all:()=>pgEvents('e_all'),e_pending:()=>pgEvents('e_pending'),e_pub:()=>pgEvents('e_pub'),e_unpub:()=>pgEvents('e_unpub'),e_rej:()=>pgEvents('e_rej'),e_cancel:()=>pgEvents('e_cancel'),
  t_all:pgTickets,t_orders:()=>pgOrdersOld('orders'),t_att:pgAtt,t_verify:pgVerify,p_all:()=>pgPay('p_all'),p_pending:()=>pgPay('p_pending'),p_ok:()=>pgPay('p_ok'),p_rej:()=>pgPay('p_rej'),
  f_rev:pgFin,f_host:ownHosts,f_wd:ownWd,f_bank:ownBanks,f_hist:pgWdHist,r_sales:()=>pgReport('r_sales'),r_rev:()=>pgReport('r_rev'),r_event:()=>pgReport('r_event'),r_host:()=>pgReport('r_host'),
  a_acc:pgAdmins,a_roles:pgRoles,a_logs:pgLogs,s_gen:()=>pgSet('s_gen'),s_fee:()=>pgSet('s_fee'),s_pay:()=>pgSet('s_pay'),s_sup:()=>pgSet('s_sup')};
 
+async function pgEvents(m){EV=await rpc('owner_events');
+ const F={e_all:()=>1,e_pending:e=>e.approval==='pending'&&!e.cancelled,e_pub:e=>e.status==='published'&&!e.cancelled,e_unpub:e=>e.approval==='approved'&&e.status!=='published'&&!e.cancelled,e_rej:e=>e.approval==='rejected'&&!e.cancelled,e_cancel:e=>e.cancelled};
+ const L=EV.filter(F[m]);
+ $('#ab').innerHTML=`<input id="evq" placeholder="Search event, host or venue"><div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">${L.map(e=>{const fl=fp(e);return`<div class="card pxe">${fl?`<img src="${esc(img(fl))}" alt="" style="width:100%;height:170px;object-fit:cover;border-radius:12px">`:''}<h3 style="margin:10px 0 4px">${esc(e.title)}</h3><p class="ph">${esc(e.host||'Platform owner')} · ${ago(e.starts_at)}<br>${esc(e.venue||'')}</p><p style="margin:8px 0">${evBadge(e)}</p><button class="btn" style="width:100%" onclick="evOpen('${e.id}')">${m==='e_pending'?'Review submission':'Open and manage'}</button></div>`}).join('')||'<div class="card">No events here.</div>'}</div>`;
+ $('#evq').oninput=x=>{const k=x.target.value.toLowerCase();document.querySelectorAll('.pxe').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(k)?'':'none')}}
+async function evOpen(id){const s=EV.find(a=>a.id===id);modal('<div class="ld"><span class="spin"></span></div>');
+ try{const get=async q=>{const r=await q;if(r.error)throw r.error;return r.data};
+  const [e,T,I]=await Promise.all([get(sb.from('events').select('*').eq('id',id).single()),get(sb.from('ticket_categories').select('*').eq('event_id',id).order('sort')),get(sb.from('event_images').select('*').eq('event_id',id).order('sort'))]);
+  const h=e.organiser_id?await get(sb.from('organisers').select('*').eq('id',e.organiser_id).maybeSingle()):null;
+  const row=(a,b)=>`<div class="ra"><span>${a}</span><span>${esc(b||'—')}</span></div>`,pic=p=>`<img src="${esc(img(p))}" alt="" style="max-width:100%;border-radius:12px;margin:6px 0">`,own=ROLE==='owner',fl=fp(e);
+  const b=(t,f,c)=>`<button class="btn sm ${c||''}" onclick="${f}">${t}</button>`;
+  modal(`<h3>${esc(e.title)}</h3><p>${evBadge(s)}</p>${fl?pic(fl):''}${I.map(i=>pic(i.path)).join('')}
+  ${row('Tagline',e.tagline)}${row('Category',e.category)}${row('Starts',ago(e.starts_at))}${row('Venue',e.venue)}${row('Address',e.location)}${row('Submitted',ago(e.created_at))}${row('Policy accepted',e.policy_accepted_at&&ago(e.policy_accepted_at))}${row('Reviewed',e.reviewed_by&&ago(e.approved_at||e.rejected_at))}${row('Rejection reason',e.rejection_reason)}${row('Cancellation reason',e.cancel_reason)}
+  <h3 style="margin-top:14px">Description</h3><p style="white-space:pre-wrap">${esc(e.description||'—')}</p>
+  <h3 style="margin-top:14px">Tickets</h3>${T.map(t=>{const v=s.tiers.find(a=>a.name===t.name)||{};return row(esc(t.name)+' · '+money(t.price),`${t.capacity} total, ${v.sold||0} sold, ${v.remaining??t.capacity} left`)}).join('')}
+  <h3 style="margin-top:14px">Host</h3>${h?row('Name',h.name)+row('Email',h.email)+row('Phone',h.phone)+row('Status',h.status)+row('Bank',h.bank_name)+row('Account number',h.account_number)+row('Account name',h.account_name):'<p class="ph">Created by the platform owner</p>'}
+  <div class="row" style="flex-wrap:wrap;margin-top:16px">${b('Edit details, flyer and tickets',`emEdit('${id}')`,'ghost')}${!own||s.cancelled?'':(s.status==='published'?b('Unpublish / suspend',`evPub('${id}','unpublished')`,'ghost'):s.approval==='approved'?b('Publish',`evPub('${id}','published')`):b('Approve and publish',`evApprove('${id}')`))+(s.approval!=='rejected'?b('Decline',`evReview('${id}','reject')`,'bad'):'')+b('Cancel and archive',`evCancel('${id}')`,'bad')}${own?b('Delete permanently',`evDelete('${id}')`,'bad'):''}${b('Close','dlg.close()','ghost')}</div>`)}
+ catch(x){modal(`<p>${esc(msg(x))}</p><button class="btn ghost" onclick="dlg.close()">Close</button>`)}}
+function evApprove(id){sure('Approve this event and put it on sale on the public site now?','Approve and publish',async()=>{await rpc('owner_review_event',{p_id:id,p_decision:'approve'});const {error}=await sb.from('events').update({status:'published'}).eq('id',id);if(error)throw new Error('Approved, but not published: '+error.message);toast('Event approved and published');go(CUR)})}
+function evCancel(id){ask('Cancel and archive','Reason. Issued tickets are voided and refund requests are opened for paid orders. This cannot be undone here.','Cancel event',r=>rpc('cancel_event',{p_id:id,p_reason:r}).then(()=>{toast('Event cancelled and archived');go(CUR)}))}
+function evDelete(id){sure('Permanently delete this event? Only events with no orders can be deleted.','Delete',()=>rpc('owner_delete_event',{p_id:id}).then(()=>{toast('Event deleted');go(CUR)}))}
 boot();
 </script>
 <script id="px-account-detail">
