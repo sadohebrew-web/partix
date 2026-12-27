@@ -361,15 +361,15 @@ async function setRole(id,b){const v=$('#rl_'+id).value||null;if(!confirm(v?`Giv
 const IC={home:'M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',users:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 8 0 0 1 16 0',cal:'M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z',tix:'M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 1 0-6V6H3z',card:'M3 6h18v12H3zM3 10h18',cash:'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',chart:'M4 20V10m6 10V4m6 16v-7m4 7H2',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',cog:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 12h2m12 0h2M12 4v2m0 12v2',out:'M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4m7 14l5-5-5-5m5 5H9',bell:'M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9m4 13a2 2 0 0 0 4 0',menu:'M4 6h16M4 12h16M4 18h16'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]||IC.home}"/></svg>`;
 const NAV=[['Overview',[['dash','Overview','home']]],
-['Approvals',[['e_pending','Pending Event Approvals','cal'],['p_pending','Payment Verification','card']]],
-['Management',[['u_host','Host Management','users'],['u_cust','Customer Management','users'],['u_all','All Users','users'],['u_susp','Suspended Users','users']]],
-['Event Management',[['e_all','All Events','cal'],['e_pub','Approved / Published','cal'],['e_unpub','Unpublished','cal'],['e_rej','Declined','cal'],['e_cancel','Cancelled / Archived','cal']]],
-['Ticket Management',[['t_all','All Tickets','tix'],['t_orders','Ticket Orders','tix'],['t_att','Attendees','tix'],['t_verify','Ticket Verification','tix']]],
-['Withdrawal Management',[['f_wd','Withdrawal Requests','cash'],['f_bank','Bank Account Approvals','cash'],['f_hist','Withdrawal History','cash']]],
-['Financial Reports',[['p_all','All Transactions','card'],['p_ok','Verified Payments','card'],['p_rej','Rejected Payments','card'],['f_rev','Platform Revenue','cash'],['f_host','Host Earnings','cash'],['r_sales','Sales Reports','chart'],['r_rev','Revenue Reports','chart'],['r_event','Event Performance','chart'],['r_host','Host Performance','chart']]],
-['Administration',[['a_logs','Admin Activity Logs','shield'],['a_acc','Admin Accounts','shield'],['a_roles','Roles & Permissions','shield']]],
+['Approvals',[['e_pending','Events Waiting for Approval','cal'],['p_pending','Payment Submissions','card']]],
+['Management',[['u_host','Host Accounts','users'],['u_cust','Customer Accounts','users'],['u_all','User Accounts','users'],['u_susp','Suspended Users','users']]],
+['Event Management',[['e_all','All Events','cal'],['e_run','Running Events','cal'],['e_pub','Approved / Published','cal'],['e_unpub','Unpublished','cal'],['e_rej','Declined','cal'],['e_cancel','Cancelled / Archived','cal']]],
+['Ticket Management',[['t_all','All Tickets','tix'],['t_orders','Ticket Purchases','tix'],['t_att','Attendees','tix'],['t_verify','Ticket Verification','tix']]],
+['Withdrawal Management',[['f_wd','Withdrawal Requests','cash'],['f_bank','Bank Accounts on Hold','cash'],['f_hist','Withdrawal History','cash']]],
+['Financial Reports',[['p_all','All Transactions','card'],['p_ok','Verified Payments','card'],['p_rej','Rejected Payments','card'],['f_rev','Platform Earnings','cash'],['f_host','Host Earnings','cash'],['r_sales','Sales Reports','chart'],['r_rev','Revenue Reports','chart'],['r_event','Event Performance','chart'],['r_host','Host Performance','chart']]],
+['Administration',[['mail','Email Management','shield'],['a_logs','Recent Activities','shield'],['a_acc','Admin Accounts','shield'],['a_roles','Who Can Do What','shield']]],
 ['Platform Settings',[['s_gen','General Settings','cog'],['s_fee','Platform Fees','cog'],['s_pay','Payment Settings','cog'],['s_sup','Support Information','cog']]]];
-const ALLOW={event_manager:['e_all','e_pending','e_pub','e_unpub','e_rej','e_cancel'],ticket_manager:['t_all','t_orders','t_att','t_verify','p_all','p_pending','p_ok','p_rej']};
+const ALLOW={event_manager:['e_all','e_pending','e_pub','e_unpub','e_rej','e_cancel','e_run'],ticket_manager:['t_all','t_orders','t_att','t_verify','p_all','p_pending','p_ok','p_rej']};
 const OLDTAB={events:'e_all',sales:'t_orders',organisers:'u_host',hosts:'f_host',banks:'f_bank',withdrawals:'f_wd',users:'u_all'};
 const PS=15;let CUR='dash',NT={list:[],n:0},LP={},UD=[],EV=[],DASH={days:30};
 const rpc=async(n,a)=>{const r=await sb.rpc(n,a);if(r.error)throw r.error;return r.data};
@@ -548,13 +548,13 @@ async function ntRead(ids){try{await rpc('owner_mark_notifications_read',{p_ids:
 async function ntOpen(id){const n=NT.list.find(x=>x.id===id);$('#np').classList.remove('on');if(n&&!n.read_at)ntRead([id]);if(n&&NTGO[n.kind])go(NTGO[n.kind])}
 
 const PAGES={dash:pgDash,u_all:()=>pgUsers('u_all'),u_cust:()=>pgUsers('u_cust'),u_host:()=>pgUsers('u_host'),u_susp:()=>pgUsers('u_susp'),
- e_all:()=>pgEvents('e_all'),e_pending:()=>pgEvents('e_pending'),e_pub:()=>pgEvents('e_pub'),e_unpub:()=>pgEvents('e_unpub'),e_rej:()=>pgEvents('e_rej'),e_cancel:()=>pgEvents('e_cancel'),
+ e_all:()=>pgEvents('e_all'),e_pending:()=>pgEvents('e_pending'),e_pub:()=>pgEvents('e_pub'),e_unpub:()=>pgEvents('e_unpub'),e_rej:()=>pgEvents('e_rej'),e_cancel:()=>pgEvents('e_cancel'),e_run:()=>pgEvents('e_run'),
  t_all:pgTickets,t_orders:()=>pgOrdersOld('orders'),t_att:pgAtt,t_verify:pgVerify,p_all:()=>pgPay('p_all'),p_pending:()=>pgPay('p_pending'),p_ok:()=>pgPay('p_ok'),p_rej:()=>pgPay('p_rej'),
  f_rev:pgFin,f_host:ownHosts,f_wd:ownWd,f_bank:ownBanks,f_hist:pgWdHist,r_sales:()=>pgReport('r_sales'),r_rev:()=>pgReport('r_rev'),r_event:()=>pgReport('r_event'),r_host:()=>pgReport('r_host'),
  a_acc:pgAdmins,a_roles:pgRoles,a_logs:pgLogs,s_gen:()=>pgSet('s_gen'),s_fee:()=>pgSet('s_fee'),s_pay:()=>pgSet('s_pay'),s_sup:()=>pgSet('s_sup')};
 
 async function pgEvents(m){EV=await rpc('owner_events');
- const F={e_all:()=>1,e_pending:e=>e.approval==='pending'&&!e.cancelled,e_pub:e=>e.status==='published'&&!e.cancelled,e_unpub:e=>e.approval==='approved'&&e.status!=='published'&&!e.cancelled,e_rej:e=>e.approval==='rejected'&&!e.cancelled,e_cancel:e=>e.cancelled};
+ const F={e_all:()=>1,e_pending:e=>e.approval==='pending'&&!e.cancelled,e_pub:e=>e.status==='published'&&!e.cancelled,e_unpub:e=>e.approval==='approved'&&e.status!=='published'&&!e.cancelled,e_rej:e=>e.approval==='rejected'&&!e.cancelled,e_cancel:e=>e.cancelled,e_run:isRunning};
  const L=EV.filter(F[m]);
  $('#ab').innerHTML=`<input id="evq" placeholder="Search event, host or venue"><div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">${L.map(e=>{const fl=fp(e);return`<div class="card pxe">${fl?`<img src="${esc(img(fl))}" alt="" style="width:100%;height:170px;object-fit:cover;border-radius:12px">`:''}<h3 style="margin:10px 0 4px">${esc(e.title)}</h3><p class="ph">${esc(e.host||'Platform owner')} · ${ago(e.starts_at)}<br>${esc(e.venue||'')}</p><p style="margin:8px 0">${evBadge(e)}</p><button class="btn" style="width:100%" onclick="evOpen('${e.id}')">${m==='e_pending'?'Review submission':'Open and manage'}</button></div>`}).join('')||'<div class="card">No events here.</div>'}</div>`;
  $('#evq').oninput=x=>{const k=x.target.value.toLowerCase();document.querySelectorAll('.pxe').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(k)?'':'none')}}
@@ -564,16 +564,41 @@ async function evOpen(id){const s=EV.find(a=>a.id===id);modal('<div class="ld"><
   const h=e.organiser_id?await get(sb.from('organisers').select('*').eq('id',e.organiser_id).maybeSingle()):null;
   const row=(a,b)=>`<div class="ra"><span>${a}</span><span>${esc(b||'—')}</span></div>`,pic=p=>`<img src="${esc(img(p))}" alt="" style="max-width:100%;border-radius:12px;margin:6px 0">`,own=ROLE==='owner',fl=fp(e);
   const b=(t,f,c)=>`<button class="btn sm ${c||''}" onclick="${f}">${t}</button>`;
-  modal(`<h3>${esc(e.title)}</h3><p>${evBadge(s)}</p>${fl?pic(fl):''}${I.map(i=>pic(i.path)).join('')}
+  modal(`<h3>${esc(e.title)}</h3><p>${evBadge(s)}${e.suspended_at?' '+pill('Suspended','bad'):''}</p>${fl?pic(fl):''}${I.map(i=>pic(i.path)).join('')}
   ${row('Tagline',e.tagline)}${row('Category',e.category)}${row('Starts',ago(e.starts_at))}${row('Venue',e.venue)}${row('Address',e.location)}${row('Submitted',ago(e.created_at))}${row('Policy accepted',e.policy_accepted_at&&ago(e.policy_accepted_at))}${row('Reviewed',e.reviewed_by&&ago(e.approved_at||e.rejected_at))}${row('Rejection reason',e.rejection_reason)}${row('Cancellation reason',e.cancel_reason)}
   <h3 style="margin-top:14px">Description</h3><p style="white-space:pre-wrap">${esc(e.description||'—')}</p>
   <h3 style="margin-top:14px">Tickets</h3>${T.map(t=>{const v=s.tiers.find(a=>a.name===t.name)||{};return row(esc(t.name)+' · '+money(t.price),`${t.capacity} total, ${v.sold||0} sold, ${v.remaining??t.capacity} left`)}).join('')}
   <h3 style="margin-top:14px">Host</h3>${h?row('Name',h.name)+row('Email',h.email)+row('Phone',h.phone)+row('Status',h.status)+row('Bank',h.bank_name)+row('Account number',h.account_number)+row('Account name',h.account_name):'<p class="ph">Created by the platform owner</p>'}
-  <div class="row" style="flex-wrap:wrap;margin-top:16px">${b('Edit details, flyer and tickets',`emEdit('${id}')`,'ghost')}${!own||s.cancelled?'':(s.status==='published'?b('Unpublish / suspend',`evPub('${id}','unpublished')`,'ghost'):s.approval==='approved'?b('Publish',`evPub('${id}','published')`):b('Approve and publish',`evApprove('${id}')`))+(s.approval!=='rejected'?b('Decline',`evReview('${id}','reject')`,'bad'):'')+b('Cancel and archive',`evCancel('${id}')`,'bad')}${own?b('Delete permanently',`evDelete('${id}')`,'bad'):''}${b('Close','dlg.close()','ghost')}</div>`)}
+  <div class="row" style="flex-wrap:wrap;margin-top:16px">${own&&!s.cancelled&&e.suspended_at?b('Reactivate event',`evSuspend('${id}',false)`):''}${own&&s.status==='published'&&!s.cancelled?b('Suspend event',`evSuspend('${id}',true)`,'bad'):''}${b('Edit details, flyer and tickets',`emEdit('${id}')`,'ghost')}${!own||s.cancelled?'':(s.status==='published'?b('Unpublish',`evPub('${id}','unpublished')`,'ghost'):e.suspended_at?'':s.approval==='approved'?b('Publish',`evPub('${id}','published')`):b('Approve and publish',`evApprove('${id}')`))+(s.approval!=='rejected'?b('Decline',`evReview('${id}','reject')`,'bad'):'')+b('Cancel and archive',`evCancel('${id}')`,'bad')}${own?b('Delete permanently',`evDelete('${id}')`,'bad'):''}${b('Close','dlg.close()','ghost')}</div>`)}
  catch(x){modal(`<p>${esc(msg(x))}</p><button class="btn ghost" onclick="dlg.close()">Close</button>`)}}
 function evApprove(id){sure('Approve this event and put it on sale on the public site now?','Approve and publish',async()=>{await rpc('owner_review_event',{p_id:id,p_decision:'approve'});const {error}=await sb.from('events').update({status:'published'}).eq('id',id);if(error)throw new Error('Approved, but not published: '+error.message);toast('Event approved and published');go(CUR)})}
+function evSuspend(id,on){sure(on?'Suspend this event? It leaves the public site and ticket sales stop.':'Reactivate this event and put it back on sale?',on?'Suspend':'Reactivate',async()=>{await rpc('owner_suspend_event',{p_id:id,p_suspend:on});toast(on?'Event suspended':'Event reactivated');go(CUR)})}
 function evCancel(id){ask('Cancel and archive','Reason. Issued tickets are voided and refund requests are opened for paid orders. This cannot be undone here.','Cancel event',r=>rpc('cancel_event',{p_id:id,p_reason:r}).then(()=>{toast('Event cancelled and archived');go(CUR)}))}
 function evDelete(id){sure('Permanently delete this event? Only events with no orders can be deleted.','Delete',()=>rpc('owner_delete_event',{p_id:id}).then(()=>{toast('Event deleted');go(CUR)}))}
+const isRunning=e=>e.status==='published'&&!e.cancelled&&(!e.starts_at||new Date(e.starts_at)>Date.now()-864e5);
+const chartsDash=pgDash;
+pgDash=async function(){await chartsDash();
+ const [ev,hs]=await Promise.all([rpc('owner_events'),rpc('owner_hosts')]);EV=ev;
+ if(!UD.length)UD=await rpc('owner_users').catch(()=>[]);
+ const pend=ev.filter(e=>e.approval==='pending'&&!e.cancelled),run=ev.filter(isRunning),own=ROLE==='owner';
+ const line=(e,btn)=>`<div class="ra" style="flex-wrap:wrap;gap:8px"><span><b>${esc(e.title)}</b><br><small class="ph">${esc(e.host||'Platform owner')} · ${ago(e.starts_at)}</small></span><span class="row" style="flex-wrap:wrap">${btn}<button class="btn ghost sm" onclick="evOpen('${e.id}')">Details</button></span></div>`;
+ const card=(t,n,h,l)=>`<div class="card" style="margin-bottom:16px"><h3>${t} (${n})</h3>${h||'<div class="ph">None right now</div>'}<button class="btn ghost sm" style="margin-top:10px" onclick="go('${l}')">View all</button></div>`;
+ $('#ab').insertAdjacentHTML('afterbegin',
+  card('Waiting for your decision',pend.length,pend.map(e=>line(e,own?`<button class="btn sm" onclick="evApprove('${e.id}')">Accept</button><button class="btn sm bad" onclick="evReview('${e.id}','reject')">Reject</button>`:'')).join(''),'e_pending')+
+  card('Running events',run.length,run.slice(0,6).map(e=>line(e,'')).join(''),'e_run')+
+  card('Host accounts',hs.length,hs.slice(0,6).map(h=>{const u=UD.find(a=>a.host_id===h.id);return`<div class="ra"><span><b>${esc(h.name)}</b><br><small class="ph">${esc(h.email)}</small></span>${u?`<button class="btn ghost sm" onclick="uView('${u.id}')">View</button>`:''}</div>`}).join(''),'u_host'))};
+PAGES.dash=pgDash;
+async function pgMail(to){const [log,ev]=await Promise.all([rpc('owner_email_log'),rpc('owner_events')]);
+ $('#ab').innerHTML=`<div class="card"><h3>Send email</h3><label>Send to</label><select id="ma"><option value="one">One person</option><option value="hosts">All hosts</option><option value="customers">All paying customers</option><option value="event">Buyers for one event</option></select>
+ <input id="mt" type="email" placeholder="Email address" value="${esc(to||'')}"><select id="me" hidden>${ev.map(e=>`<option value="${e.id}">${esc(e.title)} · ${esc(e.host||'Owner')}</option>`).join('')}</select>
+ <input id="ms" placeholder="Subject" maxlength="200"><textarea id="mb" rows="7" placeholder="Message" maxlength="5000"></textarea><button class="btn" id="mgo">Send</button></div>
+ <div class="card" style="margin-top:16px"><h3>Email log (latest 200)</h3>${log.map(l=>`<div class="ra" style="flex-wrap:wrap;gap:8px"><span><b>${esc(l.subject)}</b><br><small class="ph">${esc(l.to_email)} · ${ago(l.at)}${l.last_error?'<br>'+esc(l.last_error):''}</small></span><span>${pill(l.status)}${l.status==='failed'||l.status==='sending'?` <button class="btn ghost sm" data-s="${l.source}" data-k="${l.key}">Retry</button>`:''}</span></div>`).join('')||'<div class="ph">No emails yet</div>'}</div>`;
+ const a=$('#ma');a.onchange=()=>{$('#mt').hidden=a.value!=='one';$('#me').hidden=a.value!=='event'};
+ $('#mgo').onclick=()=>{const v=a.value,p={p_audience:v,p_target:v==='one'?$('#mt').value.trim():v==='event'?$('#me').value:'',p_subject:$('#ms').value,p_body:$('#mb').value};
+  sure(v==='one'?'Send this email?':'Send this email to every matching recipient?','Send',async()=>{const n=await rpc('owner_send_email',p);toast(n+' email(s) queued');go(CUR)})};
+ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>sure('Retry this email? If it may already have arrived, check Mailjet first.','Retry',async()=>{await rpc('owner_retry_email',{p_source:b.dataset.s,p_key:b.dataset.k});toast('Queued again');go(CUR)}))}
+let MTO='';function mailTo(id){MTO=UD.find(a=>a.id===id).email;dlg.close();go('mail')}
+PAGES.mail=()=>{const to=MTO;MTO='';return pgMail(to)};
 boot();
 </script>
 <script id="px-account-detail">
@@ -587,7 +612,7 @@ window.uView=async id=>{const x=UD.find(a=>a.id===id);if(!x)return;
   if(x.host_id){
    const [hs,ev,wd]=await Promise.all([rpc('owner_hosts'),rpc('owner_events'),rpc('owner_withdrawals')]);
    const h=hs.find(a=>a.id===x.host_id)||{},m=h.money||{},mine=ev.filter(e=>e.host_id===x.host_id);
-   top+=row('Host name',esc(h.name||'—'))+row('Host status',esc(h.status||'—'))+row('Tickets sold',m.tickets_sold||0)+row('Confirmed sales',money(m.gross_revenue))+row('Host earnings',money(m.net_earnings))+row('Platform fees on orders','<span id="pxf">—</span>')+row('Bank',h.account_number?esc(h.bank_name)+' · '+mask(h.account_number)+(h.bank_verified?' (verified)':' (not verified)'):'Not submitted');
+   const o=(await sb.from('organisers').select('phone').eq('id',x.host_id).maybeSingle()).data||{};top+=row('Phone',esc(o.phone||'—'))+row('Host ID',x.host_id)+row('Host name',esc(h.name||'—'))+row('Host status',esc(h.status||'—'))+row('Tickets sold',m.tickets_sold||0)+row('Confirmed sales',money(m.gross_revenue))+row('Host earnings',money(m.net_earnings))+row('Platform fees on orders','<span id="pxf">—</span>')+row('Bank',h.account_number?esc(h.bank_name)+' · '+esc(ROLE==='owner'?h.account_number:mask(h.account_number))+' · '+esc(h.account_name||'')+(h.bank_verified?' (accepted)':' (on hold)'):'Not submitted');
    body=sec('Events and inventory',mine.map(e=>row(`<b>${esc(e.title)}</b><br><small class="ph">${esc(e.cancelled?'cancelled':e.approval)} · ${esc(e.status)}</small><br>`+e.tiers.map(t=>`<small>${esc(t.name)} ${money(t.price)}: ${t.sold} sold, ${t.remaining} left of ${t.capacity}</small>`).join('<br>'),money(e.revenue))))
     +sec('Withdrawals',wd.filter(w=>w.host_email===h.email||w.host_name===h.name).map(w=>row(`${money(w.amount)} · ${ago(w.requested_at)}`,esc(w.status))));
    const ids=mine.map(e=>e.id);if(ids.length)q=sb.from('orders').select(sel).in('event_id',ids);
@@ -595,7 +620,7 @@ window.uView=async id=>{const x=UD.find(a=>a.id===id);if(!x)return;
   const orders=q?ok(await q.order('created_at',{ascending:false}).limit(200)):[];
   const cards=orders.map(o=>`<div class="pxo" style="border-top:1px solid #ffffff22;padding:8px 0;font-size:13px"><b>${esc(o.ref)}</b> · ${money(o.total)} · ${esc(o.status.replace(/_/g,' '))}<br>${esc(o.events?.title||'')}${x.host_id?'<br>'+esc(o.buyer_name)+' · '+esc(o.buyer_email):''}<br><small class="ph">${ago(o.created_at)} · ${esc(o.payment_method||'')} ${esc(o.payment_ref||'')}</small>${(o.tickets||[]).map(t=>`<br><small>${esc(t.ticket_code)} · ${esc(t.ticket_categories?.name||'')} · ${t.voided_at?'voided':t.checked_in_at?'checked in '+ago(t.checked_in_at):'not checked in'}</small>`).join('')}</div>`);
   body+=sec(x.host_id?'Orders and attendees':'Orders and tickets',cards);
-  modal(`<h3>${esc(x.display_name||x.email)}</h3>${top}<input id="pxs" placeholder="Search orders: reference, ticket ID, name, event">${body}${orders.length===200?'<p class="ph">Showing the latest 200 orders.</p>':''}<div class="row" style="margin-top:14px">${x.type==='Staff'?'':`<button class="btn ${x.susp?'':'bad'}" onclick="uSusp('${x.id}',${x.susp?0:1})">${x.susp?'Reactivate':'Suspend'}</button>`}<button class="btn ghost" onclick="dlg.close()">Close</button></div>`);
+  modal(`<h3>${esc(x.display_name||x.email)}</h3>${top}<input id="pxs" placeholder="Search orders: reference, ticket ID, name, event">${body}${orders.length===200?'<p class="ph">Showing the latest 200 orders.</p>':''}<div class="row" style="margin-top:14px">${x.type==='Staff'?'':`<button class="btn ${x.susp?'':'bad'}" onclick="uSusp('${x.id}',${x.susp?0:1})">${x.susp?'Reactivate':'Suspend'}</button>`}${ROLE==='owner'?`<button class="btn" onclick="mailTo('${x.id}')">Send email</button>`:''}<button class="btn ghost" onclick="dlg.close()">Close</button></div>`);
   const f=document.getElementById('pxf');if(f)f.textContent=money(orders.filter(o=>o.status==='approved').reduce((a,o)=>a+Number(o.service_fee||0),0))+(orders.length===200?' (latest 200)':'');
   document.getElementById('pxs').oninput=e=>{const k=e.target.value.toLowerCase();dlg.querySelectorAll('.pxo').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(k)?'':'none')};
  }catch(e){modal(`<h3>Could not load this account</h3><p class="ph">${esc(msg(e))}</p><button class="btn ghost" onclick="dlg.close()">Close</button>`)}};
