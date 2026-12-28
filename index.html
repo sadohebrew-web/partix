@@ -252,7 +252,72 @@ html.px-lock .px-scrim{opacity:1;visibility:visible;transition:opacity .3s ease}
 .hd-nav button{transition:background .25s ease,color .25s ease,transform .2s ease}.hd-nav button:active,.hd-x:active{transform:scale(.97)}
 .hd-main .card{transition:border-color .25s ease}@media(hover:hover){.hd-main .card:hover{border-color:#34d39940}}
 @media(prefers-reduced-motion:no-preference){.hd-main>*:not(.hd-off){animation:hdIn .5s cubic-bezier(.2,.7,.2,1) backwards}.hd-main>:nth-child(2){animation-delay:.04s}.hd-main>:nth-child(3){animation-delay:.08s}.hd-main>:nth-child(4){animation-delay:.12s}.hd-main>:nth-child(n+5){animation-delay:.16s}@keyframes hdIn{from{opacity:0;transform:translateY(12px)}}}
+.search{flex-wrap:wrap}.search select{margin:0;flex:1;min-width:130px}
+.thm{order:9;margin-left:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;flex:none}.t-l{display:inline}.t-d{display:none}
+nav .wrap .links{margin-left:auto}
+@media(max-width:860px){.thm{order:0;margin:0 10px 0 auto}}
+#how,.whyx{text-align:center}
+.steps,.why{display:grid;gap:18px;list-style:none;padding:0;margin:26px 0 0;text-align:left}
+.steps{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.why{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.steps li,.why>div{background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;border:1px solid transparent;border-radius:var(--r);padding:26px;transition:transform .25s,box-shadow .25s}
+.steps li:hover,.why>div:hover{transform:translateY(-4px);box-shadow:0 14px 34px #00000033}
+.why>div{display:flex;gap:16px;align-items:flex-start}
+.ic{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:var(--grad);color:#fff;flex:none}
+.steps small{display:block;margin:18px 0 4px;letter-spacing:.14em;color:var(--grn);font-weight:700}
+.steps b,.why b{font-size:18px}.steps p,.why p{color:var(--mu);margin:6px 0 0;font-size:15px}
+html[data-theme=light]{--bg:#f4f8f6;--card:#fff;--line:#0b1f1620;--tx:#0e1613;--mu:#54625c;color-scheme:light}
+html[data-theme=light] .t-l{display:none}html[data-theme=light] .t-d{display:inline}
+html[data-theme=light] body{background:radial-gradient(700px 400px at 0 0,#ff2d3d14,transparent),radial-gradient(700px 500px at 100% 15%,#10b9811f,transparent),var(--bg)}
+html[data-theme=light] :is(nav,.links){background:#fffffff2}
+html[data-theme=light] :is(.card,.ev,input,select,textarea,dialog,.code,.hd-side,.cta .btn.ghost){background:#fff;color:var(--tx)}
+html[data-theme=light] .bl{background:var(--tx)}
+#pxpop{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--tx);width:min(92vw,380px);padding:20px;text-align:center}
+#pxpop::backdrop{background:#000b}#pxpop[open]{animation:pxin .25s ease}@keyframes pxin{from{transform:scale(.85);opacity:0}}
+.pxbar{position:relative;height:70px;margin:12px 0;border-radius:8px;background:repeating-linear-gradient(90deg,#111 0 3px,#fff 3px 6px,#111 6px 7px,#fff 7px 12px)}
+.pxv{position:relative}.pxbar::after,.pxv.on::after{content:"";position:absolute;left:6%;right:6%;height:3px;background:#ff2d3d;box-shadow:0 0 12px #ff2d3d;animation:pxl 1.4s ease-in-out infinite alternate}
+.pxv:not(.on)::after{display:none}@keyframes pxl{from{top:12%}to{top:86%}}
+@media(prefers-reduced-motion:reduce){.pxbar::after,.pxv.on::after,#pxpop[open]{animation:none}}
+/* light-mode readability */
+html[data-theme=light] :is(.hcard,.hostcard,.bkl){background:radial-gradient(520px 320px at 92% 0,#10b98124,transparent 70%),radial-gradient(520px 320px at 0 100%,#ff2d3d17,transparent 70%),#fff;border-color:var(--line);box-shadow:0 18px 44px #0b1f1614;color:var(--tx)}
+html[data-theme=light] .px-glow{opacity:.25}
+html[data-theme=light] :is(.hcard h1 .l2,.px-gw .px-w,.grad){background-image:linear-gradient(100deg,#c81e30,#047857);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme=light] .hb li{background:#0b1f1608;border-color:var(--line);color:var(--tx)}
+html[data-theme=light] :is(.lead,label,.hostcard p,.hostcard small,.hostcard a){color:var(--mu)}
+html[data-theme=light] :is(.btn.ghost,.pwt,.qty button,.chip:not(.on),.tabs button:not(.on),.hd-burger,.hd-x,.eico){color:var(--tx);border-color:#0b1f1633;background:#fff}
+html[data-theme=light] :is(.links a:hover,.links a.px-act,footer a:hover,.burger){color:var(--tx)}
+html[data-theme=light] :is(.btn:not(.ghost),.chip.on,.tabs button.on,.hd-nav button.on){background-image:linear-gradient(120deg,#d61f33,#047857);color:#fff}
+html[data-theme=light] :is(.eyebrow,.tg,.steps small,.badge.ok){color:#047857}
+html[data-theme=light] :is(.badge.low,.st.pending,.st.duplicate){color:#92400e}
+html[data-theme=light] :is(.badge.no,.st.rejected,.st.invalid,.hmsg.err,.hd-nav .hd-out){color:#b91c1c}
+html[data-theme=light] :is(.toast,.cu-fl,.hd-side){background:#fff;color:var(--tx)}
+/* tighter spacing */
+section{padding:26px 0}h2{margin-bottom:12px}
+.hero2{padding:14px 0 0}.hcard{min-height:0;padding:48px 40px 44px}.hcard h1{margin-bottom:16px}.lead{margin-bottom:18px}.px-scroll{display:none}
+#events{padding-top:18px!important}.search{margin:0 auto 14px!important}footer{margin-top:12px;padding:20px 0}.empty{padding:28px 18px}
+.steps,.why{margin-top:16px;gap:14px}.steps li,.why>div{padding:20px}.steps small{margin-top:12px}
+#trend:empty,#feat:empty{display:none}
+#chips{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;justify-content:center;gap:8px;white-space:normal;-webkit-mask-image:none;mask-image:none}#chips .chip{flex:0 0 auto}
+[hidden]{display:none!important}
+html[data-theme=light] a[style*="color:#fff"]{color:#047857!important}
+@media(min-width:720px){.why{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:600px){section{padding:20px 0}.hcard{padding:30px 18px 28px}}
+#how h2::after,.whyx h2::after{content:"";display:block;width:72px;height:4px;margin:8px auto 0;border-radius:4px;background:var(--grad)}
+.steps li,.why>div{position:relative;overflow:hidden}
+.steps li::after,.why>div::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,#10b98122,transparent);transform:skewX(-18deg);transition:left .7s ease;pointer-events:none}
+.steps li:hover::after,.why>div:hover::after{left:130%}
+.steps li{counter-increment:st}.steps{counter-reset:st}
+.steps li::before{content:"0" counter(st);position:absolute;right:16px;top:6px;font:800 54px/1 Sora,sans-serif;color:var(--tx);opacity:.07}
+.ic{transition:transform .35s}.steps li:hover .ic,.why>div:hover .ic{transform:rotate(-8deg) scale(1.12)}
+@media(prefers-reduced-motion:no-preference){
+.ax :is(.steps li,.why>div){translate:0 38px;scale:.96;filter:opacity(0);transition:translate .7s cubic-bezier(.2,.8,.2,1),scale .7s cubic-bezier(.2,.8,.2,1),filter .7s,transform .25s,box-shadow .25s;transition-delay:calc(var(--n)*.14s),calc(var(--n)*.14s),calc(var(--n)*.14s),0s,0s}
+.ax.go :is(.steps li,.why>div){translate:0;scale:1;filter:opacity(1)}
+.ax h2::after{width:0;transition:width .8s ease .2s}.ax.go h2::after{width:72px}
+.ax.go .ic svg{animation:bob 2.6s ease-in-out calc(var(--n)*.3s) infinite}
+.ax.go .ic{animation:ring 2.6s ease-out calc(var(--n)*.3s) infinite}
+}
+@keyframes bob{50%{transform:translateY(-4px)}}@keyframes ring{0%{box-shadow:0 0 0 0 #10b98166}70%,100%{box-shadow:0 0 0 12px #10b98100}}
 </style>
+<script>try{document.documentElement.dataset.theme=sessionStorage.getItem('px-theme')||'dark'}catch(e){}function flipTheme(){const d=document.documentElement.dataset,t=d.theme==='light'?'dark':'light';d.theme=t;try{sessionStorage.setItem('px-theme',t)}catch(e){}}</script>
 </head><body>
 <div class="px-intro" id="px-intro" role="dialog" aria-modal="true" aria-label="PARTIXX introduction"><div class="px-iw" aria-hidden="true"><div class="px-word"><span style="--i:0">P</span><span style="--i:1">A</span><span style="--i:2">R</span><span style="--i:3">T</span><span style="--i:4">I</span><span style="--i:5">X</span><span style="--i:6">X</span></div><div class="px-sweep">PARTIXX</div></div><span class="px-sr">PARTIXX</span></div>
 <div id="app"></div><dialog id="dlg"></dialog>
@@ -271,7 +336,7 @@ const img=p=>/^https?:/.test(p)?p:isFly(p)?FLY:/^\//.test(p)?p.slice(1):sb.stora
 const dOnly=d=>d?new Date(d).toLocaleDateString([], {weekday:'long',day:'numeric',month:'long',year:'numeric'}):'Date TBA';
 const tOnly=d=>d?new Date(d).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'Time TBA';
 const lbl=s=>({approved:'VERIFIED',pending:'PENDING',rejected:'REJECTED',awaiting_payment:'AWAITING PAYMENT',refunded:'REFUNDED'})[s]||s;
-const CATS7=['All','Nightlife','Concert','Festival','Business','Workshop','Sports'];
+const CATS7=['All','Concert','Nightlife','Festival','Comedy','Sports','Business','Tech','Workshop','Food & Drink','Religion','Fashion','Other'];
 const fdate=d=>d?new Date(d).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'Date TBA';
 const msg=e=>(e&&e.message)||'Something went wrong';
 function toast(m,err){const t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),4200)}
@@ -299,7 +364,7 @@ function setNav(o){const l=$('#lk'),b=$('#bg');if(!l||!b)return;l.classList.togg
 function toggleNav(){const hs=$('#hd-side');if(hs&&window.HD_DRAWER)return window.HD_DRAWER(!hs.classList.contains('open'));const l=$('#lk');setNav(!(l&&l.classList.contains('open')))}
 function closeNav(){setNav(false)}
 addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});addEventListener('resize',()=>{if(innerWidth>860)closeNav()});
-function shell(html){$('#app').innerHTML=`<nav><div class="wrap"><a href="#/" class="logo">PARTIXX</a><button class="burger" id="bg" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lk" onclick="toggleNav()"><span class="bl"></span><span class="bl"></span><span class="bl"></span></button>
+function shell(html){$('#app').innerHTML=`<nav><div class="wrap"><a href="#/" class="logo">PARTIXX</a><button type="button" class="thm" onclick="flipTheme()" aria-label="Switch light or dark mode"><span class="t-l">☀️</span><span class="t-d">🌙</span></button><button class="burger" id="bg" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lk" onclick="toggleNav()"><span class="bl"></span><span class="bl"></span><span class="bl"></span></button>
 <div class="links" id="lk" onclick="closeNav()"><a href="#/" onclick="scrollTo(0,0)">Home</a><a href="#/" onclick="return goSection(\'events\')">Events</a><a href="#" onclick="lookup();return false">My Tickets</a>${AUTH.user?'<a href="#" onclick="acctMenu();return false">Account</a>':'<a href="#/login">Login</a>'}</div></div></nav>
 <div class="wrap rv">${html}</div>
 <footer><div class="wrap"><span>© ${new Date().getFullYear()} PARTIXX. All rights reserved.</span><span><a href="#/terms">Terms</a><a href="#/privacy">Privacy Policy</a><a href="#/refunds">Refund Policy</a></span></div></footer>`;
@@ -308,14 +373,17 @@ async function loadSettings(){const {data}=await sb.from('event_settings').selec
 
 /* ---------- home ---------- */
 const EVCOLS='id,title,tagline,description,category,starts_at,venue,location,flyer_path,published,featured,cancelled_at,cancel_reason,status';
-let EVS=[],CATS=[],cat='All',q='',dt='',TR=[];
+let EVS=[],CATS=[],cat='All',q='',dt='',ar='',pr='',TR=[];
+const areaOf=e=>(e.location||e.venue||'').trim();
+const priceOk=e=>!pr||CATS.some(c=>c.event_id===e.id&&c.enabled&&(pr==='free'?Number(c.price)===0:Number(c.price)>0));
 const fromPrice=id=>{const c=CATS.filter(x=>x.event_id===id&&x.enabled);if(!c.length)return'Tickets TBA';const m=Math.min(...c.map(x=>x.price));return m===0?'Free':'From '+money(m)};
 const card=e=>`<a href="#/events/${e.id}" class="ev"><div class="fl">${fp(e)?`<img loading="lazy" src="${img(fp(e))}" alt="${esc(e.title)} flyer">`:'Flyer coming soon'}</div><div class="eb"><span class="tg">${esc(e.category||'Event')}</span> ${e.cancelled_at?'<span class="badge no">Cancelled</span>':''}<h3>${esc(e.title)}</h3><p>${fdate(e.starts_at)}<br>${esc(e.venue||'Venue TBA')}</p><b class="grad">${fromPrice(e.id)}</b><span class="btn sm full" style="margin-top:10px">View event</span></div></a>`;
 const ICO={chk:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',arw:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',tkt:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M13 5v14" stroke-dasharray="2 3"/></svg>'};
 const empty=()=>`<div class="empty"><div class="eico">${ICO.tkt}</div><h3>No events available right now.</h3><p>Check back soon. Something exciting could be coming.</p></div>`;
 const noMatch=()=>`<div class="empty"><h3>No events match your search.</h3><p>Try another category or search term.</p></div>`;
 function paintEvents(){const k=q.toLowerCase();const now=Date.now();
- const L=EVS.filter(e=>(cat==='All'||e.category===cat)&&(!k||[e.title,e.venue,e.category,fdate(e.starts_at)].join(' ').toLowerCase().includes(k))&&(!dt||(e.starts_at&&new Date(e.starts_at)>=new Date(dt))));
+ const L=EVS.filter(e=>(cat==='All'||e.category===cat)&&(!k||[e.title,e.venue,e.category,fdate(e.starts_at)].join(' ').toLowerCase().includes(k))&&(!dt||(e.starts_at&&new Date(e.starts_at)>=new Date(dt)))&&(!ar||areaOf(e)===ar)&&priceOk(e));
+ const sa=$('#sa');if(sa){sa.innerHTML='<option value="">All areas</option>'+[...new Set(EVS.map(areaOf).filter(Boolean))].sort().map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join('');sa.value=ar;$('#spr').value=pr}
  const live=L.filter(e=>!e.cancelled_at),tr=TR.map(id=>live.find(e=>e.id===id)).filter(Boolean);
  $('#trend').innerHTML=tr.length?`<section><h2>Trending <span class="grad">now</span></h2><div class="grid eg">${tr.map(card).join('')}</div></section>`:'';
  const feat=live.filter(e=>e.featured),up=L.filter(e=>!e.starts_at||new Date(e.starts_at)>=now-864e5);
@@ -331,11 +399,11 @@ async function homePage(){shell(`<header class="hero2"><div class="hcard">
 <div class="cta"><a class="btn" href="#/" onclick="return goSection('events')">Browse Events ${ICO.arw}</a><a class="btn ghost" href="#/host">Host an Event</a></div>
 </div></header>
 <section id="events" style="padding-top:34px"><div class="chips" id="chips" role="tablist" aria-label="Event categories"></div>
-<div class="search" style="margin:18px 0"><input id="sq" placeholder="Search name, category, venue or date" aria-label="Search events"><input id="sd" type="date" aria-label="From date" style="max-width:170px"><a class="btn" href="#events" onclick="$('#events').scrollIntoView();return false">Search</a></div>
+<div class="search" style="margin:18px 0"><input id="sq" placeholder="Search name, category, venue or date" aria-label="Search events"><input id="sd" type="date" aria-label="From date" style="max-width:170px"><select id="sa" aria-label="Area" style="max-width:190px"></select><select id="spr" aria-label="Price" style="max-width:140px"><option value="">Any price</option><option value="free">Free</option><option value="paid">Paid</option></select><a class="btn" href="#events" onclick="$('#events').scrollIntoView();return false">Search</a></div>
 <h2>Upcoming <span class="grad">events</span></h2><div class="grid eg" id="up"><div class="card"><span class="spin"></span></div></div></section>
 <div id="trend"></div><div id="feat"></div>
-<section id="how"><h2>How booking <span class="grad">works</span></h2><div class="c3"><div class="card"><b>1. Choose</b><span>Open an event and pick your ticket type and quantity.</span></div><div class="card"><b>2. Pay</b><span>Transfer the exact total and submit your payment reference.</span></div><div class="card"><b>3. Get your QR</b><span>Tickets are issued after the organiser verifies your payment.</span></div></div></section>
-<section><h2>Why <span class="grad">PARTIXX</span></h2><div class="c3"><div class="card"><b>Verified payments</b><span>Tickets exist only after payment is checked.</span></div><div class="card"><b>Unique QR tickets</b><span>Every ticket has its own code that works once at the door.</span></div><div class="card"><b>No overselling</b><span>Live availability on every ticket type.</span></div><div class="card"><b>Mobile first</b><span>Browse and book from any device.</span></div></div></section>
+<section id="how"><p class="eyebrow">THREE SIMPLE STEPS</p><h2>How booking <span class="grad">works</span></h2><ol class="steps"><li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/></svg></span><small>STEP 1</small><b>Choose your ticket</b><p>Open an event and pick your ticket type and quantity.</p></li><li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span><small>STEP 2</small><b>Pay by transfer</b><p>Transfer the exact total, then submit your payment reference and receipt.</p></li><li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z"/></svg></span><small>STEP 3</small><b>Get your QR</b><p>Tickets are issued after your payment is verified.</p></li></ol></section>
+<section class="whyx"><p class="eyebrow">BUILT FOR TRUST</p><h2>Why <span class="grad">PARTIXX</span></h2><div class="why"><div><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>Verified payments</b><p>Tickets exist only after payment is checked.</p></span></div><div><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z"/></svg></span><span><b>Unique QR tickets</b><p>Every ticket has its own code that works once at the door.</p></span></div><div><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M5 7h14M5 17h9"/></svg></span><span><b>No overselling</b><p>Live availability on every ticket type.</p></span></div><div><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><span><b>Mobile first</b><p>Browse and book comfortably from any device.</p></span></div></div></section>
 <section id="faq"><h2>Frequently asked <span class="grad">questions</span></h2>
 <details><summary>How do I get my ticket?</summary><p>Book, pay by transfer and submit your reference. Once verified, open My Tickets with your order reference and email.</p></details>
 <details><summary>How long does verification take?</summary><p>Payments are reviewed manually. Check My Tickets for your status.</p></details>
@@ -343,6 +411,7 @@ async function homePage(){shell(`<header class="hero2"><div class="hcard">
 <details><summary>I paid but my order is pending.</summary><p>Contact us using the details below and quote your order reference.</p></details></section>
 <section id="contact"><h2>Contact</h2><div class="card" id="ct"></div></section>`);
  $('#sq').oninput=e=>{q=e.target.value;paintEvents()};$('#sd').onchange=e=>{dt=e.target.value;paintEvents()};
+ $('#sa').onchange=e=>{ar=e.target.value;paintEvents()};$('#spr').onchange=e=>{pr=e.target.value;paintEvents()};$('#sq').value=q;$('#sd').value=dt;
  const [e,c,_s,t]=await Promise.all([sb.from('events').select(EVCOLS).eq('published',true).order('starts_at',{nullsFirst:false}),sb.rpc('public_categories'),loadSettings(),sb.rpc('trending_events')]);
  EVS=e.data||[];CATS=c.data||[];TR=(t.data||[]).map(x=>x.event_id);paintEvents();if(e.error){console.error(e.error);$('#up').innerHTML='<div class="empty"><h3>We could not load events right now.</h3><p>Please refresh the page in a moment.</p></div>'}
  const v=(x,p)=>SET[x]?esc(SET[x]):`<span class="ph">${p}</span>`;
@@ -359,7 +428,7 @@ async function eventPage(id){shell('<section><span class="spin"></span></section
  ${EV.cancelled_at?`<div class="card" style="border-color:var(--red);margin-top:12px"><b>This event has been cancelled.</b><br><small>${esc(EV.cancel_reason||'')}</small></div>`:''}
  <div class="info"><div><small>Date</small>${dOnly(EV.starts_at)}</div><div><small>Time</small>${tOnly(EV.starts_at)}</div><div><small>Venue</small>${EV.venue?esc(EV.venue)+(EV.location?'<br><small style="display:inline;text-transform:none;letter-spacing:0;font-size:13px">'+esc(EV.location)+'</small>':''):'<span class="ph">Venue TBA</span>'}</div></div>
  <div style="max-width:380px;margin:20px auto;border-radius:20px;overflow:hidden;border:1px solid var(--line)">${fp(EV)?`<img src="${img(fp(EV))}" alt="${esc(EV.title)} flyer" style="width:100%;display:block">`:'<div class="fl">Flyer coming soon</div>'}</div>
- <div class="row" style="justify-content:center;margin-bottom:22px"><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(EV.title+' '+location.href)}">WhatsApp</a><a class="btn ghost sm" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(EV.title)}&url=${encodeURIComponent(location.href)}">X</a><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}">Facebook</a><button class="btn ghost sm" onclick="copyLink()">Copy link</button><button class="btn ghost sm" onclick="ics(EV)">Add to calendar</button></div>
+ <div class="row" style="justify-content:center;margin-bottom:22px"><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(EV.title+' '+location.href)}">WhatsApp</a><a class="btn ghost sm" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(EV.title)}&url=${encodeURIComponent(location.href)}">X</a><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}">Facebook</a><button type="button" class="btn sm" onclick="copyLink(this)">🔗 Copy event link</button><button class="btn ghost sm" onclick="ics(EV)">Add to calendar</button></div>
  ${EV.description?`<p style="color:var(--mu);white-space:pre-line;margin-bottom:22px">${esc(EV.description)}</p>`:''}
  <div class="card" style="margin-bottom:16px"><h3 style="margin-bottom:8px">Your information</h3><label>Full name *</label><input id="cn" required maxlength="80" autocomplete="name"><label>Email *</label><input id="ce" type="email" required autocomplete="email"><label>Phone (optional)</label><input id="cph" type="tel" autocomplete="tel"><small class="ph">No account needed.</small></div>
  <div class="card"><h3 style="margin-bottom:10px">Tickets</h3><div id="tl"></div>
@@ -420,7 +489,7 @@ async function drawOrder(ref,email){const {data,error}=await sb.rpc('get_order',
  out.innerHTML=h;
  if(data.status==='approved')data.tickets.forEach((t,i)=>new QRCode($('#qr'+i),{text:t.code,width:96,height:96}));
  const rf=$('#rf');if(rf)rf.onsubmit=async e=>{e.preventDefault();const b=$('button',rf);busy(b,1);const {error}=await sb.rpc('request_refund',{p_ref:ref,p_email:email,p_reason:rf.r.value});busy(b,0,'Submit request');if(error)return toast(msg(error),1);toast('Refund request sent');drawOrder(ref,email)}}
-function copyLink(){navigator.clipboard.writeText(location.href).then(()=>toast('Link copied'),()=>toast('Copy failed',1))}
+function copyLink(b){navigator.clipboard.writeText(location.href).then(()=>{toast('Link copied');if(b){b.textContent='✓ Link copied';setTimeout(()=>b.textContent='🔗 Copy event link',2000)}},()=>prompt('Copy this event link:',location.href))}
 function ics(ev){if(!ev||!ev.starts_at)return toast('The event date is not set yet',1);const d=new Date(ev.starts_at),f=x=>x.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',x=t=>String(t||'').replace(/[,;]/g,'\\$&');
  const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PARTIXX//EN','BEGIN:VEVENT','UID:'+Date.now()+'@partix','DTSTAMP:'+f(new Date()),'DTSTART:'+f(d),'DTEND:'+f(new Date(d.getTime()+4*36e5)),'SUMMARY:'+x(ev.title||'Event'),'LOCATION:'+x(ev.venue),'BEGIN:VALARM','TRIGGER:-PT3H','ACTION:DISPLAY','DESCRIPTION:Event reminder','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='event.ics';a.click()}
@@ -457,7 +526,7 @@ function ckDraw(){if(!CK)return shell('<section><h2>Order not found</h2><a class
    ===================================================================================================== */
 let AUTH={user:null,host:null,admin:false,ready:false},FEE_RATE=null;
 async function loadRate(){if(FEE_RATE!=null)return FEE_RATE;try{const {data}=await sb.rpc('service_fee_rate');const n=Number(data);if(isFinite(n)&&n>=0)FEE_RATE=n}catch(e){}return FEE_RATE}
-/* 15% (rate from the database) of the amount charged for tickets, rounded half-up to kobo: identical to calc_service_fee() in SQL */
+/* 10% (rate from the database) of the amount charged for tickets, rounded half-up to kobo: identical to calc_service_fee() in SQL */
 const svcFee=a=>{const k=Math.round(Math.max(+a||0,0)*100);return Math.floor((k*FEE_RATE+50)/100)/100};
 const HOST_COLS_OLD='id,name,email,status,bank_name,account_number,account_name,bank_verified',HOST_COLS=HOST_COLS_OLD+',bank_verification_status,bank_rejection_reason,bank_submitted_at';
 async function loadHostRow(){let r=await sb.from('organisers').select(HOST_COLS).maybeSingle();if(r.error)r=await sb.from('organisers').select(HOST_COLS_OLD).maybeSingle();return r.data||null}
@@ -996,23 +1065,26 @@ addEventListener('pagehide',()=>cleanup.forEach(f=>f()));
 (()=>{
 const codePage=scanPage;let EV=null,FACE='environment',LAST='',AT=0,RUN=0;
 const M={ok:['VALID TICKET — ENTRY APPROVED','#16a34a'],duplicate:['ALREADY SCANNED — ENTRY ALREADY RECORDED','#ea580c'],invalid:['INVALID TICKET — NO ENTRY','#dc2626'],voided:['INACTIVE, CANCELLED OR UNPAID TICKET','#6b7280']};
-function result(d){const b=$('#scr');if(!b)return;const m=M[d.result]||M.invalid;
- b.innerHTML=`<div style="background:${m[1]};color:#fff;font-weight:800;padding:18px;border-radius:12px;text-align:center">${m[0]}</div>`+(d.code?`<p style="margin-top:12px"><b>${esc(d.buyer)}</b><br>${esc(d.event)}<br>${esc(d.category)}<br><small>${esc(d.code)}</small><br><small>${d.result==='ok'?'Checked in now':d.at?'Checked in '+new Date(d.at).toLocaleString():'Not checked in'}</small></p>`:'');
- navigator.vibrate&&navigator.vibrate(d.result==='ok'?120:[80,60,80])}
+function pop(){let p=document.getElementById('pxpop');if(!p){p=document.createElement('dialog');p.id='pxpop';document.body.append(p);p.addEventListener('close',()=>{AT=Date.now()})}return p}
+function result(d){const m=M[d.result]||M.invalid,p=pop();
+ const h=`<div style="background:${m[1]};color:#fff;font-weight:800;padding:18px;border-radius:12px">${m[0]}</div>`+(d.code?`<p style="margin-top:12px"><b>${esc(d.buyer)}</b><br>${esc(d.event)}<br>${esc(d.category)}<br><small>${esc(d.code)}</small><br><small>${d.result==='ok'?'Checked in now':d.at?'Checked in '+new Date(d.at).toLocaleString():'Not checked in'}</small></p>`:'');
+ p.innerHTML=h+'<button type="button" class="btn full" style="margin-top:14px;width:100%">Close and scan next</button>';p.querySelector('button').onclick=()=>p.close();if(!p.open)p.showModal();
+ const b=$('#scr');if(b)b.innerHTML=h;navigator.vibrate&&navigator.vibrate(d.result==='ok'?120:[80,60,80])}
 window.scanCheck=async tk=>{tk=(tk||'').trim();if(!tk||SCBUSY)return;const sel=$('#sce'),sc=$('#scc');
  if(sel&&!sel.value)return toast('Choose an event',1);if(sc&&!sc.value.trim())return toast('Enter the event scanner code',1);
- SCBUSY=true;try{const {data,error}=sel?await sb.rpc('host_check_in',{p_event:sel.value,p_code:tk}):await sb.rpc('scanner_check_in',{p_scanner_code:sc.value.trim(),p_code:tk});
- if(error)toast(msg(error),1);else{result(data);$('#sct').value=''}}catch(e){toast('Network problem. Ticket was not checked.',1)}SCBUSY=false};
+ SCBUSY=true;const p=pop();p.innerHTML=`<b>Scanning ticket…</b><div class="pxbar"></div><small>${esc(tk.toUpperCase())}</small>`;if(!p.open)p.showModal();
+ try{const [r]=await Promise.all([sel?sb.rpc('host_check_in',{p_event:sel.value,p_code:tk}):sb.rpc('scanner_check_in',{p_scanner_code:sc.value.trim(),p_code:tk}),new Promise(f=>setTimeout(f,900))]);
+ if(r.error){p.close();toast(msg(r.error),1)}else{result(r.data);$('#sct').value=''}}catch(e){p.close();toast('Network problem. Ticket was not checked.',1)}SCBUSY=false};
 window.scanCam=async()=>{const n=$('#scn'),v=$('#vid');stopCam();const run=++RUN;
  if(!window.jsQR)return n.textContent='Scanner failed to load. Check your connection or enter the ticket number.';
  try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:FACE}}});
   if(run!==RUN||!v.isConnected)return s.getTracks().forEach(t=>t.stop());
-  SCSTREAM=s;v.srcObject=s;v.style.display='block';await v.play();n.textContent='Hold the ticket QR code inside the frame.';
+  SCSTREAM=s;if(!v.parentNode.classList.contains('pxv')){const w=document.createElement('div');w.className='pxv';v.before(w);w.append(v)}v.parentNode.classList.add('on');v.srcObject=s;v.style.display='block';await v.play();n.textContent='Hold the ticket QR code inside the frame.';
   const tr=s.getVideoTracks()[0],tb=$('#torch');let lit=false;$('#flip').hidden=false;
   tb.hidden=!(tr.getCapabilities&&tr.getCapabilities().torch);tb.onclick=()=>{lit=!lit;tr.applyConstraints({advanced:[{torch:lit}]}).catch(()=>toast('Torch unavailable',1))};
   const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
   const loop=()=>{if(run!==RUN||SCSTREAM!==s)return;if(!v.isConnected)return stopCam();
-   if(v.videoWidth&&!SCBUSY){const k=Math.min(1,640/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;x.drawImage(v,0,0,c.width,c.height);
+   if(v.videoWidth&&!SCBUSY&&!document.getElementById('pxpop')?.open){const k=Math.min(1,640/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;x.drawImage(v,0,0,c.width,c.height);
     const q=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);
     if(q&&q.data&&(q.data!==LAST||Date.now()-AT>5000)){LAST=q.data;AT=Date.now();scanCheck(q.data)}}
    setTimeout(loop,150)};loop()}
@@ -1037,5 +1109,11 @@ setInterval(async()=>{if(document.hidden||!document.getElementById('tl')||dlg.op
  const {data}=await sb.rpc('public_categories');if(!data)return;let changed=false;
  for(const c of CATS){const n=data.find(d=>d.id===c.id);if(n&&(n.remaining!==c.remaining||n.sold_out!==c.sold_out)){c.remaining=n.remaining;c.sold_out=n.sold_out;changed=true}}
  if(changed)paintTickets()},10000);
+</script>
+<script id="px-anim">
+(()=>{if(!('IntersectionObserver' in window))return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.15});
+const scan=()=>document.querySelectorAll('#how:not(.ax),.whyx:not(.ax)').forEach(x=>{x.querySelectorAll('.steps li,.why>div').forEach((c,i)=>c.style.setProperty('--n',i));x.classList.add('ax');io.observe(x)});
+new MutationObserver(scan).observe(document.getElementById('app'),{childList:true,subtree:true});scan()})();
 </script>
 </body></html>
